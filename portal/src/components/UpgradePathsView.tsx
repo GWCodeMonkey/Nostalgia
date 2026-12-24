@@ -145,7 +145,11 @@ export function UpgradePathsView({ datasets, onSelectUnit, onOpenSpottingDemo }:
       )}
 
       {visibleTrees.map((tree) => (
-        <div key={tree.tree_id} className="tree-card">
+        <div
+          key={tree.tree_id}
+          className="tree-card"
+          data-folder-tab={`RETROFIT FILE · ${tree.branch.replace(/_/g, ' ').toUpperCase()}`}
+        >
           <div className="tree-header">
             <div>
               <span className="manual-code">{tree.branch.replace(/_/g, ' ').toUpperCase()}</span>

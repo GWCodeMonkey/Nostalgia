@@ -148,17 +148,10 @@ export function App() {
         {/* OVERVIEW SECTION */}
         {section === 'overview' && (
           <section aria-label="Portal Overview">
-            <div className="hero-sheet">
-              <svg className="hero-contours" viewBox="0 0 900 340" preserveAspectRatio="none" aria-hidden="true">
-                <g fill="none" stroke="#6f624c" strokeWidth="1.1">
-                  <path d="M-20,260 C140,210 260,310 430,240 C600,170 730,270 920,190" />
-                  <path d="M-20,215 C160,165 270,265 450,195 C630,125 740,225 920,145" />
-                  <path d="M-20,165 C170,115 290,215 470,145 C650,75 760,175 920,95" />
-                  <path d="M-20,115 C190,65 310,165 490,95 C670,25 780,125 920,45" />
-                  <ellipse cx="760" cy="115" rx="110" ry="52" />
-                  <ellipse cx="760" cy="115" rx="68" ry="30" />
-                </g>
-              </svg>
+            <div className="hero-sheet" data-folder-tab="FILE NO. WD-44-N · MASTER DOSSIER">
+              <div className="dossier-stamp" aria-hidden="true">
+                HQ BATTALION OPS · 1939–45
+              </div>
 
               <div className="hero-content">
                 <div className="hero-kicker">
@@ -239,6 +232,7 @@ export function App() {
             <div className="overview-grid">
               <article
                 className="sheet sheet-clickable"
+                data-folder-tab="TAB 1A · ORDNANCE & TOE"
                 onClick={() => {
                   setSection('units')
                   setUnitSubTab('encyclopedia')
@@ -255,6 +249,7 @@ export function App() {
 
               <article
                 className="sheet sheet-clickable"
+                data-folder-tab="TAB 1B · RETROFIT LOG"
                 onClick={() => {
                   setSection('units')
                   setUnitSubTab('upgrades')
@@ -271,6 +266,7 @@ export function App() {
 
               <article
                 className="sheet sheet-clickable"
+                data-folder-tab="TAB 1C · OPTICS & LOS"
                 onClick={() => openSpottingDemoFor('su-t34')}
               >
                 <span className="manual-code">SECTION 1C · OPTICS SANDBOX</span>
@@ -283,7 +279,11 @@ export function App() {
                 <span className="tag tag-rust">Open Live Spotting Sandbox →</span>
               </article>
 
-              <article className="sheet sheet-clickable" onClick={() => setSection('mechanics')}>
+              <article
+                className="sheet sheet-clickable"
+                data-folder-tab="TAB 2 · FM 100-5 RULES"
+                onClick={() => setSection('mechanics')}
+              >
                 <span className="manual-code">SECTION 2 · SIMULATION RULES</span>
                 <h3>Game Mechanics & Logistics</h3>
                 <p>
@@ -293,7 +293,11 @@ export function App() {
                 <span className="tag tag-ochre">View Core Simulation Rules →</span>
               </article>
 
-              <article className="sheet sheet-clickable" onClick={() => setSection('campaigns')}>
+              <article
+                className="sheet sheet-clickable"
+                data-folder-tab="TAB 3 · THEATER OPS"
+                onClick={() => setSection('campaigns')}
+              >
                 <span className="manual-code">SECTION 3 · THEATER ATLAS</span>
                 <h3>8 National Campaigns & 32 Battles</h3>
                 <p>

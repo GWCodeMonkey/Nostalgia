@@ -55,7 +55,7 @@ export function GameMechanicsView({ datasets, onJumpToSpottingDemo, onSelectUnit
       </div>
 
       {/* DIFFICULTY-SCALED LOGISTICS & SPOTTING SWITCHER */}
-      <div className="sheet" style={{ marginBottom: '1.15rem' }}>
+      <div className="sheet" data-folder-tab="FILE G-4 · LOGISTICS & DIFFICULTY" style={{ marginBottom: '1.15rem' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem' }}>
           <div>
             <span className="manual-code">CONFIGURABLE SIMULATION TIERS</span>
@@ -97,7 +97,7 @@ export function GameMechanicsView({ datasets, onJumpToSpottingDemo, onSelectUnit
 
       <div className="mechanics-grid">
         {/* VARIABLE SPOTTING & EXPOSURE MODIFIERS */}
-        <article className="sheet">
+        <article className="sheet" data-folder-tab="FILE G-2 · RECON & RADIO NETS">
           <span className="manual-code">INTELLIGENCE & RECONNAISSANCE</span>
           <h3>Variable Spotting & Radio-Relayed Intel</h3>
           <div className="segmented-group" style={{ margin: '0.6rem 0' }}>
@@ -138,7 +138,7 @@ export function GameMechanicsView({ datasets, onJumpToSpottingDemo, onSelectUnit
         </article>
 
         {/* DIRECTIONAL ARMOR & SUBSYSTEM DAMAGE */}
-        <article className="sheet">
+        <article className="sheet" data-folder-tab="FILE ORD-9 · ARMOR & BALLISTICS">
           <span className="manual-code">BALLISTICS & MODULE DAMAGE (NO ARCADE HP)</span>
           <h3>Directional Armor & Granular Subsystems</h3>
           <p>
@@ -175,7 +175,7 @@ export function GameMechanicsView({ datasets, onJumpToSpottingDemo, onSelectUnit
 
       {/* ASYMMETRIC CAPTURE & AIR-RANGE CALCULATOR */}
       <div className="mechanics-grid">
-        <article className="sheet">
+        <article className="sheet" data-folder-tab="FILE G-4 · CAPTURE & DEPOT RAIDS">
           <span className="manual-code">ASYMMETRIC ECONOMIES & BEUTEPANZER</span>
           <h3>Battlefield Capture & Enemy Depot Raids</h3>
           <p>
@@ -192,7 +192,7 @@ export function GameMechanicsView({ datasets, onJumpToSpottingDemo, onSelectUnit
           </div>
         </article>
 
-        <article className="sheet">
+        <article className="sheet" data-folder-tab="FILE A-3 · AIR RANGE & CARRIERS">
           <span className="manual-code">LIVE AIR-RANGE & COASTAL CARRIER SIMULATOR</span>
           <h3>Air Support Eligibility vs. Base Distance</h3>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', alignItems: 'center', margin: '0.6rem 0' }}>
@@ -233,7 +233,7 @@ export function GameMechanicsView({ datasets, onJumpToSpottingDemo, onSelectUnit
       </div>
 
       {/* BETWEEN-BATTLE PERSISTENCE LOOP */}
-      <div className="sheet">
+      <div className="sheet" data-folder-tab="FILE S-4 · BATTALION PERSISTENCE">
         <span className="manual-code">CAMPAIGN & PERSISTENT BATTALION LIFECYCLE</span>
         <h3 style={{ marginBottom: '0.85rem' }}>Between-Battle Recovery, Repair, Upgrade & Resupply</h3>
         <div className="persistence-steps">

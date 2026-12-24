@@ -150,7 +150,7 @@ export function CampaignsView({ datasets, initialBattleId, onSelectUnit, onOpenS
             ))}
           </div>
 
-          <article className="sheet">
+          <article className="sheet" data-folder-tab={`OPORD 0${activeBattle.mission_order} · ${activeBattle.year} BRIEFING`}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.6rem', borderBottom: '1.5px solid var(--rule-ink)', paddingBottom: '0.75rem', marginBottom: '1rem' }}>
               <div>
                 <span className="manual-code">

@@ -727,7 +727,7 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
       </aside>
 
       {/* RIGHT TOPOGRAPHIC VISUALIZER */}
-      <div className="canvas-panel">
+      <div className="canvas-panel" data-folder-tab="FM 6-40 · OPTICS & LOS PLOT">
         <div className="canvas-header">
           <div>
             <span className="manual-code">

@@ -42,15 +42,14 @@
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Archival Paper Grain & Topographic Texture Layers */
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.19  0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Archival Manila Folder & Rag-Paper Grain Textures */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.19  0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
   --sheet-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42  0 0 0 0 0.34  0 0 0 0 0.22  0 0 0 0.085 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23s)'/%3E%3C/svg%3E");
-  --topo-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cg fill='none' stroke='%238c7b60' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M-20 75 Q90 35 185 88 T380 72'/%3E%3Cpath d='M-20 120 Q105 80 198 134 T380 116'/%3E%3Cpath d='M-20 245 Q85 288 180 232 T380 250'/%3E%3Cpath d='M-20 292 Q100 330 192 278 T380 295'/%3E%3Cellipse cx='265' cy='180' rx='66' ry='34' transform='rotate(-14 265 180)'/%3E%3Cellipse cx='265' cy='180' rx='38' ry='18' transform='rotate(-14 265 180)'/%3E%3C/g%3E%3C/svg%3E");
 
   /* Elevation & Radii */
   --radius-sm: 3px;
-  --radius-md: 6px;
-  --shadow-sheet: 0 3px 12px rgba(33, 28, 22, 0.09), 0 1px 2px rgba(33, 28, 22, 0.07), inset 0 0 28px rgba(154, 134, 98, 0.13);
+  --radius-md: 5px;
+  --shadow-sheet: 3px 3px 0 #d8ccb1, 4px 4px 0 rgba(112, 101, 85, 0.55), 0 6px 14px rgba(33, 28, 22, 0.08), inset 0 0 24px rgba(154, 134, 98, 0.11);
   --shadow-modal: 0 18px 48px rgba(33, 28, 22, 0.28), inset 0 0 34px rgba(154, 134, 98, 0.14);
   --max-width: 1320px;
 }
@@ -70,20 +69,12 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   color: var(--ink-primary);
-  background-color: #ebe3cf;
+  background-color: #e0d6be;
   background-image:
     var(--paper-grain),
-    var(--topo-tile),
-    radial-gradient(ellipse at 14% 10%, rgba(168, 144, 102, 0.22), transparent 46%),
-    radial-gradient(ellipse at 86% 85%, rgba(146, 121, 84, 0.20), transparent 52%),
-    radial-gradient(ellipse at 50% 45%, rgba(251, 248, 238, 0.35), rgba(206, 192, 162, 0.24)),
-    repeating-linear-gradient(
-      0deg,
-      rgba(68, 56, 40, 0.025) 0px,
-      rgba(68, 56, 40, 0.025) 1px,
-      transparent 1px,
-      transparent 4px
-    );
+    radial-gradient(ellipse at 18% 12%, rgba(250, 245, 232, 0.32), transparent 52%),
+    radial-gradient(ellipse at 85% 88%, rgba(132, 112, 78, 0.20), transparent 55%),
+    linear-gradient(180deg, rgba(246, 239, 223, 0.22) 0%, rgba(186, 170, 138, 0.18) 100%);
   background-attachment: fixed;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -1062,7 +1053,7 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
   gap: 0.55rem;
-  margin-bottom: 1rem;
+  margin-bottom: 2.25rem;
 }
 
 .battle-tab {
@@ -1183,7 +1174,7 @@ a:hover {
   color: var(--ink-secondary);
 }
 
-/* Textured archival surfaces across all manual sheets and cards */
+/* Textured manila cardstock folders & archival surfaces */
 .hero-sheet,
 .sheet,
 .unit-card,
@@ -1191,11 +1182,91 @@ a:hover {
 .spotting-controls,
 .canvas-panel,
 .modal-sheet {
-  background-color: #f9f4e7;
+  background-color: #f6eedb;
   background-image:
     var(--sheet-grain),
-    radial-gradient(ellipse at 0% 0%, rgba(162, 140, 102, 0.10), transparent 55%),
-    radial-gradient(ellipse at 100% 100%, rgba(150, 126, 88, 0.12), transparent 55%);
+    radial-gradient(ellipse at 0% 0%, rgba(168, 145, 104, 0.11), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(150, 126, 88, 0.14), transparent 55%);
+}
+
+/* Authentic Military Manila Filing Folder Tabs */
+.hero-sheet {
+  overflow: visible;
+  margin-top: 1.65rem;
+  border-top-left-radius: 0;
+}
+
+[data-folder-tab] {
+  position: relative;
+  margin-top: 1.65rem;
+  border-top-left-radius: 0;
+}
+
+.overview-grid {
+  row-gap: 1.9rem;
+}
+
+.overview-grid [data-folder-tab] {
+  margin-top: 1.45rem;
+}
+
+[data-folder-tab]::before {
+  content: attr(data-folder-tab);
+  position: absolute;
+  top: -1.62rem;
+  left: -1.5px;
+  height: 1.65rem;
+  padding: 0 0.85rem 0 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  background-color: #efe4c8;
+  background-image: var(--sheet-grain);
+  border: 1.5px solid var(--rule-strong);
+  border-bottom: none;
+  border-radius: 4px 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  box-shadow: inset 0 2px 0 rgba(255, 252, 244, 0.55);
+  white-space: nowrap;
+}
+
+.hero-sheet[data-folder-tab]::before {
+  border-color: var(--rule-ink);
+  background-color: #ecdfbe;
+  color: var(--ink-primary);
+}
+
+.canvas-panel[data-folder-tab]::before {
+  border-color: var(--rule-ink);
+}
+
+/* Subtle vintage rubber-stamped military classification mark */
+.dossier-stamp {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.4rem;
+  padding: 0.28rem 0.65rem;
+  border: 2px solid rgba(155, 57, 38, 0.34);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(155, 57, 38, 0.42);
+  transform: rotate(-3deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 720px) {
+  .dossier-stamp {
+    display: none;
+  }
 }
 
 .filter-bar,
@@ -1204,12 +1275,12 @@ a:hover {
 .airbase-item,
 .step-box,
 .probe-readout {
-  background-color: #ede4cf;
+  background-color: #eae0c7;
   background-image: var(--sheet-grain);
 }
 
 .portal-header {
-  background-color: rgba(238, 230, 212, 0.95);
+  background-color: rgba(232, 223, 200, 0.96);
   background-image: var(--sheet-grain);
 }
 
