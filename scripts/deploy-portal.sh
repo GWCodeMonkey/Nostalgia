@@ -144,7 +144,9 @@ case "${DEPLOY_PROTOCOL}" in
 
   sftp|ftps)
     command -v lftp >/dev/null 2>&1 || { echo "ERROR: lftp is required for DEPLOY_PROTOCOL=${DEPLOY_PROTOCOL}" >&2; exit 1; }
-    MIRROR_FLAGS="--reverse --delete --verbose --parallel=4 --overwrite"
+    # Use single-connection sequential transfer (--parallel=1 + connection-limit 1)
+    # because shared-hosting FTP/FTPS servers frequently reject burst parallel TLS logins.
+    MIRROR_FLAGS="--reverse --delete --verbose --parallel=1 --overwrite"
     if [[ "${DRY_RUN}" == "true" ]]; then
       MIRROR_FLAGS="${MIRROR_FLAGS} --dry-run"
     fi
@@ -159,11 +161,14 @@ case "${DEPLOY_PROTOCOL}" in
     if [[ "${DEPLOY_PROTOCOL}" == "ftps" ]]; then
       lftp -u "${DEPLOY_USER},${DEPLOY_PASSWORD}" -p "${DEPLOY_PORT}" "${DEPLOY_HOST}" <<EOF
 set cmd:fail-exit yes
+set net:connection-limit 1
+set net:max-retries 3
+set net:timeout 25
+set ftp:passive-mode true
+set ftp:ssl-allow true
 set ftp:ssl-force true
 set ftp:ssl-protect-data true
 set ssl:verify-certificate ${SSL_VERIFY}
-set net:max-retries 3
-set net:timeout 20
 mkdir -p -f "${DEPLOY_REMOTE_DIR}"
 mirror ${MIRROR_FLAGS} "${DIST_DIR}" "${DEPLOY_REMOTE_DIR}"
 bye
@@ -172,9 +177,10 @@ EOF
       if [[ -n "${TMP_KEY}" ]]; then
         lftp -u "${DEPLOY_USER}," "sftp://${DEPLOY_HOST}:${DEPLOY_PORT}" <<EOF
 set cmd:fail-exit yes
+set net:connection-limit 1
 set sftp:connect-program "ssh -a -x -i ${TMP_KEY} -o StrictHostKeyChecking=accept-new"
 set net:max-retries 3
-set net:timeout 20
+set net:timeout 25
 mkdir -p -f "${DEPLOY_REMOTE_DIR}"
 mirror ${MIRROR_FLAGS} "${DIST_DIR}" "${DEPLOY_REMOTE_DIR}"
 bye
@@ -182,9 +188,10 @@ EOF
       else
         lftp -u "${DEPLOY_USER},${DEPLOY_PASSWORD}" "sftp://${DEPLOY_HOST}:${DEPLOY_PORT}" <<EOF
 set cmd:fail-exit yes
+set net:connection-limit 1
 set sftp:auto-confirm yes
 set net:max-retries 3
-set net:timeout 20
+set net:timeout 25
 mkdir -p -f "${DEPLOY_REMOTE_DIR}"
 mirror ${MIRROR_FLAGS} "${DIST_DIR}" "${DEPLOY_REMOTE_DIR}"
 bye
