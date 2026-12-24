@@ -1,0 +1,59 @@
+name: Deploy Nostalgia Portal
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'portal/**'
+      - 'data/**'
+      - 'scripts/deploy-portal.sh'
+      - '.github/workflows/deploy-portal.yml'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (build and preview file changes without uploading)'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: deploy-nostalgia-portal
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy to preview.gadgetwrangler.com/Nostalgia/
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Nostalgia repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: portal/package-lock.json
+
+      - name: Install deployment tools (lftp & rsync)
+        run: sudo apt-get update && sudo apt-get install -y lftp rsync
+
+      - name: Build and deploy portal
+        env:
+          DEPLOY_PROTOCOL: ${{ secrets.DEPLOY_PROTOCOL || 'ftps' }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ secrets.DEPLOY_PORT }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_PASSWORD: ${{ secrets.DEPLOY_PASSWORD }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_REMOTE_DIR: ${{ secrets.DEPLOY_REMOTE_DIR }}
+          DEPLOY_ALLOW_SELF_SIGNED_CERT: ${{ secrets.DEPLOY_ALLOW_SELF_SIGNED_CERT || 'false' }}
+        run: |
+          chmod +x scripts/deploy-portal.sh
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ./scripts/deploy-portal.sh --dry-run
+          else
+            ./scripts/deploy-portal.sh
+          fi

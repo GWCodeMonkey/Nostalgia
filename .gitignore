@@ -3,6 +3,9 @@ node_modules/
 portal/dist/
 portal/public/data/
 
+# Local deployment secrets (never commit)
+.env.deploy
+
 # OS & Editor files
 .DS_Store
 Thumbs.db

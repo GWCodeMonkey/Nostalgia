@@ -36,16 +36,35 @@ Nostalgia/
 
 ---
 
-## Build & Static Shared-Hosting Deployment (`preview.gadgetwrangler.com/Nostalgia/`)
+## Automated Deployment (`preview.gadgetwrangler.com/Nostalgia/`)
 
 The portal builds to **100% static files** (no VPS, Node runtime, or `.htaccess` rewrites required).
 
+### GitHub Actions CI/CD (`.github/workflows/deploy-portal.yml`)
+Every push to `main` touching `portal/**` or `data/**` (or manual **Run workflow** dispatch, including a `--dry-run` option) automatically syncs all 6 JSON datasets, compiles `portal/dist/`, and mirrors the files to shared hosting via `scripts/deploy-portal.sh`.
+
+Add these **Repository Secrets** under **GitHub → Settings → Secrets and variables → Actions**:
+
+| Secret Name | Required? | Description / Example |
+| :--- | :--- | :--- |
+| `DEPLOY_HOST` | **Yes** | FTP/SFTP/SSH hostname (e.g., `ftp.gadgetwrangler.com` or your cPanel server host) |
+| `DEPLOY_USER` | **Yes** | Hosting FTP/SFTP/SSH username |
+| `DEPLOY_REMOTE_DIR` | **Yes** | Target `/Nostalgia` directory on host (e.g., `/public_html/preview/Nostalgia` or `/Nostalgia` for a scoped FTP user) |
+| `DEPLOY_PASSWORD` | **Yes** *(for FTPS / password SFTP)* | FTP/SFTP account password |
+| `DEPLOY_SSH_KEY` | **Yes** *(only for SSH/rsync or key SFTP)* | Full private SSH key (PEM/OpenSSH); omit if using `DEPLOY_PASSWORD` |
+| `DEPLOY_PROTOCOL` | Optional | `ftps` *(default)*, `sftp`, or `ssh` (`rsync` over SSH) |
+| `DEPLOY_PORT` | Optional | Defaults to `21` for `ftps` or `22` for `sftp`/`ssh` |
+| `DEPLOY_ALLOW_SELF_SIGNED_CERT` | Optional | Set to `true` only if shared hosting presents a cPanel hostname TLS cert mismatch |
+
+### Manual Local Build & Deploy
 ```bash
-cd portal
-npm ci
-npm run build
+# 1. Copy the template and fill in your credentials (.env.deploy is gitignored)
+cp .env.deploy.example .env.deploy
+
+# 2. Preview changes without uploading
+./scripts/deploy-portal.sh --dry-run
+
+# 3. Build and deploy live
+./scripts/deploy-portal.sh
 ```
 
-`npm run build` automatically runs `scripts/sync-data.mjs` to copy all 6 canonical JSON files from `../data/` into `portal/public/data/` and compiles the production bundle into `portal/dist/` with Vite `base: '/Nostalgia/'`.
-
-Upload the contents of `portal/dist/` (`index.html`, `favicon.svg`, `assets/`, and `data/`) directly into the `/Nostalgia/` directory on `preview.gadgetwrangler.com`.
