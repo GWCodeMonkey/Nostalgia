@@ -57,7 +57,7 @@ DEPLOY_REMOTE_DIR="${DEPLOY_REMOTE_DIR:-}"
 DEPLOY_ALLOW_SELF_SIGNED_CERT="${DEPLOY_ALLOW_SELF_SIGNED_CERT:-false}"
 
 if [[ -z "${DEPLOY_PORT:-}" ]]; then
-  if [[ "${DEPLOY_PROTOCOL}" == "ftps" ]]; then
+  if [[ "${DEPLOY_PROTOCOL}" == "ftps" || "${DEPLOY_PROTOCOL}" == "ftp" ]]; then
     DEPLOY_PORT="21"
   else
     DEPLOY_PORT="22"
@@ -82,7 +82,7 @@ if [[ "${DEPLOY_PROTOCOL}" == "ssh" && -z "${DEPLOY_SSH_KEY}" ]]; then
 fi
 
 if [[ "${DEPLOY_PROTOCOL}" != "ssh" && -z "${DEPLOY_PASSWORD}" && -z "${DEPLOY_SSH_KEY}" ]]; then
-  echo "ERROR: Provide DEPLOY_PASSWORD (for ftps/sftp) or DEPLOY_SSH_KEY (for sftp/ssh)." >&2
+  echo "ERROR: Provide DEPLOY_PASSWORD (for ftps/ftp/sftp) or DEPLOY_SSH_KEY (for sftp/ssh)." >&2
   exit 1
 fi
 
@@ -142,10 +142,10 @@ case "${DEPLOY_PROTOCOL}" in
     rsync "${RSYNC_FLAGS[@]}" -e "${SSH_CMD}" "${DIST_DIR}/" "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_REMOTE_DIR%/}/"
     ;;
 
-  sftp|ftps)
+  sftp|ftps|ftp)
     command -v lftp >/dev/null 2>&1 || { echo "ERROR: lftp is required for DEPLOY_PROTOCOL=${DEPLOY_PROTOCOL}" >&2; exit 1; }
     # Use single-connection sequential transfer (--parallel=1 + connection-limit 1)
-    # because shared-hosting FTP/FTPS servers frequently reject burst parallel TLS logins.
+    # because shared-hosting FTP/FTPS servers frequently reject burst parallel logins.
     MIRROR_FLAGS="--reverse --delete --verbose --parallel=1 --overwrite"
     if [[ "${DRY_RUN}" == "true" ]]; then
       MIRROR_FLAGS="${MIRROR_FLAGS} --dry-run"
@@ -169,6 +169,21 @@ set ftp:ssl-allow true
 set ftp:ssl-force true
 set ftp:ssl-protect-data true
 set ssl:verify-certificate ${SSL_VERIFY}
+ls . >/dev/null
+mkdir -p -f "${DEPLOY_REMOTE_DIR}"
+mirror ${MIRROR_FLAGS} "${DIST_DIR}" "${DEPLOY_REMOTE_DIR}"
+bye
+EOF
+    elif [[ "${DEPLOY_PROTOCOL}" == "ftp" ]]; then
+      echo "WARNING: Using unencrypted plain FTP (DEPLOY_PROTOCOL=ftp). Prefer sftp or ssh if your host supports it."
+      lftp -u "${DEPLOY_USER},${DEPLOY_PASSWORD}" -p "${DEPLOY_PORT}" "${DEPLOY_HOST}" <<EOF
+set cmd:fail-exit yes
+set net:connection-limit 1
+set net:max-retries 3
+set net:timeout 25
+set ftp:passive-mode true
+set ftp:ssl-allow false
+ls . >/dev/null
 mkdir -p -f "${DEPLOY_REMOTE_DIR}"
 mirror ${MIRROR_FLAGS} "${DIST_DIR}" "${DEPLOY_REMOTE_DIR}"
 bye
@@ -181,6 +196,7 @@ set net:connection-limit 1
 set sftp:connect-program "ssh -a -x -i ${TMP_KEY} -o StrictHostKeyChecking=accept-new"
 set net:max-retries 3
 set net:timeout 25
+ls . >/dev/null
 mkdir -p -f "${DEPLOY_REMOTE_DIR}"
 mirror ${MIRROR_FLAGS} "${DIST_DIR}" "${DEPLOY_REMOTE_DIR}"
 bye
@@ -192,6 +208,7 @@ set net:connection-limit 1
 set sftp:auto-confirm yes
 set net:max-retries 3
 set net:timeout 25
+ls . >/dev/null
 mkdir -p -f "${DEPLOY_REMOTE_DIR}"
 mirror ${MIRROR_FLAGS} "${DIST_DIR}" "${DEPLOY_REMOTE_DIR}"
 bye
@@ -201,7 +218,7 @@ EOF
     ;;
 
   *)
-    echo "ERROR: Unsupported DEPLOY_PROTOCOL '${DEPLOY_PROTOCOL}'. Use 'ftps', 'sftp', or 'ssh'." >&2
+    echo "ERROR: Unsupported DEPLOY_PROTOCOL '${DEPLOY_PROTOCOL}'. Use 'ftps', 'ftp', 'sftp', or 'ssh'." >&2
     exit 1
     ;;
 esac
