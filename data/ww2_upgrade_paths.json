@@ -1,0 +1,1770 @@
+{
+  "metadata": {
+    "dataset_name": "WWII 3D Tactical Battle Simulation — Era-Gated Unit Upgrade & Retrofit Paths",
+    "version": "1.0.0",
+    "created_date": "2026-12-24",
+    "shared_source_of_truth": true,
+    "nations_covered": 8,
+    "total_trees": 21,
+    "total_upgrade_nodes": 95,
+    "unique_linked_units": 78,
+    "upgrade_type_legend": {
+      "base": "Initial baseline hull, squad, aircraft, or vessel unlocked at campaign start or introduction year.",
+      "in_hull_retrofit": "Between-battle field/depot upgrade applied directly to surviving veteran hulls or squads without purchasing a brand-new unit.",
+      "doctrinal_next_gen": "Next-generation replacement chassis, aircraft, or specialized organization unlocked as service_years advance.",
+      "field_refit": "Naval shipyard or coastal/electronic refit (radar, AA guns, Schnorchel, deck-park expansion) applied to surviving vessels."
+    }
+  },
+  "captured_trophy_track": {
+    "title": "Battlefield Capture & Trophy Equipment (Beutepanzer)",
+    "summary": "Any nation may recover abandoned, immobilized, or bailed-out enemy hulls and infantry weapons during combat and repair them between battles.",
+    "mechanics": [
+      "Recovered enemy tanks, half-tracks, AT guns, and SMGs join the persistent battalion roster under a Trophy / Captured designation.",
+      "Captured units retain their original historical armor, gun, and vision_profile (e.g., capturing a Panther gives Zeiss optics and 7.5 cm L/70 punch).",
+      "Supply Penalty: Maintaining captured equipment draws from scarcer, costlier enemy-caliber ammunition and spare-parts pools.",
+      "Depot Raid Counterplay: Overrunning enemy bases, supply dumps, and logistics convoys directly replenishes enemy-caliber shells, spares, and weapons caches."
+    ]
+  },
+  "nations": [
+    {
+      "nation": "United States",
+      "doctrine_tagline": "Standardized modular retrofits, rapid FM radio nets, wet-stowage survivability, and high-tempo carrier/tactical air.",
+      "trees": [
+        {
+          "tree_id": "us-armor-medium-heavy",
+          "branch": "armor_and_vehicles",
+          "title": "Medium & Heavy Tank Progression",
+          "summary": "From stopgap M3 Lee sponson hulls to modular M4 Sherman gun/suspension retrofits and the heavy M26 Pershing.",
+          "nodes": [
+            {
+              "node_id": "us-m3-lee",
+              "label": "M3 Lee (75 mm Sponson)",
+              "linked_unit_id": "us-m3-lee-grant",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "75 mm hull sponson + 37 mm turret",
+                "SCR-508 FM radio"
+              ],
+              "retrofit_notes": "Early-war stopgap medium tank before full 75 mm turret production."
+            },
+            {
+              "node_id": "us-m4-75",
+              "label": "M4 / M4A1 Sherman (75 mm)",
+              "linked_unit_id": "us-m4-sherman",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-m3-lee"
+              ],
+              "stat_deltas": [
+                "Full 360° 75 mm turret + gyrostabilizer",
+                "Superior reliability & modular spares"
+              ],
+              "retrofit_notes": "Standardized Allied workhorse chassis; easily maintained between battles."
+            },
+            {
+              "node_id": "us-m4-76w",
+              "label": "M4A3(76)W Wet Stowage",
+              "linked_unit_id": "us-m4-sherman",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "us-m4-75"
+              ],
+              "stat_deltas": [
+                "75 mm M3 → 76 mm M1A1 (+45% AP pen)",
+                "Wet ammo stowage (halves cook-off risk)",
+                "360° all-around vision cupola"
+              ],
+              "retrofit_notes": "In-hull turret & stowage retrofit keeping veteran Sherman crews in action against Panthers."
+            },
+            {
+              "node_id": "us-m4-e8",
+              "label": "M4A3E8 'Easy Eight' (HVSS)",
+              "linked_unit_id": "us-m4-sherman",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1945,
+              "tier_column": 3,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "us-m4-76w"
+              ],
+              "stat_deltas": [
+                "Wide HVSS tracks (-30% mud bogging)",
+                "HVAP tungsten shells unlocked",
+                "Improved turret balance"
+              ],
+              "retrofit_notes": "Peak Sherman field upgrade with top off-road mobility in winter/mud."
+            },
+            {
+              "node_id": "us-m26",
+              "label": "M26 Pershing (90 mm Heavy)",
+              "linked_unit_id": "us-m26-pershing",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1945,
+              "tier_column": 3,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-m4-76w"
+              ],
+              "stat_deltas": [
+                "90 mm M3 gun (penetrates Tiger I / Panther glacis)",
+                "102 mm sloped front hull"
+              ],
+              "retrofit_notes": "Late-war heavy breakthrough replacement fielded at Remagen."
+            }
+          ]
+        },
+        {
+          "tree_id": "us-recon-td",
+          "branch": "armor_and_vehicles",
+          "title": "Light Recon & Tank Destroyer Branch",
+          "summary": "Fast open-topped ambush tank destroyers and lightweight cavalry recon tanks.",
+          "nodes": [
+            {
+              "node_id": "us-m3-stuart",
+              "label": "M3 / M5 Stuart (37 mm)",
+              "linked_unit_id": "us-m3-m5-stuart",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "58 km/h scouting speed",
+                "Compact 37 mm flanker"
+              ],
+              "retrofit_notes": "Fast early cavalry light tank."
+            },
+            {
+              "node_id": "us-m24",
+              "label": "M24 Chaffee (75 mm Light)",
+              "linked_unit_id": "us-m24-chaffee",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-m3-stuart"
+              ],
+              "stat_deltas": [
+                "37 mm → lightweight 75 mm M6 gun",
+                "Torsion-bar suspension + twin vision cupolas"
+              ],
+              "retrofit_notes": "Replaced Stuarts late-war with medium-tank punch at light-tank speed."
+            },
+            {
+              "node_id": "us-m10",
+              "label": "M10 Wolverine (3-inch TD)",
+              "linked_unit_id": "us-m10-wolverine",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Open-top 360° spotting turret",
+                "76.2 mm M7 AT gun"
+              ],
+              "retrofit_notes": "First U.S. turreted tank destroyer."
+            },
+            {
+              "node_id": "us-m18",
+              "label": "M18 Hellcat (76 mm Fast TD)",
+              "linked_unit_id": "us-m18-hellcat",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-m10"
+              ],
+              "stat_deltas": [
+                "80+ km/h sprint flanker",
+                "Fast power turret traverse"
+              ],
+              "retrofit_notes": "Purpose-built ambush predator; trades armor for blistering speed."
+            },
+            {
+              "node_id": "us-m36",
+              "label": "M36 Jackson (90 mm TD)",
+              "linked_unit_id": "us-m36-jackson",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 3,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "us-m10"
+              ],
+              "stat_deltas": [
+                "3-inch → 90 mm M3 gun",
+                "Defeats Panther & Tiger frontally"
+              ],
+              "retrofit_notes": "Direct 90 mm turret retrofit onto M10-series hull."
+            }
+          ]
+        },
+        {
+          "tree_id": "us-infantry-mod",
+          "branch": "infantry_and_support",
+          "title": "Infantry Firepower & AT Modernization",
+          "summary": "Semi-automatic M1 Garand baseline upgraded with Bazookas, extra BARs, and mechanized half-track support.",
+          "nodes": [
+            {
+              "node_id": "us-rifle-42",
+              "label": "1942 Rifle Squad (M1 Garand + 1 BAR)",
+              "linked_unit_id": "us-army-rifle-squad-and-division",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1942,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Semi-auto M1 Garand base volume",
+                "1 × M1918A2 BAR"
+              ],
+              "retrofit_notes": "High baseline rifle cadence compared to bolt-action peers."
+            },
+            {
+              "node_id": "us-rifle-44",
+              "label": "1944 Rifle Squad (+ Bazooka & 2× BAR)",
+              "linked_unit_id": "us-army-rifle-squad-and-division",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "us-rifle-42"
+              ],
+              "stat_deltas": [
+                "+ M9 Bazooka 2.36-in HEAT AT",
+                "+2nd BAR & SCR-536/300 radio link",
+                "+ Rifle grenades"
+              ],
+              "retrofit_notes": "Between-battle TO&E upgrade drastically boosting squad anti-armor & suppression."
+            },
+            {
+              "node_id": "us-mech-inf",
+              "label": "Armored Infantry (M3 Half-Track)",
+              "linked_unit_id": "us-armored-infantry-squad",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-rifle-42"
+              ],
+              "stat_deltas": [
+                "Organic M3 Half-Track with .50-cal M2HB",
+                "60 mm mortar & AT rocket teams"
+              ],
+              "retrofit_notes": "Mechanized battalion infantry keeping pace with Sherman columns."
+            },
+            {
+              "node_id": "us-usmc-44",
+              "label": "1944 USMC 3-Fire-Team Assault Squad",
+              "linked_unit_id": "usmc-rifle-squad",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-rifle-42"
+              ],
+              "stat_deltas": [
+                "13 men / 3× BAR fire teams",
+                "M2 Flamethrower & satchel support"
+              ],
+              "retrofit_notes": "Peak Pacific island bunker-clearing squad organization."
+            }
+          ]
+        },
+        {
+          "tree_id": "us-air-naval",
+          "branch": "aircraft",
+          "title": "Tactical Air & Carrier Fighter Progression",
+          "summary": "From early P-40/Wildcat lines to bubble-canopy P-47/P-51 and Essex carrier Hellcat/Corsair dominance.",
+          "nodes": [
+            {
+              "node_id": "us-p40",
+              "label": "P-40 Warhawk",
+              "linked_unit_id": "us-p40-warhawk",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "6 × .50-cal MGs",
+                "420 km combat radius from rough strips"
+              ],
+              "retrofit_notes": "Early-war tactical fighter-bomber."
+            },
+            {
+              "node_id": "us-p47",
+              "label": "P-47D Thunderbolt (Bubble Canopy)",
+              "linked_unit_id": "us-p47-thunderbolt",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-p40"
+              ],
+              "stat_deltas": [
+                "8 × .50-cal + 2,500 lb bombs / HVAR rockets",
+                "720 km radius + 310° bubble view"
+              ],
+              "retrofit_notes": "Premier Allied armored fighter-bomber."
+            },
+            {
+              "node_id": "us-p51",
+              "label": "P-51D Mustang",
+              "linked_unit_id": "us-p51-mustang",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-p47"
+              ],
+              "stat_deltas": [
+                "1,100 km deep escort radius",
+                "703 km/h top speed"
+              ],
+              "retrofit_notes": "Long-range air-superiority escort & strafer."
+            },
+            {
+              "node_id": "us-f4f",
+              "label": "F4F / FM-2 Wildcat (CVE Carrier)",
+              "linked_unit_id": "us-f4f-wildcat",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Escort-carrier (Casablanca CVE) & Henderson Field capable"
+              ],
+              "retrofit_notes": "Rugged early Pacific carrier fighter."
+            },
+            {
+              "node_id": "us-f6f",
+              "label": "F6F Hellcat / F4U Corsair (Essex CV)",
+              "linked_unit_id": "us-f6f-hellcat",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-f4f"
+              ],
+              "stat_deltas": [
+                "610–660 km carrier combat radius",
+                "Heavy rocket/bomb CAS payload"
+              ],
+              "retrofit_notes": "Dominant offshore carrier strike fighters."
+            }
+          ]
+        },
+        {
+          "tree_id": "us-naval-refit",
+          "branch": "naval",
+          "title": "Amphibious Craft & Destroyer Refits",
+          "summary": "Scaling coastal landing lift and close-inshore AA/radar NGFS refits.",
+          "nodes": [
+            {
+              "node_id": "us-lcvp-node",
+              "label": "LCVP Higgins Boat",
+              "linked_unit_id": "us-lcvp-higgins",
+              "linked_dataset": "naval",
+              "unlock_year": 1942,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "36 troops or 1 Jeep",
+                "0.9 m beaching draft"
+              ],
+              "retrofit_notes": "First-wave infantry beaching craft."
+            },
+            {
+              "node_id": "us-lcm-node",
+              "label": "LCM(3) / LCM(6) Tank Lighter",
+              "linked_unit_id": "us-lcm3-lcm6",
+              "linked_dataset": "naval",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-lcvp-node"
+              ],
+              "stat_deltas": [
+                "1 × M4 Sherman + twin .50-cal",
+                "All-steel welded hull"
+              ],
+              "retrofit_notes": "Single-tank & truck beaching ferry."
+            },
+            {
+              "node_id": "us-lct-node",
+              "label": "LCT Mk 5/6 & LST Mk 2",
+              "linked_unit_id": "us-lct-mk5-mk6",
+              "linked_dataset": "naval",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "us-lcm-node"
+              ],
+              "stat_deltas": [
+                "4–20 tanks per beaching wave",
+                "20 mm/40 mm self-defense"
+              ],
+              "retrofit_notes": "Platoon- to company-scale amphibious armor landing."
+            },
+            {
+              "node_id": "us-fletcher-early",
+              "label": "Fletcher DD (Early Round Bridge)",
+              "linked_unit_id": "us-fletcher-dd",
+              "linked_dataset": "naval",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "5 × 5-in/38 DP + Mk 37 radar fire control"
+              ],
+              "retrofit_notes": "Responsive close-inshore 5-inch NGFS destroyer."
+            },
+            {
+              "node_id": "us-fletcher-late",
+              "label": "Fletcher DD (1944–45 VT & Heavy AA Refit)",
+              "linked_unit_id": "us-fletcher-dd",
+              "linked_dataset": "naval",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "field_refit",
+              "prerequisites": [
+                "us-fletcher-early"
+              ],
+              "stat_deltas": [
+                "+10 × 40 mm Bofors + VT proximity shells",
+                "Upgraded CIC radar fighter control"
+              ],
+              "retrofit_notes": "Anti-kamikaze & airburst shore-bombardment refit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nation": "Germany",
+      "doctrine_tagline": "High-cost precision Zeiss optics, universal tank radios, long-gun in-hull retrofits, and elite heavy armor constrained by fuel and recovery.",
+      "trees": [
+        {
+          "tree_id": "de-armor-main",
+          "branch": "armor_and_vehicles",
+          "title": "Panzer IV Retrofits & Heavy Cat Progression",
+          "summary": "Extending the Panzer IV chassis from short support gun to long L/48 + Schürzen, branching into Panther and Tiger I/II.",
+          "nodes": [
+            {
+              "node_id": "de-pz3",
+              "label": "Panzer III Ausf. F–J (5 cm)",
+              "linked_unit_id": "de-panzer-iii",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "3-man turret + FuG 5 radio + Zeiss optics"
+              ],
+              "retrofit_notes": "Early-war Blitzkrieg armored spearhead."
+            },
+            {
+              "node_id": "de-pz4-short",
+              "label": "Panzer IV Ausf. D/F1 (Short 7.5 cm L/24)",
+              "linked_unit_id": "de-panzer-iv",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "High-explosive infantry support gun",
+                "3-man turret + 360° cupola"
+              ],
+              "retrofit_notes": "Early close-support medium tank."
+            },
+            {
+              "node_id": "de-pz4-f2",
+              "label": "Panzer IV Ausf. F2 / G (Long 7.5 cm L/43)",
+              "linked_unit_id": "de-panzer-iv",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "de-pz4-short"
+              ],
+              "stat_deltas": [
+                "Short L/24 → high-velocity KwK 40 L/43",
+                "+30 mm bolted frontal armor"
+              ],
+              "retrofit_notes": "Crucial mid-war gun retrofit defeating T-34 and M4 Shermans at range."
+            },
+            {
+              "node_id": "de-pz4-h",
+              "label": "Panzer IV Ausf. H / J (L/48 + Schürzen)",
+              "linked_unit_id": "de-panzer-iv",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "de-pz4-f2"
+              ],
+              "stat_deltas": [
+                "7.5 cm KwK 40 L/48 gun",
+                "80 mm front hull + 5 mm Schürzen side skirts (defeats AT rifles/HEAT)"
+              ],
+              "retrofit_notes": "Workhorse late-war German medium tank retrofit."
+            },
+            {
+              "node_id": "de-panther",
+              "label": "Panzer V Panther (7.5 cm L/70)",
+              "linked_unit_id": "de-panzer-v-panther",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-pz3",
+                "de-pz4-f2"
+              ],
+              "stat_deltas": [
+                "80 mm sloped glacis (~140 mm eff.)",
+                "High-velocity L/70 gun + Zeiss 5× sight",
+                "High Realism final-drive maintenance cost"
+              ],
+              "retrofit_notes": "Premier long-range tank hunter."
+            },
+            {
+              "node_id": "de-tiger1",
+              "label": "Panzer VI Tiger I (8.8 cm L/56)",
+              "linked_unit_id": "de-panzer-vi-tiger-i",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-pz4-f2"
+              ],
+              "stat_deltas": [
+                "100 mm hull/turret + 8.8 cm KwK 36",
+                "Requires FAMO / heavy recovery"
+              ],
+              "retrofit_notes": "Heavy breakthrough & defensive anchor."
+            },
+            {
+              "node_id": "de-tiger2",
+              "label": "Panzer VI Tiger II (8.8 cm L/71)",
+              "linked_unit_id": "de-panzer-vi-tiger-ii",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 3,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-tiger1",
+                "de-panther"
+              ],
+              "stat_deltas": [
+                "150–185 mm sloped front armor",
+                "8.8 cm KwK 43 L/71",
+                "69 t weight exceeds most rural bridges"
+              ],
+              "retrofit_notes": "Apex heavy armor at extreme fuel & logistics cost."
+            }
+          ]
+        },
+        {
+          "tree_id": "de-stug-td",
+          "branch": "armor_and_vehicles",
+          "title": "Sturmgeschütz & Tank Destroyer Branch",
+          "summary": "Cost-effective casemate ambush hunters reusing Panzer III/38(t)/Panther hulls.",
+          "nodes": [
+            {
+              "node_id": "de-stug3-early",
+              "label": "StuG III Ausf. B–E (Short 7.5 cm)",
+              "linked_unit_id": "de-stug-iii",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Low ambush profile + scissors periscope"
+              ],
+              "retrofit_notes": "Infantry assault gun on Panzer III hull."
+            },
+            {
+              "node_id": "de-stug3-g",
+              "label": "StuG III Ausf. G (Long L/48 + Saukopf)",
+              "linked_unit_id": "de-stug-iii",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "de-stug3-early"
+              ],
+              "stat_deltas": [
+                "7.5 cm StuK 40 L/48 + 80 mm front + Schürzen",
+                "Remote roof MG 34"
+              ],
+              "retrofit_notes": "Germany's highest-scoring tank destroyer."
+            },
+            {
+              "node_id": "de-hetzer",
+              "label": "Jagdpanzer 38(t) 'Hetzer'",
+              "linked_unit_id": "de-jagdpanzer-38t-hetzer",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-stug3-g"
+              ],
+              "stat_deltas": [
+                "60 mm @ 60° sloped glacis",
+                "Ultra-low stealth silhouette (narrow right-side visibility)"
+              ],
+              "retrofit_notes": "Compact low-cost late-war ambush hunter."
+            },
+            {
+              "node_id": "de-jagdpanther",
+              "label": "Jagdpanther (8.8 cm L/71)",
+              "linked_unit_id": "de-jagdpanther",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 3,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-stug3-g"
+              ],
+              "stat_deltas": [
+                "8.8 cm PaK 43 L/71 + Panther mobility",
+                "1,600 m Zeiss frontal ID"
+              ],
+              "retrofit_notes": "Deadliest late-war casemate tank destroyer."
+            }
+          ]
+        },
+        {
+          "tree_id": "de-infantry-mod",
+          "branch": "infantry_and_support",
+          "title": "Heer Gruppe → Panzergrenadier & Sturmzug",
+          "summary": "Machine-gun-centric squads upgrading from MG 34 to MG 42, Panzerfausts, and StG 44 assault rifles.",
+          "nodes": [
+            {
+              "node_id": "de-inf-40",
+              "label": "1940 Heer Gruppe (Kar 98k + MG 34)",
+              "linked_unit_id": "de-heer-infantry-gruppe",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "MG 34 squad anchor (850 rpm)",
+                "Bolt-action riflemen"
+              ],
+              "retrofit_notes": "Early-war German infantry squad."
+            },
+            {
+              "node_id": "de-inf-43",
+              "label": "1943–44 Grenadier (+ MG 42 & Panzerfaust)",
+              "linked_unit_id": "de-heer-infantry-gruppe",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "de-inf-40"
+              ],
+              "stat_deltas": [
+                "MG 34 → MG 42 (1,200 rpm suppression)",
+                "+ Disposable Panzerfaust 60/100 HEAT"
+              ],
+              "retrofit_notes": "Massive close-range AT & suppression jump."
+            },
+            {
+              "node_id": "de-pzgr",
+              "label": "Panzergrenadier (Sd.Kfz. 251 + 2× MG 42)",
+              "linked_unit_id": "de-panzergrenadier-gruppe",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-inf-40"
+              ],
+              "stat_deltas": [
+                "Armored Sd.Kfz. 251 half-track mobility",
+                "2 × MG 42 + Panzerschreck support"
+              ],
+              "retrofit_notes": "Mechanized Panzer-division assault infantry."
+            },
+            {
+              "node_id": "de-sturmzug",
+              "label": "Volksgrenadier Sturmzug (StG 44)",
+              "linked_unit_id": "de-volksgrenadier-assault-squad",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "de-inf-43"
+              ],
+              "stat_deltas": [
+                "Full StG 44 assault rifle / MP 40 automatic loadout",
+                "Heavy Panzerfaust saturation"
+              ],
+              "retrofit_notes": "Lethal urban/forest close-quarters assault squad."
+            }
+          ]
+        },
+        {
+          "tree_id": "de-air-naval",
+          "branch": "aircraft",
+          "title": "Luftwaffe Tactical Fighter & Jet Progression",
+          "summary": "From Bf 109 and Ju 87 Stuka to Fw 190 Jabo ground-attackers and Me 262 twin-jets.",
+          "nodes": [
+            {
+              "node_id": "de-bf109-node",
+              "label": "Bf 109 E → G",
+              "linked_unit_id": "de-bf109",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "High climb rate",
+                "20 mm/30 mm nose cannon upgrade"
+              ],
+              "retrofit_notes": "Core Luftwaffe interceptor."
+            },
+            {
+              "node_id": "de-fw190-node",
+              "label": "Fw 190 A / F Jabo",
+              "linked_unit_id": "de-fw190",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-bf109-node"
+              ],
+              "stat_deltas": [
+                "Wide-track rugged landing gear + 310° canopy",
+                "4 × 20 mm cannon + 500 kg bomb"
+              ],
+              "retrofit_notes": "Replaced Stukas in contested late-war skies."
+            },
+            {
+              "node_id": "de-me262-node",
+              "label": "Me 262 Schwalbe / Sturmvogel",
+              "linked_unit_id": "de-me262",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 3,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "de-fw190-node"
+              ],
+              "stat_deltas": [
+                "870 km/h jet speed + 4 × 30 mm MK 108",
+                "Requires paved runways; 15 min low-alt loiter"
+              ],
+              "retrofit_notes": "Late-war jet interceptor/fast bomber."
+            }
+          ]
+        },
+        {
+          "tree_id": "de-naval-refit",
+          "branch": "naval",
+          "title": "Kriegsmarine Coastal & U-Boat Refits",
+          "summary": "Up-gunning landing barges into armored artillery platforms and Schnorchel U-Boat retrofits.",
+          "nodes": [
+            {
+              "node_id": "de-mfp-a",
+              "label": "Marinefährprahm (MFP Type A–C)",
+              "linked_unit_id": "de-mfp-marinefaehrprahm",
+              "linked_dataset": "naval",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Carries 3 × Panzer III/IV or 140 t cargo",
+                "1.35 m shallow beaching draft"
+              ],
+              "retrofit_notes": "Axis coastal logistics & landing barge."
+            },
+            {
+              "node_id": "de-mfp-af",
+              "label": "Artilleriefährprahm (AF Heavy Gunboat)",
+              "linked_unit_id": "de-mfp-marinefaehrprahm",
+              "linked_dataset": "naval",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "field_refit",
+              "prerequisites": [
+                "de-mfp-a"
+              ],
+              "stat_deltas": [
+                "Up to 100 mm concrete/steel armor",
+                "2 × 8.8 cm/10.5 cm + Flakvierling"
+              ],
+              "retrofit_notes": "Tough coastal floating battery."
+            },
+            {
+              "node_id": "de-sboot-node",
+              "label": "Schnellboot S-38 → S-100 (Kalotte)",
+              "linked_unit_id": "de-schnellboot-s100",
+              "linked_dataset": "naval",
+              "unlock_year": 1940,
+              "tier_column": 1,
+              "upgrade_type": "field_refit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Diesel 42 kt sprint + armored Kalotte bridge",
+                "3.7 cm stern autocannon + 4 torpedoes"
+              ],
+              "retrofit_notes": "Premier nocturnal Channel raider."
+            },
+            {
+              "node_id": "de-viic-node",
+              "label": "Type VIIC → VIIC/41 Schnorchel U-Boat",
+              "linked_unit_id": "de-type-viic-uboat",
+              "linked_dataset": "naval",
+              "unlock_year": 1940,
+              "tier_column": 2,
+              "upgrade_type": "field_refit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "1944 Schnorchel submerged diesel + 250 m crush depth",
+                "Acoustic T5 torpedoes"
+              ],
+              "retrofit_notes": "Coastal anti-invasion ambush refit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nation": "Soviet Union",
+      "doctrine_tagline": "Low-cost mass armor, sloped T-34 retrofits fixing early turret/radio limits, heavy IS-2/ISU-152 assault guns, and SMG shock squads.",
+      "trees": [
+        {
+          "tree_id": "su-armor-main",
+          "branch": "armor_and_vehicles",
+          "title": "T-34 Evolution & Heavy Breakthrough Branch",
+          "summary": "Transforming the radio-less 2-man early T-34 into the 3-man T-34-85, and KV-1 into IS-2/ISU-152.",
+          "nodes": [
+            {
+              "node_id": "su-bt7-node",
+              "label": "BT-7 Fast Cavalry Tank",
+              "linked_unit_id": "su-bt7",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Christie suspension heritage",
+                "45 mm gun"
+              ],
+              "retrofit_notes": "Pre-war fast tank lineage."
+            },
+            {
+              "node_id": "su-t34-41",
+              "label": "T-34-76 (1940–41 Early, 2-Man Turret)",
+              "linked_unit_id": "su-t34",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "su-bt7-node"
+              ],
+              "stat_deltas": [
+                "45 mm sloped glacis + wide snow/mud tracks",
+                "No cupola / radio-less early hulls (blind spots)"
+              ],
+              "retrofit_notes": "Revolutionary armor/mobility held back by 2-man turret optics."
+            },
+            {
+              "node_id": "su-t34-43",
+              "label": "T-34-76 (1943 Hex Turret + Cupola & Radio)",
+              "linked_unit_id": "su-t34",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "su-t34-41"
+              ],
+              "stat_deltas": [
+                "Commander cupola added",
+                "9-RM radio fitted across platoons",
+                "Improved 5-speed gearbox"
+              ],
+              "retrofit_notes": "Critical mid-war ergonomics & spotting upgrade."
+            },
+            {
+              "node_id": "su-t34-85",
+              "label": "T-34-85 (3-Man Turret + 85 mm)",
+              "linked_unit_id": "su-t34",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "su-t34-43"
+              ],
+              "stat_deltas": [
+                "76.2 mm → 85 mm ZiS-S-53 gun",
+                "3-man turret frees commander to spot",
+                "90 mm cast turret armor"
+              ],
+              "retrofit_notes": "Fixes every early T-34 blind-spot/firepower handicap."
+            },
+            {
+              "node_id": "su-kv1-node",
+              "label": "KV-1 / KV-1S Heavy Tank",
+              "linked_unit_id": "su-kv1",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "75–90 mm all-around heavy armor",
+                "Impervious to 1941 37 mm/50 mm guns"
+              ],
+              "retrofit_notes": "Early-war fortress tank."
+            },
+            {
+              "node_id": "su-is2-node",
+              "label": "IS-2 (122 mm Heavy Breakthrough)",
+              "linked_unit_id": "su-is2",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "su-kv1-node"
+              ],
+              "stat_deltas": [
+                "122 mm D-25T (shatters bunkers & heavy armor)",
+                "120 mm sloped glacis + standard radio"
+              ],
+              "retrofit_notes": "Apex Soviet heavy breakthrough tank."
+            },
+            {
+              "node_id": "su-isu152-node",
+              "label": "SU-122 → ISU-152 'Zveroboy'",
+              "linked_unit_id": "su-isu152",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "su-kv1-node"
+              ],
+              "stat_deltas": [
+                "152 mm ML-20S howitzer (43 kg HE/AP)",
+                "Demolishes urban strongpoints & Panthers"
+              ],
+              "retrofit_notes": "Heavy direct-fire assault gun."
+            }
+          ]
+        },
+        {
+          "tree_id": "su-infantry-mod",
+          "branch": "infantry_and_support",
+          "title": "Red Army Rifle → SMG Shock & ShISBr Sappers",
+          "summary": "From bolt-action Mosin squads to PPSh-41 automatic shock companies and steel-bibbed assault engineers.",
+          "nodes": [
+            {
+              "node_id": "su-rifle-41",
+              "label": "1941 Red Army Rifle Squad",
+              "linked_unit_id": "su-rifle-squad-and-division",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Mosin-Nagant + DP-27 LMG",
+                "Low replacement cost"
+              ],
+              "retrofit_notes": "Mass frontline rifle squad."
+            },
+            {
+              "node_id": "su-smg-43",
+              "label": "1943–45 SMG Tank-Rider Assault Squad",
+              "linked_unit_id": "su-rifle-squad-and-division",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "su-rifle-41"
+              ],
+              "stat_deltas": [
+                "Full PPSh-41 / PPS-43 71-rd drum saturation",
+                "Rides T-34 rear decks clearing tank blind spots"
+              ],
+              "retrofit_notes": "Close-quarters urban & armored-breakthrough shock upgrade."
+            },
+            {
+              "node_id": "su-shisbr-node",
+              "label": "ShISBr Armored Assault Sappers",
+              "linked_unit_id": "su-assault-engineer-sapper-brigade",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "su-smg-43"
+              ],
+              "stat_deltas": [
+                "SN-42 steel breastplates (resists SMG/splinters)",
+                "ROKS-3 flamethrowers & demolition charges"
+              ],
+              "retrofit_notes": "Elite bunker & Berlin urban breachers."
+            }
+          ]
+        },
+        {
+          "tree_id": "su-air-naval",
+          "branch": "aircraft",
+          "title": "VVS Frontline Aviation & Volga River Flotilla",
+          "summary": "Forward dirt-strip fighters, armored Il-2 flying tanks, and T-34-turreted river gunboats.",
+          "nodes": [
+            {
+              "node_id": "su-yak1-node",
+              "label": "Yak-1 / Yak-7 Frontline Fighter",
+              "linked_unit_id": "su-yak1",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Operates from 30 km steppe strips"
+              ],
+              "retrofit_notes": "Nimble early frontline fighter."
+            },
+            {
+              "node_id": "su-yak3-node",
+              "label": "Yak-9 / Yak-3 & La-5FN / La-7",
+              "linked_unit_id": "su-yak9-yak3",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "su-yak1-node"
+              ],
+              "stat_deltas": [
+                "310° bubble canopy + standard radio",
+                "Dominant low-altitude turn & climb"
+              ],
+              "retrofit_notes": "Late-war Eastern Front air superiority."
+            },
+            {
+              "node_id": "su-il2-node",
+              "label": "Il-2 Shturmovik (Single → Two-Seat Rear Gunner)",
+              "linked_unit_id": "su-il2-shturmovik",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Armored bathtub + PTAB anti-tank bomblets",
+                "1943 rear 12.7 mm gunner eliminates tail blind spot"
+              ],
+              "retrofit_notes": "Iconic armored ground-attack workhorse."
+            },
+            {
+              "node_id": "su-bronekater-node",
+              "label": "Project 1124 Bronekater (T-28 → T-34 + Katyusha)",
+              "linked_unit_id": "su-project-1124-1125-bronekater",
+              "linked_dataset": "naval",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "field_refit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Twin T-34 76.2 mm turrets + M-13 Katyusha rail",
+                "0.75 m ultra-shallow river draft"
+              ],
+              "retrofit_notes": "Volga/Oder armored river gunboat refit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nation": "United Kingdom",
+      "doctrine_tagline": "100% motorized Commonwealth logistics, heavy Churchill engineering/infantry tanks, rapid 25-pdr & 17-pdr gunnery, and armored carriers.",
+      "trees": [
+        {
+          "tree_id": "uk-armor-main",
+          "branch": "armor_and_vehicles",
+          "title": "Infantry Tank & Cruiser Progression",
+          "summary": "Heavy infantry tanks (Matilda → Churchill VII / AVRE) alongside fast cruisers (Crusader → Cromwell → Comet 77 mm).",
+          "nodes": [
+            {
+              "node_id": "uk-matilda-node",
+              "label": "Matilda II (2-pdr Infantry Tank)",
+              "linked_unit_id": "uk-matilda-ii",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "78 mm armor impervious to 1940–41 Italian/37 mm guns"
+              ],
+              "retrofit_notes": "Queen of the Desert."
+            },
+            {
+              "node_id": "uk-churchill-4",
+              "label": "Churchill Mk III / IV (6-pdr)",
+              "linked_unit_id": "uk-churchill",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "uk-matilda-node"
+              ],
+              "stat_deltas": [
+                "102 mm armor + extreme trench/slope climbing",
+                "Wireless Set No. 19"
+              ],
+              "retrofit_notes": "Steep-ridge & minefield infantry tank."
+            },
+            {
+              "node_id": "uk-churchill-7",
+              "label": "Churchill Mk VII (152 mm) & AVRE",
+              "linked_unit_id": "uk-churchill",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "uk-churchill-4"
+              ],
+              "stat_deltas": [
+                "152 mm front armor (thicker than Tiger I)",
+                "75 mm dual-purpose OR 290 mm Petard bunker mortar"
+              ],
+              "retrofit_notes": "Premier Normandy/Scheldt breaching heavy tank."
+            },
+            {
+              "node_id": "uk-crusader-node",
+              "label": "Crusader (2-pdr / 6-pdr Cruiser)",
+              "linked_unit_id": "uk-crusader",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "43 km/h desert cruiser"
+              ],
+              "retrofit_notes": "Mid-war desert flanker."
+            },
+            {
+              "node_id": "uk-cromwell-node",
+              "label": "Cromwell (64 km/h Meteor Cruiser)",
+              "linked_unit_id": "uk-cromwell",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "uk-crusader-node"
+              ],
+              "stat_deltas": [
+                "600 hp Rolls-Royce Meteor speed + 75 mm gun"
+              ],
+              "retrofit_notes": "High-speed armored recon & exploitation tank."
+            },
+            {
+              "node_id": "uk-comet-node",
+              "label": "Comet (77 mm HV Cruiser)",
+              "linked_unit_id": "uk-comet",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1945,
+              "tier_column": 3,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "uk-cromwell-node"
+              ],
+              "stat_deltas": [
+                "17-pdr-derived 77 mm HV gun + APDS shells",
+                "102 mm turret front"
+              ],
+              "retrofit_notes": "Finest late-war British cruiser tank."
+            }
+          ]
+        },
+        {
+          "tree_id": "uk-infantry-mod",
+          "branch": "infantry_and_support",
+          "title": "Commonwealth Section, Airborne & Artillery Upgrades",
+          "summary": "Bren-centered infantry sections adding PIAT anti-tank launchers and 6-pdr → 17-pdr anti-tank batteries.",
+          "nodes": [
+            {
+              "node_id": "uk-sec-40",
+              "label": "1940 Infantry Section (Lee-Enfield + Bren)",
+              "linked_unit_id": "uk-infantry-section",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Rapid mad-minute rifle fire + accurate Bren LMG",
+                "Boys AT rifle"
+              ],
+              "retrofit_notes": "Early Commonwealth infantry section."
+            },
+            {
+              "node_id": "uk-sec-43",
+              "label": "1943–45 Section (+ PIAT & Sten)",
+              "linked_unit_id": "uk-infantry-section",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "uk-sec-40"
+              ],
+              "stat_deltas": [
+                "Boys AT rifle → PIAT spigot HEAT launcher (zero backblast indoors!)",
+                "No. 38 platoon radio"
+              ],
+              "retrofit_notes": "Lethal urban/bocage AT ambush upgrade."
+            },
+            {
+              "node_id": "uk-commando-node",
+              "label": "Parachute Regiment & Commandos",
+              "linked_unit_id": "uk-paratrooper-and-commando",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "uk-sec-40"
+              ],
+              "stat_deltas": [
+                "Elite stealth/amphibious assault + LCA/glider insertion"
+              ],
+              "retrofit_notes": "Specialized Scheldt/Normandy coastal raiders."
+            },
+            {
+              "node_id": "uk-arty-17pdr",
+              "label": "Royal Artillery 25-pdr & 17-pdr AT",
+              "linked_unit_id": "uk-royal-artillery-25pdr-and-at",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "6-pdr → 17-pdr (76.2 mm + APDS penetrates Tiger II turret)",
+                "Rapid-fire 25-pdr FDC barrages"
+              ],
+              "retrofit_notes": "Premier Allied anti-heavy-armor fire support."
+            }
+          ]
+        },
+        {
+          "tree_id": "uk-air-naval",
+          "branch": "aircraft",
+          "title": "RAF Tactical Strike & Royal Navy Coastal Refits",
+          "summary": "Spitfire/Hurricane progression to rocket Typhoons and Tribal/Illustrious wartime upgrades.",
+          "nodes": [
+            {
+              "node_id": "uk-hurri-node",
+              "label": "Hawker Hurricane Mk I → IID",
+              "linked_unit_id": "uk-hawker-hurricane",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Rugged desert/grass strip reliability"
+              ],
+              "retrofit_notes": "Early-war fighter & Hurribomber."
+            },
+            {
+              "node_id": "uk-spit-node",
+              "label": "Spitfire Mk I → Mk IX / XIV",
+              "linked_unit_id": "uk-spitfire",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "uk-hurri-node"
+              ],
+              "stat_deltas": [
+                "Merlin 61 / Griffon engine + 20 mm Hispano cannons"
+              ],
+              "retrofit_notes": "Air superiority from Malta to Normandy ALGs."
+            },
+            {
+              "node_id": "uk-typhoon-node",
+              "label": "Hawker Typhoon / Tempest (RP-3 Rockets)",
+              "linked_unit_id": "uk-hawker-typhoon-tempest",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "uk-hurri-node"
+              ],
+              "stat_deltas": [
+                "8 × 60-lb RP-3 rockets + 4 × 20 mm cannon",
+                "310° bubble canopy"
+              ],
+              "retrofit_notes": "Devastating Normandy & Scheldt armored-column hunter."
+            },
+            {
+              "node_id": "uk-tribal-refit",
+              "label": "Tribal DD & Illustrious Armored CV Refits",
+              "linked_unit_id": "uk-ca-tribal-dd",
+              "linked_dataset": "naval",
+              "unlock_year": 1942,
+              "tier_column": 2,
+              "upgrade_type": "field_refit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Twin 4-in AA + Type 272/274 radar refit",
+                "Illustrious deck-park expands air wing to 54 Corsairs/Hellcats"
+              ],
+              "retrofit_notes": "Wartime radar & anti-air modernization."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nation": "Canada",
+      "doctrine_tagline": "Fully motorized CMP logistics, Canadian-built Sexton 25-pdr SPGs, RCN Flower/Tribal escorts, and elite combined-arms breaching.",
+      "trees": [
+        {
+          "tree_id": "ca-combined",
+          "branch": "armor_and_vehicles",
+          "title": "First Canadian Army Armor, SPG & RCN Progression",
+          "summary": "Commonwealth Shermans, Canadian-built Sexton SPGs, CMP trucks, and RCN coastal/convoy warships.",
+          "nodes": [
+            {
+              "node_id": "ca-cmp-node",
+              "label": "CMP Tactical Truck Fleet",
+              "linked_unit_id": "ca-cmp-trucks",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "4×4/6×6 100% motorized infantry & gun towing"
+              ],
+              "retrofit_notes": "Backbone of Commonwealth & Canadian logistics."
+            },
+            {
+              "node_id": "ca-sherman-node",
+              "label": "Sherman V / Firefly (17-pdr Retrofit)",
+              "linked_unit_id": "us-m4-sherman",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "ca-cmp-node"
+              ],
+              "stat_deltas": [
+                "17-pdr Firefly gun upgrade per troop",
+                "No. 19 wireless net"
+              ],
+              "retrofit_notes": "Canadian armored regiments at Juno & Falaise."
+            },
+            {
+              "node_id": "ca-sexton-node",
+              "label": "Sexton 25-pdr Self-Propelled Gun",
+              "linked_unit_id": "ca-sexton-spg",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1943,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "ca-cmp-node"
+              ],
+              "stat_deltas": [
+                "Mobile armored 25-pdr firing off LCTs on D-Day"
+              ],
+              "retrofit_notes": "Canadian-built Ram-chassis SPG."
+            },
+            {
+              "node_id": "ca-flower-tribal",
+              "label": "RCN Flower Corvette → Tribal DD (HMCS Haida)",
+              "linked_unit_id": "ca-uk-flower-corvette",
+              "linked_dataset": "naval",
+              "unlock_year": 1941,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Short-forecastle → long-forecastle Hedgehog ASW",
+                "RCN Tribal 4.7-in Channel sweepers"
+              ],
+              "retrofit_notes": "Royal Canadian Navy Atlantic & D-Day coastal shield."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nation": "Japan",
+      "doctrine_tagline": "Lightweight amphibious/jungle mobility, 47 mm Shinhoto Chi-Ha AT retrofits, extreme-range A6M/Ki-84 aviation, and night-fighting destroyers.",
+      "trees": [
+        {
+          "tree_id": "jp-armor-inf",
+          "branch": "armor_and_vehicles",
+          "title": "IJA Jungle Armor & Infantry Progression",
+          "summary": "Light tanks suited to narrow Malayan bridges upgrading to 47 mm Shinhoto Chi-Ha and entrenched island fortress defense.",
+          "nodes": [
+            {
+              "node_id": "jp-hago-node",
+              "label": "Type 95 Ha-Go (37 mm Light)",
+              "linked_unit_id": "jp-type-95-hago",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "7.4 t crosses flimsy jungle bridges",
+                "Diesel engine"
+              ],
+              "retrofit_notes": "Malayan lightning-advance tank."
+            },
+            {
+              "node_id": "jp-chiha-57",
+              "label": "Type 97 Chi-Ha (57 mm Support)",
+              "linked_unit_id": "jp-type-97-chiha",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Low-velocity 57 mm bunker/infantry gun"
+              ],
+              "retrofit_notes": "Standard early IJA medium tank."
+            },
+            {
+              "node_id": "jp-chiha-47",
+              "label": "Type 97 Shinhoto Chi-Ha (47 mm AT)",
+              "linked_unit_id": "jp-type-97-chiha",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "jp-chiha-57"
+              ],
+              "stat_deltas": [
+                "Enlarged turret + high-velocity 47 mm Type 1 AT gun",
+                "Penetrates M3 Stuart & M4 Sherman flanks"
+              ],
+              "retrofit_notes": "Crucial mid-war turret & gun retrofit."
+            },
+            {
+              "node_id": "jp-ija-inf",
+              "label": "IJA Rifle Squad → Okinawa Fortress / SNLF",
+              "linked_unit_id": "jp-ija-rifle-squad",
+              "linked_dataset": "infantry_and_support",
+              "unlock_year": 1941,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Type 89 knee mortars + Type 99 LMG",
+                "Late-war tunnel/reverse-slope ambush AT mines & lunge mines"
+              ],
+              "retrofit_notes": "Adapts from jungle flanking to deep subterranean defense."
+            }
+          ]
+        },
+        {
+          "tree_id": "jp-air-naval",
+          "branch": "aircraft",
+          "title": "IJN/IJA Long-Range Aviation & Night Flotilla",
+          "summary": "Long-legged Pacific fighters and coastal Daihatsu/Kagerō night infiltration craft.",
+          "nodes": [
+            {
+              "node_id": "jp-ki43-node",
+              "label": "Ki-43 Hayabusa ('Oscar')",
+              "linked_unit_id": "jp-ki43-hayabusa",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "680 km jungle combat radius",
+                "Extreme dogfight agility"
+              ],
+              "retrofit_notes": "Early Malaya & Burma IJA fighter."
+            },
+            {
+              "node_id": "jp-ki84-node",
+              "label": "Ki-84 Hayate ('Frank')",
+              "linked_unit_id": "jp-ki84-hayate",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "jp-ki43-node"
+              ],
+              "stat_deltas": [
+                "631 km/h + 2 × 20 mm cannon + pilot armor",
+                "820 km combat radius (Kyushu → Okinawa)"
+              ],
+              "retrofit_notes": "Finest late-war Japanese army fighter."
+            },
+            {
+              "node_id": "jp-a6m-node",
+              "label": "A6M2 → A6M5 Zero (Carrier & Rabaul)",
+              "linked_unit_id": "jp-a6m-zero",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "1,080 km max radius",
+                "Late A6M5 adds higher dive speed & self-sealing tanks"
+              ],
+              "retrofit_notes": "Iconic long-range IJN carrier fighter."
+            },
+            {
+              "node_id": "jp-daihatsu-kagero",
+              "label": "Daihatsu Barge → Kagerō 'Tokyo Express'",
+              "linked_unit_id": "jp-daihatsu",
+              "linked_dataset": "naval",
+              "unlock_year": 1941,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [],
+              "stat_deltas": [
+                "14 m → 17 m Toku-Daihatsu + gunboat barges",
+                "Kagerō Long Lance 610 mm night torpedo strikes"
+              ],
+              "retrofit_notes": "Japanese coastal/island reinforcement backbone."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nation": "Italy",
+      "doctrine_tagline": "Agile low-cost desert assault guns (Semovente 75/18), Folgore fighters, and fast Mediterranean MAS ambush boats.",
+      "trees": [
+        {
+          "tree_id": "it-combined",
+          "branch": "armor_and_vehicles",
+          "title": "Regio Esercito Armor, Air & Regia Marina Progression",
+          "summary": "Upgrading riveted M13/40 hulls into lethal low-silhouette Semovente 75/18 assault guns and MC.200 → MC.202/205 fighters.",
+          "nodes": [
+            {
+              "node_id": "it-m13-node",
+              "label": "Carro Armato M13/40 → M14/41",
+              "linked_unit_id": "it-m13-40-m14-41",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [],
+              "stat_deltas": [
+                "47 mm AT gun + sand filters & upgraded diesel (M14/41)"
+              ],
+              "retrofit_notes": "Primary North African Italian medium tank."
+            },
+            {
+              "node_id": "it-semovente-node",
+              "label": "Semovente da 75/18 (EP HEAT Retrofit)",
+              "linked_unit_id": "it-semovente-75-18",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1942,
+              "tier_column": 1,
+              "upgrade_type": "in_hull_retrofit",
+              "prerequisites": [
+                "it-m13-node"
+              ],
+              "stat_deltas": [
+                "M13/40 chassis converted to low casemate",
+                "75 mm EP HEAT defeats Grant/Sherman frontally"
+              ],
+              "retrofit_notes": "Most effective Italian AFV of WWII."
+            },
+            {
+              "node_id": "it-mc200-node",
+              "label": "CR.42 Falco / MC.200 Saetta",
+              "linked_unit_id": "it-mc200-saetta",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "Agile radial desert fighter"
+              ],
+              "retrofit_notes": "Early Regia Aeronautica fighter."
+            },
+            {
+              "node_id": "it-mc202-node",
+              "label": "MC.202 Folgore → MC.205 Veltro",
+              "linked_unit_id": "it-mc202-folgore",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1941,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "it-mc200-node"
+              ],
+              "stat_deltas": [
+                "DB 601/605 inline engine (600+ km/h)",
+                "MC.205 adds twin 20 mm MG 151 cannons"
+              ],
+              "retrofit_notes": "Elite Mediterranean fighter."
+            },
+            {
+              "node_id": "it-mas-zara",
+              "label": "MAS 500 → Zara CA & Littorio BB",
+              "linked_unit_id": "it-mas-500",
+              "linked_dataset": "naval",
+              "unlock_year": 1940,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [],
+              "stat_deltas": [
+                "43 kt coastal ambush boat to 381 mm Mediterranean sea control"
+              ],
+              "retrofit_notes": "Regia Marina Sicilian/North African maritime defense."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nation": "France",
+      "doctrine_tagline": "Heavy 1940 armored breakthroughs (Char B1 bis / SOMUA S35) transitioning to Free French Allied mechanization (M4 Sherman / P-47 / Richelieu).",
+      "trees": [
+        {
+          "tree_id": "fr-combined",
+          "branch": "armor_and_vehicles",
+          "title": "1940 Heavy Armor → Free French Allied Mechanization",
+          "summary": "From thick-skinned 1-man-turret 1940 tanks to radio-equipped Free French 2nd Armored Division Lend-Lease formations.",
+          "nodes": [
+            {
+              "node_id": "fr-r35-node",
+              "label": "Renault R35 & SOMUA S35",
+              "linked_unit_id": "fr-somua-s35",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1939,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "47 mm sloped cast armor (best 1940 cavalry hull)",
+                "Constrained by 1-man turret & scarce radios"
+              ],
+              "retrofit_notes": "1940 Battle of Hannut & Gembloux spearhead."
+            },
+            {
+              "node_id": "fr-b1-node",
+              "label": "Char B1 bis (60 mm Heavy)",
+              "linked_unit_id": "fr-char-b1",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 0,
+              "upgrade_type": "base",
+              "prerequisites": [],
+              "stat_deltas": [
+                "60 mm all-around armor + 75 mm hull & 47 mm turret guns",
+                "High fuel burn (Realism)"
+              ],
+              "retrofit_notes": "Dominated 1940 Stonne counterattacks."
+            },
+            {
+              "node_id": "fr-sherman-node",
+              "label": "Free French 2e DB (M4 Sherman & M3 Half-Track)",
+              "linked_unit_id": "us-m4-sherman",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1944,
+              "tier_column": 2,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [
+                "fr-r35-node",
+                "fr-b1-node"
+              ],
+              "stat_deltas": [
+                "Transitions 1-man 1940 hulls to 5-man FM-radio Shermans",
+                "Full U.S./Allied logistics & P-47 CAS"
+              ],
+              "retrofit_notes": "Liberation of Paris & Colmar Pocket force."
+            },
+            {
+              "node_id": "fr-air-naval",
+              "label": "MS.406 → D.520 → Free French P-47 & Richelieu Refit",
+              "linked_unit_id": "fr-d520",
+              "linked_dataset": "vehicles_and_aircraft",
+              "unlock_year": 1940,
+              "tier_column": 1,
+              "upgrade_type": "doctrinal_next_gen",
+              "prerequisites": [],
+              "stat_deltas": [
+                "1940 D.520 (20 mm cannon) → 1944 P-47 CAS",
+                "Richelieu 1943 NY refit adds U.S. radar + 56 × 40 mm Bofors"
+              ],
+              "retrofit_notes": "Free French air & naval resurgence."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

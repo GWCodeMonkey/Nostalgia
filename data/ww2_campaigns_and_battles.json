@@ -1,0 +1,3093 @@
+{
+  "metadata": {
+    "title": "World War II Playable National Campaigns & Battles Dataset",
+    "version": "1.2.0",
+    "generated_date": "2026-12-18",
+    "companion_datasets": [
+      "ww2_vehicles_and_aircraft.json",
+      "ww2_infantry_and_support_units.json"
+    ],
+    "summary": {
+      "total_campaigns": 8,
+      "total_battles": 32,
+      "nations_covered": [
+        "United States",
+        "United Kingdom",
+        "Soviet Union",
+        "Germany",
+        "Japan",
+        "Italy",
+        "France",
+        "Canada"
+      ],
+      "distinct_vehicles_and_aircraft_referenced": 111,
+      "distinct_infantry_and_support_units_referenced": 38
+    },
+    "air_support_and_basing_summary": {
+      "battles_with_air_support_environment": 32,
+      "coastal_or_island_battles": 16,
+      "battles_with_offshore_carrier_bases": 4,
+      "total_mapped_air_bases": 88,
+      "total_offshore_carrier_task_forces": 6,
+      "range_and_basing_validation": "100% of available_aircraft_ids satisfy combat_radius_km >= distance_to_battlefield_km, matching basing_capability, matching carrier compatibility, and historical service introduction <= battle year."
+    },
+    "total_cited_sources": 35
+  },
+  "campaigns": [
+    {
+      "id": "campaign-usa-western-europe",
+      "nation": "United States",
+      "title": "Overlord to the Rhine: Western European Liberation",
+      "era": "1944–1945",
+      "theater": "Western Europe",
+      "starter_battle_id": "us-b1-normandy-beachhead",
+      "campaign_arc_summary": "Lead a U.S. combined-arms task force from the Normandy airborne drops and beaches through hedgerow breakout, winter defense at Bastogne, and the final Rhine river crossing. Showcases U.S. artillery FDC dominance, armored upgrades (M4 75 mm -> 76 mm / M26 Pershing, M10 -> M36), tactical air support, and Red Ball Express logistics.",
+      "battles": [
+        {
+          "id": "us-b1-normandy-beachhead",
+          "mission_order": 1,
+          "name": "Normandy — Sainte-Mère-Église & Beachhead Link-Up",
+          "date_range": "June 6–12, 1944",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Cotentin Peninsula, France",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Coastal causeways, flooded marshes, dense bocage hedgerows; overcast June weather",
+          "mission_type": "Airborne Drop & Amphibious Link-Up",
+          "historical_summary": "Scattered paratroopers hold vital inland crossroads while amphibious troops, DUKWs, and DD Shermans fight off the beaches to link up.",
+          "player_objectives": [
+            "Secure causeway exits behind the beach",
+            "Hold crossroads against German counterattacks until armor arrives",
+            "Clear fortified coastal battery bunkers"
+          ],
+          "between_battle_logistics_hooks": "High infantry/airborne dispersion losses; use Engineers and M32 TRVs to salvage beach-damaged Shermans and clear bocage with Rhino hedgerow cutters.",
+          "featured_player_vehicle_ids": [
+            "us-c47-skytrain",
+            "us-gmc-dukw",
+            "us-m4-sherman",
+            "us-willys-mb-jeep",
+            "us-p47-thunderbolt"
+          ],
+          "featured_player_unit_ids": [
+            "us-paratrooper-squad",
+            "us-army-rangers",
+            "us-combat-engineer-squad",
+            "us-army-rifle-squad-and-division"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iv",
+            "de-stug-iii",
+            "de-sdkfz-251"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-fallschirmjager-gruppe",
+            "de-heer-infantry-gruppe",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Overwhelming Allied air supremacy across the English Channel. On D-Day (June 6), fighters flew ~160–200 km from Southern England with short loiter times; by June 10, forward PSP Advanced Landing Grounds (ALGs) inside the beachhead cut transit to 15–30 km. Carriers were unnecessary given nearby English airfields.",
+            "player_air_bases": [
+              {
+                "name": "Southern England Fighter Airfields (Hampshire / Dorset / Sussex)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 175,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p47-thunderbolt",
+                  "us-p51-mustang",
+                  "us-p38-lightning",
+                  "uk-spitfire",
+                  "uk-hawker-typhoon-tempest",
+                  "us-c47-skytrain"
+                ]
+              },
+              {
+                "name": "Normandy Forward PSP Strip (ALG A-1 / A-2, St-Pierre-du-Mont — opens post-beachhead)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 25,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-l4-grasshopper",
+                  "us-p47-thunderbolt",
+                  "us-c47-skytrain"
+                ]
+              },
+              {
+                "name": "East Anglia Strategic & Medium Bomber Bases (8th / 9th Air Force)",
+                "base_type": "heavy_bomber_airbase",
+                "distance_to_battlefield_km": 380,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-b17-flying-fortress",
+                  "us-b24-liberator",
+                  "us-b26-marauder",
+                  "us-a20-havoc"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Luftflotte 3 Dispersed Airfields (Évreux / Chartres / Paris Basin)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 190,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109",
+                  "de-ju88"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-us-normandy",
+            "csrc-cmh-europe",
+            "csrc-nhhc-pacific"
+          ]
+        },
+        {
+          "id": "us-b2-cobra-mortain",
+          "mission_order": 2,
+          "name": "Operation Cobra & Counterattack at Mortain",
+          "date_range": "July 25 – August 13, 1944",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Saint-Lô & Mortain, France",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Sunken hedgerow lanes opening into rolling Norman hills; summer heat and dust",
+          "mission_type": "Breakout & Mobile Defensive Counter-Stroke",
+          "historical_summary": "Exploit the carpet-bombing breach west of Saint-Lô, then pivot to blunt a desperate German Panzer counteroffensive aimed at Avranches.",
+          "player_objectives": [
+            "Breach German defensive belt with combined-arms armor and engineers",
+            "Hold Hill 314 at Mortain against Panzer spearheads",
+            "Call P-47 fighter-bombers and 105 mm TOT artillery onto exposed armor"
+          ],
+          "between_battle_logistics_hooks": "Unlock M4A1/A3 (76 mm) gun upgrades and M18 Hellcats; manage Red Ball Express fuel rationing as supply lines stretch across France.",
+          "featured_player_vehicle_ids": [
+            "us-m4-sherman",
+            "us-m10-wolverine",
+            "us-m7-priest",
+            "us-m3-halftrack",
+            "us-gmc-cckw",
+            "us-p47-thunderbolt",
+            "us-b26-marauder"
+          ],
+          "featured_player_unit_ids": [
+            "us-armored-infantry-squad",
+            "us-field-artillery-battery-105mm",
+            "us-quartermaster-and-ordnance-logistics",
+            "us-cavalry-recon-and-signal-detachment"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-v-panther",
+            "de-panzer-iv",
+            "de-sdkfz-251",
+            "de-fw190"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-heavy-weapons-mortar-mg-platoon"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Forward Normandy ALGs placed IX Tactical Air Command P-47s just 30–50 km from Saint-Lô and Mortain, enabling continuous cab-rank CAS against Panzer counterattacks, backed by 8th/9th Air Force carpet bombing from England.",
+            "player_air_bases": [
+              {
+                "name": "Normandy Forward Airfields (ALG A-6 Beuzeville / A-9 Le Molay)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 40,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p47-thunderbolt",
+                  "us-l4-grasshopper",
+                  "uk-hawker-typhoon-tempest"
+                ]
+              },
+              {
+                "name": "Southern England Medium & Heavy Bomber Stations",
+                "base_type": "heavy_bomber_airbase",
+                "distance_to_battlefield_km": 330,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-b26-marauder",
+                  "us-b17-flying-fortress",
+                  "us-a20-havoc",
+                  "us-p51-mustang"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Northern France Luftwaffe Strips (Le Mans / Dreux)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 145,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-us-cobra",
+            "csrc-cmh-europe"
+          ]
+        },
+        {
+          "id": "us-b3-bastogne-bulge",
+          "mission_order": 3,
+          "name": "Battle of the Bulge — Defense of Bastogne",
+          "date_range": "December 16–26, 1944",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Ardennes, Belgium",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Dense pine forests, narrow icy roads, deep snow, freezing fog (grounding air support initially)",
+          "mission_type": "Encircled Perimeter Defense & Armored Relief",
+          "historical_summary": "Surrounded airborne, armored infantry, and tank destroyers hold the vital road hub of Bastogne against Panther, Tiger II, and Volksgrenadier assaults until skies clear and relief arrives.",
+          "player_objectives": [
+            "Hold outer perimeter villages against night Panzer and Volksgrenadier attacks",
+            "Conserve scarce artillery shells and fuel until C-47 air resupply drops",
+            "Link up with relieving 4th Armored Division spearhead"
+          ],
+          "between_battle_logistics_hooks": "Severe ammo, fuel, and cold-weather attrition; deploy VT proximity artillery fuzes, C-47 supply drops, and M36 90 mm Tank Destroyers.",
+          "featured_player_vehicle_ids": [
+            "us-m18-hellcat",
+            "us-m36-jackson",
+            "us-m4-sherman",
+            "us-c47-skytrain",
+            "us-p47-thunderbolt",
+            "us-l4-grasshopper"
+          ],
+          "featured_player_unit_ids": [
+            "us-paratrooper-squad",
+            "us-combat-engineer-squad",
+            "us-field-artillery-battery-105mm",
+            "us-combat-medics-and-evacuation"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-v-panther",
+            "de-panzer-vi-tiger-ii",
+            "de-jagdpanther",
+            "de-sdkfz-231-234"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-volksgrenadier-assault-squad",
+            "de-panzergrenadier-gruppe",
+            "de-pioniere-assault-engineers"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland Ardennes forest; dense winter fog grounded almost all aircraft Dec 16–22. When skies cleared on Dec 23, IX TAC P-47s from nearby Belgian/French strips and C-47 supply drops into Bastogne broke the siege.",
+            "player_air_bases": [
+              {
+                "name": "Forward Tactical Strips (Saint-Dizier / Florennes / Verdun)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 95,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p47-thunderbolt",
+                  "us-l4-grasshopper",
+                  "us-c47-skytrain"
+                ]
+              },
+              {
+                "name": "IX Troop Carrier & 9th Air Force Bases (Northern France & UK)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 240,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-c47-skytrain",
+                  "us-p51-mustang",
+                  "us-b26-marauder",
+                  "us-a20-havoc"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Western Germany Luftwaffe Bases (Eifel / Rhine-Main)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 120,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109",
+                  "de-ju88"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-us-bastogne",
+            "csrc-cmh-europe"
+          ]
+        },
+        {
+          "id": "us-b4-rhine-remagen",
+          "mission_order": 4,
+          "name": "Crossing the Rhine — Remagen Bridgehead",
+          "date_range": "March 7–25, 1945",
+          "year": 1945,
+          "theater": "Western Europe",
+          "location": "Remagen & Erpel, Germany",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Wide swift river, steep basalt cliffs on east bank, urban approaches; early spring mud",
+          "mission_type": "Coup-de-Main Bridge Capture & Pontoon Expansion",
+          "historical_summary": "Seize the damaged Ludendorff rail bridge before German demolitions drop it, push newly arrived M26 Pershings across, and erect Treadway pontoon bridges under Luftwaffe jet and artillery attacks.",
+          "player_objectives": [
+            "Rush bridge before demolition charges detonate",
+            "Establish east-bank bridgehead perimeter on Erpel Ridge",
+            "Protect Engineer pontoon bridging sites from counterattacks and Me 262 raids"
+          ],
+          "between_battle_logistics_hooks": "Full late-war tech tree unlocked: M26 Pershing heavy tanks, M24 Chaffee recon tanks, M32 TRV recovery, and P-51D / A-26 air cover.",
+          "featured_player_vehicle_ids": [
+            "us-m26-pershing",
+            "us-m24-chaffee",
+            "us-m4-sherman",
+            "us-m32-trv",
+            "us-m3-halftrack",
+            "us-p51-mustang",
+            "us-a26-invader"
+          ],
+          "featured_player_unit_ids": [
+            "us-armored-infantry-squad",
+            "us-combat-engineer-squad",
+            "us-infantry-weapons-platoon-and-at",
+            "us-combat-medics-and-evacuation"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-v-panther",
+            "de-jagdpanzer-38t-hetzer",
+            "de-me262",
+            "de-ju88"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-volksgrenadier-assault-squad",
+            "de-pioniere-assault-engineers",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Deep inland Rhine crossing; Allied fighters staged from forward Belgian/Rhineland strips defended the Ludendorff Bridge against desperate Luftwaffe Me 262 jet bomber and Ju 88 raids from central German concrete airbases.",
+            "player_air_bases": [
+              {
+                "name": "Aachen / Liège Forward Tactical Airfields (Y-29 / A-92)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 95,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p51-mustang",
+                  "us-p47-thunderbolt",
+                  "us-a26-invader",
+                  "us-l4-grasshopper"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Central German Hard-Surfaced Jet & Bomber Airbases (Giebelstadt / Rheine / Kassel)",
+                "base_type": "heavy_bomber_airbase",
+                "distance_to_battlefield_km": 220,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-me262",
+                  "de-ju88",
+                  "de-fw190"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-us-remagen",
+            "csrc-cmh-europe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign-uk-mediterranean",
+      "nation": "United Kingdom",
+      "title": "Desert Rats to the Gustav Line: North Africa & Italy",
+      "era": "1940–1944",
+      "theater": "North Africa & Mediterranean / Italy",
+      "starter_battle_id": "uk-b1-operation-compass",
+      "campaign_arc_summary": "Command a British/Commonwealth battle group from early-war armored breakthroughs in Egypt and Libya through the crucible of Gazala and El Alamein to the mountain fortress of Monte Cassino. Highlights British infantry vs. cruiser tank doctrine, REME recovery, Royal Engineers mine-breaching, and Royal Artillery barrages.",
+      "battles": [
+        {
+          "id": "uk-b1-operation-compass",
+          "mission_order": 1,
+          "name": "Operation Compass — Sidi Barrani & Beda Fomm",
+          "date_range": "December 1940 – February 1941",
+          "year": 1940,
+          "theater": "North Africa",
+          "location": "Western Desert, Egypt & Cyrenaica",
+          "primary_opponent": "Italy",
+          "terrain_and_weather": "Open rocky desert, escarpments, soft sand dunes; clear skies with sandstorms",
+          "mission_type": "Desert Encirclement & Blocking Action",
+          "historical_summary": "Smash fortified Italian desert camps with heavily armored Matilda IIs, then race across the desert interior to cut off the retreating Italian Tenth Army at Beda Fomm.",
+          "player_objectives": [
+            "Overrun fortified perimeter camps using Matilda II infantry tanks",
+            "Cut coastal highway at Beda Fomm with fast mobile recon and anti-tank guns",
+            "Hold blocking positions against desperate Italian armored breakout attempts"
+          ],
+          "between_battle_logistics_hooks": "Heavy mechanical wear from desert sand; prioritize CMP/Bedford supply convoys and field workshop repairs before German Afrika Korps arrives.",
+          "featured_player_vehicle_ids": [
+            "uk-matilda-ii",
+            "uk-daimler-dingo",
+            "uk-universal-carrier",
+            "uk-bedford-ql-oy",
+            "uk-hawker-hurricane",
+            "uk-vickers-wellington"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at",
+            "uk-ramc-and-rasc-reme-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "it-m13-40-m14-41",
+            "it-fiat-cr42-falco",
+            "it-sm79-sparviero"
+          ],
+          "featured_enemy_unit_ids": [
+            "it-fanteria-squad"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "player_only",
+            "weather_and_air_superiority_notes": "Coastal Western Desert corridor along the Mediterranean. RAF Hurricanes and Wellingtons flew from forward Egyptian desert landing grounds, while HMS Illustrious operated in the Eastern Mediterranean able to strike coastal bases/shipping.",
+            "player_air_bases": [
+              {
+                "name": "Mersa Matruh & Sidi Haneish Desert Landing Grounds (Egypt)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 110,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-hawker-hurricane"
+                ]
+              },
+              {
+                "name": "Nile Delta / Alexandria RAF Bomber Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 340,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-vickers-wellington",
+                  "uk-hawker-hurricane"
+                ]
+              },
+              {
+                "name": "Mediterranean Fleet Offshore Carrier Force (HMS Illustrious)",
+                "base_type": "fleet_carrier_task_force",
+                "distance_to_battlefield_km": 180,
+                "associated_carrier_ids": [
+                  "uk-illustrious-cv"
+                ],
+                "available_aircraft_ids": [
+                  "uk-fairey-swordfish"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Tobruk / El Adem / Bardia Regia Aeronautica Desert Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 150,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "it-fiat-cr42-falco",
+                  "it-sm79-sparviero",
+                  "it-fiat-g50-freccia"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-uk-compass",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "uk-b2-gazala-knightsbridge",
+          "mission_order": 2,
+          "name": "Battle of Gazala — The Cauldron & Knightsbridge",
+          "date_range": "May 26 – June 15, 1942",
+          "year": 1942,
+          "theater": "North Africa",
+          "location": "Gazala–Tobruk Line, Libya",
+          "primary_opponent": "Germany & Italy",
+          "terrain_and_weather": "Flat gravel plains, minefield 'boxes', intense summer desert heat",
+          "mission_type": "Fluid Armored Attrition & Recovery Battle",
+          "historical_summary": "Engage Rommel's Afrika Korps after its flank sweep around Bir Hakeim; balance new 75 mm M3 Grants against deadly German 8.8 cm FlaK ambushes and Panzer III/IV thrusts.",
+          "player_objectives": [
+            "Defend fortified Knightsbridge box against converging Panzer attacks",
+            "Counterattack Axis supply gaps inside the Cauldron",
+            "Recover disabled tanks overnight before enemy salvage teams claim them"
+          ],
+          "between_battle_logistics_hooks": "Crucial recovery/repair lesson: REME consolidation unlocks faster overnight tank recovery; upgrade 2-pdr Crusaders to 6-pdr Mk III and 6-pdr towed AT guns.",
+          "featured_player_vehicle_ids": [
+            "us-m3-lee-grant",
+            "uk-crusader",
+            "uk-valentine",
+            "uk-daimler-armoured-car",
+            "us-p40-warhawk",
+            "uk-bristol-beaufighter"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at",
+            "uk-recce-regiment-and-royal-signals",
+            "uk-ramc-and-rasc-reme-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iii",
+            "de-panzer-iv",
+            "de-sdkfz-222",
+            "de-bf109",
+            "de-ju87-stuka"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Desert coastal flanks around Tobruk/Gazala. Both sides relied heavily on packed-sand forward landing grounds (Gambut for RAF, Martuba/Derna for Axis) within 45–90 km, making airfield capture a direct tactical objective.",
+            "player_air_bases": [
+              {
+                "name": "Gambut & El Adem Desert Airfield Complex (Western Desert Air Force)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 65,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p40-warhawk",
+                  "uk-hawker-hurricane",
+                  "uk-bristol-beaufighter",
+                  "us-a20-havoc"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Martuba & Derna Axis Desert Airfields",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 75,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-bf109",
+                  "de-ju87-stuka",
+                  "it-mc202-folgore"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-uk-gazala",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "uk-b3-el-alamein",
+          "mission_order": 3,
+          "name": "Second Battle of El Alamein — Operation Lightfoot & Supercharge",
+          "date_range": "October 23 – November 11, 1942",
+          "year": 1942,
+          "theater": "North Africa",
+          "location": "El Alamein, Egypt",
+          "primary_opponent": "Germany & Italy",
+          "terrain_and_weather": "Dense 'Devil's Gardens' minefields between Mediterranean Sea and Qattara Depression; moonlight night assault",
+          "mission_type": "Set-Piece Artillery & Minefield Breaching Offensive",
+          "historical_summary": "Open with a massive 1,000-gun Royal Artillery barrage while Royal Engineers clear moonlight mine corridors for infantry and newly issued M4 Shermans.",
+          "player_objectives": [
+            "Clear and mark two tank-wide lanes through Axis minefields under fire",
+            "Seize Kidney Ridge and hold against Panzer counterattacks",
+            "Exploit breakout corridor with Shermans and Crusaders"
+          ],
+          "between_battle_logistics_hooks": "Resupply massive 25-pdr ammunition stocks; transition armored squadrons to M4 Shermans and prepare for amphibious Mediterranean landings.",
+          "featured_player_vehicle_ids": [
+            "us-m4-sherman",
+            "uk-crusader",
+            "uk-valentine",
+            "us-m7-priest",
+            "uk-universal-carrier",
+            "uk-spitfire",
+            "uk-bristol-beaufighter"
+          ],
+          "featured_player_unit_ids": [
+            "uk-royal-engineers-field-company",
+            "uk-royal-artillery-25pdr-and-at",
+            "uk-infantry-section",
+            "uk-ramc-and-rasc-reme-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iv",
+            "de-panzer-iii",
+            "it-semovente-75-18",
+            "it-m13-40-m14-41",
+            "it-mc202-folgore"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-heer-infantry-gruppe",
+            "de-panzerjager-and-flak-88-battery",
+            "it-fanteria-squad"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Coastal Egyptian bottleneck between the Mediterranean and Qattara Depression. WDAF operated from an immense dense network of Egyptian landing grounds 35–85 km east of the line, achieving overwhelming sortie rates over fuel-starved Axis fields at Fuka/El Daba.",
+            "player_air_bases": [
+              {
+                "name": "Burg el Arab & Amiriya Desert Landing Grounds (WDAF)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 65,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-spitfire",
+                  "us-p40-warhawk",
+                  "uk-hawker-hurricane",
+                  "uk-bristol-beaufighter",
+                  "us-b25-mitchell"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "El Daba & Fuka Axis Coastal Strips",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 70,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "it-mc202-folgore",
+                  "de-bf109",
+                  "de-ju87-stuka"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-uk-alamein",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "uk-b4-monte-cassino",
+          "mission_order": 4,
+          "name": "Battle of Monte Cassino — Operation Diadem",
+          "date_range": "May 11–19, 1944",
+          "year": 1944,
+          "theater": "Mediterranean / Italy",
+          "location": "Liri Valley & Cassino, Italy",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Steep rocky Apennine ridges, bombed monastery rubble, swift Rapido River, narrow terraced roads",
+          "mission_type": "Fortified River Crossing & Mountain Assault",
+          "historical_summary": "Bridge the Rapido River under heavy shellfire and grind through entrenched Fallschirmjäger defenses in the Liri Valley using heavy Churchill tanks and concentrated corps artillery.",
+          "player_objectives": [
+            "Erect Bailey bridges across the Rapido River under smoke cover",
+            "Clear fortified rubble strongpoints using Churchill tanks and sappers",
+            "Break through the Gustav Line into the Liri Valley"
+          ],
+          "between_battle_logistics_hooks": "Unlock late-war Cromwell/Firefly armor, 17-pdr anti-tank guns, and Mosquito precision air support for NW Europe.",
+          "featured_player_vehicle_ids": [
+            "uk-churchill",
+            "us-m4-sherman",
+            "uk-daimler-armoured-car",
+            "uk-bedford-ql-oy",
+            "uk-spitfire",
+            "uk-dh-mosquito"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-engineers-field-company",
+            "uk-royal-artillery-25pdr-and-at",
+            "uk-paratrooper-and-commando"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-v-panther",
+            "de-stug-iii",
+            "de-panzer-vi-tiger-i"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-fallschirmjager-gruppe",
+            "de-pioniere-assault-engineers",
+            "de-heavy-weapons-mortar-mg-platoon"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "player_only",
+            "weather_and_air_superiority_notes": "Mountainous Liri Valley ~35 km inland from the Tyrrhenian coast. Allied air supremacy came from nearby Naples/Pomigliano and Foggia airfield complexes (75–160 km), with Allied carriers operating earlier at Salerno/Anzio if needed.",
+            "player_air_bases": [
+              {
+                "name": "Naples / Capodichino & Marcianise Tactical Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 85,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-spitfire",
+                  "uk-dh-mosquito",
+                  "us-p47-thunderbolt",
+                  "us-b25-mitchell"
+                ]
+              },
+              {
+                "name": "Foggia Heavy Bomber Complex (15th Air Force / RAF)",
+                "base_type": "heavy_bomber_airbase",
+                "distance_to_battlefield_km": 165,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-b17-flying-fortress",
+                  "us-b24-liberator",
+                  "uk-vickers-wellington"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Central/Northern Italy Dispersed Strips (Viterbo / Perugia)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 195,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-uk-cassino",
+            "csrc-iwm-ww2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign-ussr-eastern-front",
+      "nation": "Soviet Union",
+      "title": "Stalingrad to the Reichstag: Great Patriotic War",
+      "era": "1942–1945",
+      "theater": "Eastern Front",
+      "starter_battle_id": "su-b1-stalingrad-uranus",
+      "campaign_arc_summary": "Command a Soviet Guards battle group from the shattered factories of Stalingrad through the titanic armor clash at Kursk and the operational masterpiece of Operation Bagration to the final storming of Berlin. Showcases Soviet mass firepower, T-34-76 -> T-34-85 / IS-2 / ISU-152 upgrades, Studebaker Lend-Lease mobility, and armored ShISBr sappers.",
+      "battles": [
+        {
+          "id": "su-b1-stalingrad-uranus",
+          "mission_order": 1,
+          "name": "Stalingrad — Barrikady Ruins & Operation Uranus",
+          "date_range": "October 14 – November 23, 1942",
+          "year": 1942,
+          "theater": "Eastern Front",
+          "location": "Stalingrad & Kalach-on-Don, USSR",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Shattered industrial factory ruins, Volga river crossings, freezing snow-swept steppe",
+          "mission_type": "Urban Close-Quarter Hold & Armored Pincer",
+          "historical_summary": "Hold narrow factory strongpoints using PPSh-41 SMG companies and snipers, then unleash T-34s and Katyushas across the snow steppe to close the encirclement at Kalach.",
+          "player_objectives": [
+            "Hold critical factory workshops against Sturmpioniere and StuG IIIs",
+            "Use sniper pairs and Razvedchiki to disrupt German officers and observers",
+            "Break through Romanian/German flank lines and link up across the Don"
+          ],
+          "between_battle_logistics_hooks": "Re-equip rifle units with full PPSh-41 SMG companies; replace T-70/early losses with Model 1943 T-34s and newly delivered Lend-Lease trucks.",
+          "featured_player_vehicle_ids": [
+            "su-t34",
+            "su-kv1",
+            "su-t70",
+            "su-bm13-katyusha",
+            "su-il2-shturmovik",
+            "su-yak1",
+            "su-yak7",
+            "su-po2"
+          ],
+          "featured_player_unit_ids": [
+            "su-rifle-squad-and-division",
+            "su-razvedchiki-recon-and-snipers",
+            "su-naval-infantry-and-guards-airborne",
+            "su-rear-services-and-medical-battalions"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iii",
+            "de-panzer-iv",
+            "de-stug-iii",
+            "de-ju87-stuka",
+            "de-he111"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-pioniere-assault-engineers",
+            "de-heer-infantry-gruppe"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Deep continental Volga riverfront; no naval carriers. Soviet short-range Il-2s, Yaks, and Po-2s operated from austere steppe strips 25–60 km east of the Volga. Before Uranus, Luftwaffe Stukas flew from Pitomnik (18 km); encirclement forced German flights back to Tatsinskaya/Morozovsk (200+ km).",
+            "player_air_bases": [
+              {
+                "name": "East-Bank Volga Steppe Strips (Srednyaya Akhtuba / Leninsk)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 35,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-il2-shturmovik",
+                  "su-yak1",
+                  "su-yak7",
+                  "su-po2",
+                  "su-li2"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Pitomnik & Gumrak Pocket Strips (Pre-Encirclement Forward Base)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 20,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-ju87-stuka",
+                  "de-bf109",
+                  "de-ju52"
+                ]
+              },
+              {
+                "name": "Morozovsk & Tatsinskaya Luftflotte 4 Bomber/Airlift Bases",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 220,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-he111",
+                  "de-ju88",
+                  "de-ju52"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-su-stalingrad",
+            "csrc-nww2m-pacific"
+          ]
+        },
+        {
+          "id": "su-b2-kursk-prokhorovka",
+          "mission_order": 2,
+          "name": "Battle of Kursk — Anti-Tank Belts & Prokhorovka",
+          "date_range": "July 5–16, 1943",
+          "year": 1943,
+          "theater": "Eastern Front",
+          "location": "Belgorod–Kursk Salient, USSR",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Rolling open wheatfields, deep multi-layered trench and minefield belts, gullies; hot dusty summer",
+          "mission_type": "Layered Anti-Tank Defense & Massed Tank Clash",
+          "historical_summary": "Absorb the heaviest armored spearhead in history inside fortified PTOP anti-tank belts before launching a point-blank T-34 countercharge at Prokhorovka.",
+          "player_objectives": [
+            "Bleed German Tiger I, Panther, and Panzer IV thrusts in layered mine/ZiS-3/PTRD kill zones",
+            "Deploy SU-122 and SU-76M reserves to seal breaches",
+            "Close distance with T-34s at Prokhorovka to negate German 88 mm range advantage"
+          ],
+          "between_battle_logistics_hooks": "High armor attrition tests field welding/cannibalization repair bases; unlock SU-85 tank destroyers, ShISBr armored sappers, and La-5FN / Yak-9 air cover.",
+          "featured_player_vehicle_ids": [
+            "su-t34",
+            "su-t70",
+            "su-su122",
+            "su-su76",
+            "su-bm13-katyusha",
+            "su-il2-shturmovik",
+            "su-pe2",
+            "su-lagg3-la5-la7"
+          ],
+          "featured_player_unit_ids": [
+            "su-antitank-and-zis3-artillery",
+            "su-rifle-squad-and-division",
+            "su-assault-engineer-sapper-brigade",
+            "su-rear-services-and-medical-battalions"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-vi-tiger-i",
+            "de-panzer-v-panther",
+            "de-panzer-iv",
+            "de-wespe",
+            "de-hummel",
+            "de-fw190"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-pioniere-assault-engineers"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Deep inland steppe clash with massive air armies staged on dense networks of grass strips 40–90 km from the salient—keeping short-range Il-2, La-5, Fw 190, and Ju 87 units in continuous high-tempo combat.",
+            "player_air_bases": [
+              {
+                "name": "2nd Air Army Forward Steppe Strips (Stary Oskol / Oboyan)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 60,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-il2-shturmovik",
+                  "su-lagg3-la5-la7",
+                  "su-yak7",
+                  "su-yak9-yak3"
+                ]
+              },
+              {
+                "name": "Voronezh Front Improved Bomber Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 135,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-pe2",
+                  "su-il4-db3f"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Kharkov & Belgorod Forward Luftwaffe Strips (VIII. Fliegerkorps)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 75,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109",
+                  "de-ju87-stuka"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-su-kursk",
+            "csrc-nww2m-pacific"
+          ]
+        },
+        {
+          "id": "su-b3-operation-bagration",
+          "mission_order": 3,
+          "name": "Operation Bagration — Bobruisk & Minsk Deep Breakout",
+          "date_range": "June 22 – July 4, 1944",
+          "year": 1944,
+          "theater": "Eastern Front",
+          "location": "Belarus",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Dense Belorussian swamps, corduroy log roads, pine forests, river crossings; warm summer",
+          "mission_type": "Maskirovka Breakthrough & Deep Encirclement",
+          "historical_summary": "Use corduroy swamp tracks and overwhelming artillery/Il-2 strikes to shatter Army Group Centre, racing T-34-85s, IS-2s, and Studebaker-mounted Katyushas to encircle Minsk.",
+          "player_objectives": [
+            "Clear swamp approaches using ShISBr sappers and SU-76Ms",
+            "Punch through German fortified lines with IS-2s and ISU-152s",
+            "Cut Minsk highway withdrawal routes before German pockets escape"
+          ],
+          "between_battle_logistics_hooks": "Full late-war upgrade wave: T-34-85, IS-2 Model 1944, ISU-152, Yak-3, and motorized Studebaker US6 logistics.",
+          "featured_player_vehicle_ids": [
+            "su-t34",
+            "su-is2",
+            "su-isu152",
+            "su-su85-su100",
+            "su-su76",
+            "us-studebaker-us6",
+            "su-bm13-katyusha",
+            "su-yak9-yak3",
+            "su-il2-shturmovik"
+          ],
+          "featured_player_unit_ids": [
+            "su-assault-engineer-sapper-brigade",
+            "su-rifle-squad-and-division",
+            "su-antitank-and-zis3-artillery",
+            "su-razvedchiki-recon-and-snipers"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iv",
+            "de-stug-iii",
+            "de-panzer-v-panther",
+            "de-opel-blitz"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-heer-infantry-gruppe",
+            "de-panzerjager-and-flak-88-battery",
+            "de-sanitatstruppe-and-nachschub"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland Belorussian marsh/forest offensive. Complete Soviet air dominance from forward strips near Gomel/Rogachev (65 km) enabled relentless Il-2 and Yak-9/Yak-3 interdiction of retreating Army Group Center columns.",
+            "player_air_bases": [
+              {
+                "name": "16th Air Army Forward Strips (Gomel / Zhlobin Sector)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 65,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-yak9-yak3",
+                  "su-il2-shturmovik",
+                  "su-lagg3-la5-la7",
+                  "su-po2"
+                ]
+              },
+              {
+                "name": "Rear Front Bomber Airfields (Bryansk / Smolensk)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 210,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-pe2",
+                  "su-li2"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Minsk & Baranavichy Luftflotte 6 Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 150,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-su-bagration",
+            "csrc-nww2m-pacific"
+          ]
+        },
+        {
+          "id": "su-b4-berlin-reichstag",
+          "mission_order": 4,
+          "name": "Battle of Berlin — Seelow Heights to the Reichstag",
+          "date_range": "April 16 – May 2, 1945",
+          "year": 1945,
+          "theater": "Eastern Front",
+          "location": "Oder River & Central Berlin, Germany",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Fortified floodplains, canals, barricaded avenues, multi-story concrete ruins; dense smoke and rubble",
+          "mission_type": "Fortified Line Storming & Urban Citadel Assault",
+          "historical_summary": "Crack the terraced defenses of Seelow Heights, then fight block by block into central Berlin using combined assault groups of IS-2s, ISU-152s, and SN-42 armored sappers against Panzerfaust ambushes.",
+          "player_objectives": [
+            "Breach Seelow Heights anti-tank defenses under searchlight and Katyusha barrages",
+            "Coordinate ShISBr armored sappers and SMG teams to screen IS-2/ISU-152s from upper-floor Panzerfausts",
+            "Cross the Moltke Bridge and storm the Reichstag"
+          ],
+          "between_battle_logistics_hooks": "Final urban attrition battle; rely on direct-fire ISU-152s and ZiS-3s to blast barricades and preserve veteran squads.",
+          "featured_player_vehicle_ids": [
+            "su-is2",
+            "su-isu152",
+            "su-su85-su100",
+            "su-t34",
+            "su-bm13-katyusha",
+            "su-ba64",
+            "su-lagg3-la5-la7",
+            "su-il2-shturmovik"
+          ],
+          "featured_player_unit_ids": [
+            "su-assault-engineer-sapper-brigade",
+            "su-rifle-squad-and-division",
+            "su-antitank-and-zis3-artillery",
+            "su-rear-services-and-medical-battalions"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-vi-tiger-ii",
+            "de-panzer-v-panther",
+            "de-jagdpanzer-38t-hetzer",
+            "de-stug-iii"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-volksgrenadier-assault-squad",
+            "de-panzerjager-and-flak-88-battery",
+            "de-pioniere-assault-engineers"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland Oder-to-Berlin assault (Baltic coast lies ~150 km north; no carriers). Soviet 16th/18th Air Armies packed thousands of La-7s, Yak-3s, and Il-2s onto Polish/East-Brandenburg fields just 50–90 km east of Berlin.",
+            "player_air_bases": [
+              {
+                "name": "East-Oder Forward Airfields (Landsberg / Küstrin Rear Strips)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 75,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-lagg3-la5-la7",
+                  "su-il2-shturmovik",
+                  "su-yak9-yak3",
+                  "su-po2"
+                ]
+              },
+              {
+                "name": "Poznań / Western Poland Bomber Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 220,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-pe2",
+                  "su-il4-db3f"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Greater Berlin & Brandenburg Airfields (Gatow / Rechlin — fuel-starved)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 45,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109",
+                  "de-me262"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-su-berlin",
+            "csrc-nww2m-pacific"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign-germany-kampfgruppe",
+      "nation": "Germany",
+      "title": "Blitzkrieg to Fire Brigade: Kampfgruppe Command",
+      "era": "1940–1944",
+      "theater": "Western & Eastern Fronts",
+      "starter_battle_id": "de-b1-meuse-sedan",
+      "campaign_arc_summary": "Lead a German Kampfgruppe from the daring Meuse river crossing in 1940 through the sweeping encirclements of Barbarossa, the mobile counteroffensive at Third Kharkov, and desperate late-war hedgerow defense in Normandy. Showcases Auftragstaktik, high-cost elite armor economics, and acute fuel/recovery tension.",
+      "battles": [
+        {
+          "id": "de-b1-meuse-sedan",
+          "mission_order": 1,
+          "name": "Battle of Sedan — Crossing the Meuse",
+          "date_range": "May 13–15, 1940",
+          "year": 1940,
+          "theater": "Western Europe",
+          "location": "Sedan, France",
+          "primary_opponent": "France",
+          "terrain_and_weather": "Steep wooded Ardennes ridges, wide Meuse River, concrete pillbox line; clear spring weather",
+          "mission_type": "Contested River Crossing & Armored Breakout",
+          "historical_summary": "Suppress French concrete casemates with continuous Ju 87 Stuka waves and direct-fire 8.8 cm FlaK while Sturmpioniere cross in inflatable boats to secure pontoon bridgeheads for Panzer IIIs and IVs.",
+          "player_objectives": [
+            "Silence riverside French pillboxes with Stukas, StuG IIIs, and 8.8 cm FlaK",
+            "Establish west-bank bridgehead with Sturmpioniere assault engineers",
+            "Repel French Char B1 bis / SOMUA counterattacks and break out west"
+          ],
+          "between_battle_logistics_hooks": "Low initial losses; upgrade early Panzer II/III guns (37 mm -> 50 mm) and expand Sd.Kfz. 251 armored half-track companies.",
+          "featured_player_vehicle_ids": [
+            "de-panzer-iii",
+            "de-panzer-iv",
+            "de-panzer-ii",
+            "de-stug-iii",
+            "de-sdkfz-251",
+            "de-sdkfz-7",
+            "de-ju87-stuka",
+            "de-bf109"
+          ],
+          "featured_player_unit_ids": [
+            "de-pioniere-assault-engineers",
+            "de-panzergrenadier-gruppe",
+            "de-panzerjager-and-flak-88-battery",
+            "de-aufklarung-and-nachrichtentruppe"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "fr-char-b1",
+            "fr-somua-s35",
+            "fr-renault-r35",
+            "fr-ms406",
+            "fr-d520"
+          ],
+          "featured_enemy_unit_ids": [
+            "fr-1940-infantry-groupe"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland Ardennes/Meuse crossing. Luftwaffe VIII. Fliegerkorps staged Ju 87 Stukas and Bf 109s in the nearby Eifel (90–120 km), flying continuous shuttle sorties to pin French artillery while Allied fighters flew farther from Champagne/Picardy.",
+            "player_air_bases": [
+              {
+                "name": "Eifel & Moselle Forward Luftwaffe Strips (Bitburg / Trier)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 105,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-ju87-stuka",
+                  "de-bf109",
+                  "de-fi156-storch"
+                ]
+              },
+              {
+                "name": "Rhine-Ruhr Medium Bomber Airbases",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 210,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-he111",
+                  "de-ju88",
+                  "de-bf110"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Champagne & Northern France Armée de l'Air Strips (Reims / Laon)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 95,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "fr-ms406",
+                  "fr-d520",
+                  "uk-hawker-hurricane"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-de-sedan",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "de-b2-smolensk-barbarossa",
+          "mission_order": 2,
+          "name": "Operation Barbarossa — Battle of Smolensk",
+          "date_range": "July 10 – August 5, 1941",
+          "year": 1941,
+          "theater": "Eastern Front",
+          "location": "Smolensk & Yelnya, USSR",
+          "primary_opponent": "Soviet Union",
+          "terrain_and_weather": "Vast forests, unpaved dirt roads, Dnieper river crossings; scorching summer dust & rainstorms",
+          "mission_type": "Deep Encirclement & Cauldron Sealing",
+          "historical_summary": "Drive Panzer and motorized recon spearheads deep behind Soviet lines to close the Smolensk pocket while encountering shocking new T-34 and KV-1 armor.",
+          "player_objectives": [
+            "Seize Dnieper crossings with Aufklärung armored cars and Panzergrenadiers",
+            "Use 8.8 cm FlaK and flanking maneuvers to neutralize immune Soviet KV-1 and T-34 tanks",
+            "Hold encirclement ring until foot infantry divisions arrive on foot"
+          ],
+          "between_battle_logistics_hooks": "Severe mechanical wear and long horse/Opel Blitz supply lines; triggers urgent upgrade path to long-barreled 7.5 cm Panzer IV Ausf. F2/G and 7.5 cm PaK 40.",
+          "featured_player_vehicle_ids": [
+            "de-panzer-iii",
+            "de-panzer-iv",
+            "de-stug-iii",
+            "de-sdkfz-231-234",
+            "de-sdkfz-250",
+            "de-opel-blitz",
+            "de-bf109",
+            "de-ju88"
+          ],
+          "featured_player_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-heer-infantry-gruppe",
+            "de-panzerjager-and-flak-88-battery",
+            "de-sanitatstruppe-and-nachschub"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "su-t34",
+            "su-kv1",
+            "su-bt7",
+            "su-mig3",
+            "su-il2-shturmovik"
+          ],
+          "featured_enemy_unit_ids": [
+            "su-rifle-squad-and-division",
+            "su-antitank-and-zis3-artillery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Deep inland Russian steppe/forest. Luftwaffe Luftflotte 2 leaped forward onto captured Soviet airfields around Orsha and Vitebsk (100–130 km) to keep short-legged Bf 109s in range of Smolensk/Yelnya.",
+            "player_air_bases": [
+              {
+                "name": "Orsha & Vitebsk Captured Forward Airfields (Luftflotte 2)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 120,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-bf109",
+                  "de-ju88",
+                  "de-ju87-stuka",
+                  "de-he111",
+                  "de-fi156-storch"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Vyazma & Kaluga Western Front Airfields",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 145,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-mig3",
+                  "su-il2-shturmovik",
+                  "su-yak1"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-de-smolensk",
+            "csrc-nww2m-pacific"
+          ]
+        },
+        {
+          "id": "de-b3-third-kharkov",
+          "mission_order": 3,
+          "name": "Third Battle of Kharkov — Manstein's Backhand Blow",
+          "date_range": "February 19 – March 15, 1943",
+          "year": 1943,
+          "theater": "Eastern Front",
+          "location": "Donets Basin & Kharkov, Ukraine",
+          "primary_opponent": "Soviet Union",
+          "terrain_and_weather": "Frozen snowfields thawing into early-spring rasputitsa mud, major urban industrial center",
+          "mission_type": "Mobile Counteroffensive & Urban Recapture",
+          "historical_summary": "Exploit overextended Soviet tank spearheads with newly fielded Tiger Is, long-barreled Panzer IV Gs, and Maultier half-tracks before storming Kharkov's avenues.",
+          "player_objectives": [
+            "Cut off overextended Soviet armored spearheads south of Kharkov",
+            "Leverage Tiger I long-range 88 mm dominance over open frozen steppe",
+            "Coordinate Panzergrenadiers and Sturmpioniere to retake urban Kharkov"
+          ],
+          "between_battle_logistics_hooks": "Manage expensive Tiger I maintenance/recovery (250,000+ RM per hull) and unlock Panther Ausf. D/A/G and MG 42 squad upgrades.",
+          "featured_player_vehicle_ids": [
+            "de-panzer-vi-tiger-i",
+            "de-panzer-iv",
+            "de-stug-iii",
+            "de-sdkfz-251",
+            "de-wespe",
+            "de-fw190",
+            "de-ju87-stuka"
+          ],
+          "featured_player_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-pioniere-assault-engineers",
+            "de-heavy-weapons-mortar-mg-platoon",
+            "de-aufklarung-and-nachrichtentruppe"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "su-t34",
+            "su-t70",
+            "su-kv1",
+            "su-il2-shturmovik",
+            "su-yak7"
+          ],
+          "featured_enemy_unit_ids": [
+            "su-rifle-squad-and-division",
+            "su-antitank-and-zis3-artillery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland Ukrainian winter steppe. Luftflotte 4's Poltava and Dnepropetrovsk airfields (125–180 km) out-supplied overstretched Soviet air units whose forward strips turned to mud during the spring thaw.",
+            "player_air_bases": [
+              {
+                "name": "Poltava & Dnepropetrovsk Airfields (Luftflotte 4)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 135,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-ju87-stuka",
+                  "de-bf109",
+                  "de-ju88"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Voronezh & Belgorod Sector Forward Strips",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 100,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "su-il2-shturmovik",
+                  "su-yak7",
+                  "su-lagg3-la5-la7"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-de-kharkov",
+            "csrc-nww2m-pacific"
+          ]
+        },
+        {
+          "id": "de-b4-normandy-villers-bocage",
+          "mission_order": 4,
+          "name": "Normandy — Villers-Bocage & Bocage Defensive Stand",
+          "date_range": "June 13 – July 20, 1944",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Calvados / Villers-Bocage & Caen, France",
+          "primary_opponent": "United Kingdom & United States",
+          "terrain_and_weather": "Sunken lanes, thick earth-and-hedge bocage, narrow stone villages; relentless Allied air superiority",
+          "mission_type": "Asymmetric Ambush & Attrition Defense",
+          "historical_summary": "Use concealed Tiger I, Panther, Jagdpanther, and Fallschirmjäger ambush positions to halt vastly superior Allied forces while moving exclusively at night to survive Allied Jabos.",
+          "player_objectives": [
+            "Execute close-range armored ambush on exposed British column at Villers-Bocage",
+            "Hold hedgerow lines with dual-MG 42 Fallschirmjägers and PaK 40 Pakfronts",
+            "Recover and repair scarce heavy Panthers/Tigers under Allied air interdiction"
+          ],
+          "between_battle_logistics_hooks": "Extreme late-war fuel, spare-parts, and replacement scarcity—every recovered Panther or Tiger is irreplaceable; deploy StG 44s and Panzerfausts.",
+          "featured_player_vehicle_ids": [
+            "de-panzer-vi-tiger-i",
+            "de-panzer-v-panther",
+            "de-jagdpanther",
+            "de-sdkfz-231-234",
+            "de-hummel",
+            "de-fw190"
+          ],
+          "featured_player_unit_ids": [
+            "de-fallschirmjager-gruppe",
+            "de-panzergrenadier-gruppe",
+            "de-panzerjager-and-flak-88-battery",
+            "de-sanitatstruppe-and-nachschub"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "uk-cromwell",
+            "us-m4-sherman",
+            "uk-churchill",
+            "uk-hawker-typhoon-tempest",
+            "us-p47-thunderbolt"
+          ],
+          "featured_enemy_unit_ids": [
+            "uk-infantry-section",
+            "us-army-rifle-squad-and-division",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Just 25 km inland from Normandy beaches. Allied Typhoons and P-47s flew from Normandy ALGs only 20–35 km away, forcing German armor to move at night while battered Luftwaffe Fw 190s scrambled from French bases 150–200 km back.",
+            "player_air_bases": [
+              {
+                "name": "Normandy Rear Luftwaffe Strips (Évreux / Le Mans / Dreux)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 165,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "2nd TAF Normandy Forward ALGs (B-2 Bazenville / B-3 Sainte-Croix)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 30,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-hawker-typhoon-tempest",
+                  "uk-spitfire",
+                  "us-p47-thunderbolt"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-de-villers",
+            "csrc-iwm-ww2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign-japan-pacific",
+      "nation": "Japan",
+      "title": "Lightning Strike to Fortress Island: Pacific & Asia Campaign",
+      "era": "1941–1945",
+      "theater": "Southeast Asia & Pacific",
+      "starter_battle_id": "jp-b1-malaya-slim-river",
+      "campaign_arc_summary": "Experience the dramatic arc of Imperial Japanese land and air warfare: from daring 1942 jungle lightning penetrations in Malaya to grueling jungle attrition on Guadalcanal, mountain supply trials in Burma, and subterranean fortress defense on Iwo Jima/Okinawa.",
+      "battles": [
+        {
+          "id": "jp-b1-malaya-slim-river",
+          "mission_order": 1,
+          "name": "Malayan Campaign — Battle of Slim River",
+          "date_range": "January 7, 1942",
+          "year": 1942,
+          "theater": "Southeast Asia",
+          "location": "Perak, British Malaya",
+          "primary_opponent": "United Kingdom / Commonwealth",
+          "terrain_and_weather": "Dense rubber plantations, narrow jungle trunk road, swollen rivers; tropical monsoon rain",
+          "mission_type": "Night Armored Column Breakthrough",
+          "historical_summary": "Spearhead a bold pre-dawn highway blitz with Type 97 Chi-Ha and Type 95 Ha-Go tanks, Kōhei timber-bridging engineers, and bicycle infantry to shatter British defensive lines before bridges are blown.",
+          "player_objectives": [
+            "Penetrate successive roadblocks before defenders detonate river bridges",
+            "Clear flank ambushers using Type 89 dischargers and jungle infantry",
+            "Capture the Slim River railway bridge intact"
+          ],
+          "between_battle_logistics_hooks": "Capture British fuel, trucks, and rations ('Churchill supplies') to sustain rapid advance on Singapore; retain air superiority with A6M Zero & Ki-43.",
+          "featured_player_vehicle_ids": [
+            "jp-type-97-chiha",
+            "jp-type-95-hago",
+            "jp-type-94-tankette",
+            "jp-type-94-truck",
+            "jp-ki43-hayabusa",
+            "jp-a6m-zero"
+          ],
+          "featured_player_unit_ids": [
+            "jp-ija-rifle-squad",
+            "jp-ija-engineer-regiment",
+            "jp-infantry-gun-and-knee-mortar-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "uk-universal-carrier",
+            "uk-bedford-ql-oy",
+            "uk-hawker-hurricane"
+          ],
+          "featured_enemy_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Narrow Malay Peninsula coastal corridor. Japan leapfrogged Ki-43s and land-based Zeros onto captured northern Malayan airfields (Sungei Patani / Alor Star, ~190 km north), while RAF Hurricanes fell back toward Singapore (~360 km south—pushing their 370 km combat radius to the limit!).",
+            "player_air_bases": [
+              {
+                "name": "Captured Northern Malaya Airfields (Sungei Patani / Ipoh)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 140,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "jp-ki43-hayabusa",
+                  "jp-a6m-zero",
+                  "jp-g4m-betty"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Kuala Lumpur / Tengah (Singapore) RAF Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 320,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-hawker-hurricane"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-jp-slim-river",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "jp-b2-guadalcanal-bloody-ridge",
+          "mission_order": 2,
+          "name": "Guadalcanal — Battle of Edson's Ridge",
+          "date_range": "September 12–14, 1942",
+          "year": 1942,
+          "theater": "Pacific",
+          "location": "Guadalcanal, Solomon Islands",
+          "primary_opponent": "United States (USMC)",
+          "terrain_and_weather": "Impenetrable tropical rainforest, razorback kunai-grass ridges, torrential night rain",
+          "mission_type": "Nocturnal Jungle Infiltration Assault",
+          "historical_summary": "Infiltrate silently through unmapped jungle to assault the Marine perimeter guarding Henderson Field using night flanking attacks, Type 89 dischargers, and 70 mm Type 92 mountain guns.",
+          "player_objectives": [
+            "Bypass Marine forward patrols under night jungle cover",
+            "Capture Henderson Field perimeter ridge before U.S. artillery zeroes in",
+            "Coordinate G4M Betty and A6M Zero suppression raids from Rabaul"
+          ],
+          "between_battle_logistics_hooks": "Severe supply starvation ('Tokyo Express' night destroyer runs); upgrade tank units to 47 mm Shinhōtō Chi-Ha to counter Allied armor.",
+          "featured_player_vehicle_ids": [
+            "jp-a6m-zero",
+            "jp-g4m-betty",
+            "jp-type-95-hago"
+          ],
+          "featured_player_unit_ids": [
+            "jp-ija-rifle-squad",
+            "jp-snlf-marine-unit",
+            "jp-infantry-gun-and-knee-mortar-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "us-m3-m5-stuart",
+            "us-f4f-wildcat",
+            "us-sbd-dauntless"
+          ],
+          "featured_enemy_unit_ids": [
+            "usmc-rifle-squad",
+            "us-field-artillery-battery-105mm"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "both",
+            "weather_and_air_superiority_notes": "Classic island range asymmetry! Japanese land-based A6M Zeros and G4M Bettys flew a grueling 1,040 km each way from Rabaul—leaving Zeros barely 15 minutes over Guadalcanal—unless backed by Shōkaku-class fleet carriers offshore (~220 km). Meanwhile U.S. Wildcats and Dauntlesses launched right from Henderson Field (5 km from Bloody Ridge!) plus offshore carriers.",
+            "player_air_bases": [
+              {
+                "name": "Rabaul Airbase Complex (Vunakanau / Lakunai, New Britain)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 1040,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "jp-a6m-zero",
+                  "jp-g4m-betty"
+                ]
+              },
+              {
+                "name": "IJN Combined Fleet Offshore Carrier Force (Shōkaku / Zuikaku — Solomon Sea)",
+                "base_type": "fleet_carrier_task_force",
+                "distance_to_battlefield_km": 240,
+                "associated_carrier_ids": [
+                  "jp-shokaku-cv"
+                ],
+                "available_aircraft_ids": [
+                  "jp-a6m-zero",
+                  "jp-d3a-val",
+                  "jp-b5n-kate"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Henderson Field (Lunga Point, Guadalcanal — Cactus Air Force)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 5,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-f4f-wildcat",
+                  "us-sbd-dauntless",
+                  "us-p39-airacobra",
+                  "us-c47-skytrain"
+                ]
+              },
+              {
+                "name": "Espiritu Santo / New Hebrides Maritime Patrol & Bomber Base",
+                "base_type": "seaplane_base",
+                "distance_to_battlefield_km": 900,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-pby-catalina"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-jp-guadalcanal",
+            "csrc-nhhc-pacific",
+            "csrc-nww2m-pacific"
+          ]
+        },
+        {
+          "id": "jp-b3-imphal-kohima",
+          "mission_order": 3,
+          "name": "Operation U-Go — Battle of Imphal & Kohima",
+          "date_range": "March – July 1944",
+          "year": 1944,
+          "theater": "China-Burma-India (CBI)",
+          "location": "Manipur & Nagaland, India-Burma Border",
+          "primary_opponent": "United Kingdom / India",
+          "terrain_and_weather": "Steep 1,500 m jungle mountain ridges, single narrow cliffside road, heavy summer monsoon mud",
+          "mission_type": "Mountain Siege & Supply Interdiction",
+          "historical_summary": "Cross the Chindwin River through roadless mountains to cut the Dimapur–Imphal road at Kohima Ridge, fighting desperate close-quarters battles while racing against monsoon starvation.",
+          "player_objectives": [
+            "Sever the Imphal–Kohima supply highway",
+            "Seize Kohima Garrison Hill in close-range trench/grenade combat",
+            "Counter British Lee/Grant tanks with concealed 47 mm AT guns and Kōhei demolition teams"
+          ],
+          "between_battle_logistics_hooks": "Critical logistics test: Allied C-47 airlift keeps Imphal supplied while Japanese pack-mule trails collapse in monsoon mud; deploy late-war Ki-84 Hayate fighters.",
+          "featured_player_vehicle_ids": [
+            "jp-type-97-chiha",
+            "jp-type-94-truck",
+            "jp-ki84-hayate",
+            "jp-ki43-hayabusa"
+          ],
+          "featured_player_unit_ids": [
+            "jp-ija-rifle-squad",
+            "jp-ija-engineer-regiment",
+            "jp-infantry-gun-and-knee-mortar-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "us-m3-lee-grant",
+            "us-c47-skytrain",
+            "uk-spitfire",
+            "uk-hawker-hurricane"
+          ],
+          "featured_enemy_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at",
+            "uk-ramc-and-rasc-reme-support"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Landlocked Indo-Burmese mountain jungle; no carrier access. Allied victory hinged on continuous C-47 airlift into besieged Imphal/Palel strips (5–25 km) and RAF Spitfires/Hurricanes flying over the mountains from Assam/Bengal while IJA Ki-43/Ki-84 units flew ~340 km from central Burma.",
+            "player_air_bases": [
+              {
+                "name": "Central Burma IJA Airfields (Shwebo / Meiktila / Heho)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 340,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "jp-ki84-hayate",
+                  "jp-ki43-hayabusa"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Imphal Valley & Palel Besieged Forward Airfields",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 20,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-spitfire",
+                  "uk-hawker-hurricane",
+                  "us-c47-skytrain"
+                ]
+              },
+              {
+                "name": "Assam & Bengal Transport/Air-Supply Bases (Comilla / Sylhet / Agartala)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 220,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-c47-skytrain",
+                  "us-c46-commando",
+                  "us-p47-thunderbolt",
+                  "uk-hawker-hurricane"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-jp-imphal",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "jp-b4-okinawa-shuri-line",
+          "mission_order": 4,
+          "name": "Defense of Okinawa — The Shuri Line",
+          "date_range": "April 1 – May 31, 1945",
+          "year": 1945,
+          "theater": "Pacific",
+          "location": "Southern Okinawa, Ryukyu Islands",
+          "primary_opponent": "United States",
+          "terrain_and_weather": "Honeycombed limestone escarpments (Hacksaw Ridge, Sugar Loaf), torrential May mud, subterranean tunnels",
+          "mission_type": "Deep Reverse-Slope Fortress Defense",
+          "historical_summary": "Abandon exposed beaches to fight a disciplined, interlocking reverse-slope battle of attrition from deep Kōhei tunnel networks, ambushing advancing Shermans and Marines with concealed guns.",
+          "player_objectives": [
+            "Preserve garrison strength inside subterranean limestone bunkers during naval bombardment",
+            "Spring interlocking reverse-slope mortar, Type 92 HMG, and 47 mm anti-tank ambushes",
+            "Counterattack at night to bleed American assault divisions"
+          ],
+          "between_battle_logistics_hooks": "Zero external resupply or air cover; every concealed anti-tank gun, Type 97 hull dug-in as a pillbox, and ammunition cache must be husbanded carefully.",
+          "featured_player_vehicle_ids": [
+            "jp-type-97-chiha",
+            "jp-type-95-hago",
+            "jp-ki84-hayate"
+          ],
+          "featured_player_unit_ids": [
+            "jp-ija-rifle-squad",
+            "jp-snlf-marine-unit",
+            "jp-ija-engineer-regiment",
+            "jp-infantry-gun-and-knee-mortar-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "us-m4-sherman",
+            "us-lvt-amtrac",
+            "us-f4u-corsair",
+            "us-f6f-hellcat"
+          ],
+          "featured_enemy_unit_ids": [
+            "usmc-rifle-squad",
+            "us-army-rifle-squad-and-division",
+            "us-combat-engineer-squad"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "enemy_only",
+            "weather_and_air_superiority_notes": "Peak offshore carrier air dominance! U.S. Fast Carriers (TF 58 Essex-class), Escort Carriers (TF 52 Casablanca CVEs), and British Armored Carriers (TF 57 Illustrious-class) ringed Okinawa 50–180 km offshore while USMC Corsairs flew from captured Kadena/Yontan strips 18 km away. Japanese Ki-84s and kamikaze waves launched 580 km away from Kyushu/Formosa.",
+            "player_air_bases": [
+              {
+                "name": "Southern Kyushu Airbases (Kanoya / Chiran / Miyakonojō)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 590,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "jp-ki84-hayate",
+                  "jp-a6m-zero",
+                  "jp-g4m-betty"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Task Force 58 Fast Carrier Force (Offshore Okinawa)",
+                "base_type": "fleet_carrier_task_force",
+                "distance_to_battlefield_km": 110,
+                "associated_carrier_ids": [
+                  "us-essex-cv"
+                ],
+                "available_aircraft_ids": [
+                  "us-f6f-hellcat",
+                  "us-f4u-corsair",
+                  "us-tbf-avenger"
+                ]
+              },
+              {
+                "name": "Task Force 52 Escort Carrier CAS Group (Close Offshore Okinawa)",
+                "base_type": "escort_carrier_group",
+                "distance_to_battlefield_km": 60,
+                "associated_carrier_ids": [
+                  "us-casablanca-cve"
+                ],
+                "available_aircraft_ids": [
+                  "us-f4f-wildcat",
+                  "us-tbf-avenger"
+                ]
+              },
+              {
+                "name": "British Pacific Fleet TF 57 Armored Carriers (Sakishima / Southern Flank)",
+                "base_type": "fleet_carrier_task_force",
+                "distance_to_battlefield_km": 180,
+                "associated_carrier_ids": [
+                  "uk-illustrious-cv"
+                ],
+                "available_aircraft_ids": [
+                  "us-f4u-corsair",
+                  "us-f6f-hellcat",
+                  "us-tbf-avenger"
+                ]
+              },
+              {
+                "name": "Captured Okinawa Forward Strips (Kadena / Yontan Airfields)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 18,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-f4u-corsair",
+                  "us-l5-sentinel"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-jp-okinawa",
+            "csrc-nhhc-pacific",
+            "csrc-nww2m-pacific"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign-italy-mediterranean",
+      "nation": "Italy",
+      "title": "Ariete & Folgore: Desert and Mediterranean Campaign",
+      "era": "1941–1943",
+      "theater": "North Africa & Mediterranean",
+      "starter_battle_id": "it-b1-bir-el-gubi",
+      "campaign_arc_summary": "Lead the Italian Ariete Armored Division and allied Regio Esercito units through North Africa and Sicily. Tests asymmetric resource management: compensating for lighter M13/40 armor and scarce trucks via Semovente da 75/18 assault guns, agile AB 41 recon cars, Macchi fighters, and determined defensive siting.",
+      "battles": [
+        {
+          "id": "it-b1-bir-el-gubi",
+          "mission_order": 1,
+          "name": "Operation Crusader — Battle of Bir el Gubi",
+          "date_range": "November 19, 1941",
+          "year": 1941,
+          "theater": "North Africa",
+          "location": "Cyrenaica, Libya",
+          "primary_opponent": "United Kingdom",
+          "terrain_and_weather": "Flat stony desert plateau with shallow wadis and fortified dug-in hull positions",
+          "mission_type": "Armored Defensive Stand",
+          "historical_summary": "Command the 132nd Ariete Armored Division holding the southern desert pivot against British 22nd Armoured Brigade's Crusader tank charges using dug-in M13/40s and concealed 47 mm/75 mm artillery.",
+          "player_objectives": [
+            "Repel three successive British Crusader armored charges",
+            "Protect artillery battery flanks using AB 41 armored cars and Bersaglieri",
+            "Hold Bir el Gubi crossroads until nightfall"
+          ],
+          "between_battle_logistics_hooks": "Recover knocked-out M13/40 hulls and upgrade desert air filters (M14/41) while unlocking the deadly Semovente da 75/18 assault gun.",
+          "featured_player_vehicle_ids": [
+            "it-m13-40-m14-41",
+            "it-ab41",
+            "it-mc200-saetta",
+            "it-fiat-cr42-falco"
+          ],
+          "featured_player_unit_ids": [
+            "it-fanteria-squad"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "uk-crusader",
+            "uk-daimler-dingo",
+            "us-m3-m5-stuart",
+            "us-p40-warhawk"
+          ],
+          "featured_enemy_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Cyrenaican desert plateau ~40 km south of Tobruk coast. Italian MC.200 and CR.42 fighters flew short hops from El Adem/Tmimi desert fields (40–95 km) against RAF P-40 Tomahawks operating from Egyptian border strips (~140 km).",
+            "player_air_bases": [
+              {
+                "name": "Tmimi & Ain el Gazala Regia Aeronautica Desert Strips",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 95,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "it-mc200-saetta",
+                  "it-fiat-cr42-falco",
+                  "it-fiat-g50-freccia"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Sidi Barrani / Maddalena Desert Airfields (WDAF)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 140,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p40-warhawk",
+                  "uk-hawker-hurricane"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-it-bir-el-gubi",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "it-b2-gazala-semovente",
+          "mission_order": 2,
+          "name": "Battle of Gazala — Ariete Breakthrough",
+          "date_range": "May 27 – June 15, 1942",
+          "year": 1942,
+          "theater": "North Africa",
+          "location": "Bir Hakeim & Knightsbridge, Libya",
+          "primary_opponent": "United Kingdom & Free France",
+          "terrain_and_weather": "Open desert mine belts, dust haze, intense summer heat",
+          "mission_type": "Combined-Arms Armored Thrust",
+          "historical_summary": "Debut the low-profile Semovente da 75/18 firing HEAT shells alongside M14/41 tanks and Macchi C.202 Folgore air cover to overrun British motorized brigades.",
+          "player_objectives": [
+            "Neutralize British M3 Grant and Stuart tanks using hull-down Semovente 75/18s",
+            "Screen flanks with AB 41 recon cars",
+            "Seize British supply dumps to replenish scarce fuel"
+          ],
+          "between_battle_logistics_hooks": "Stretch fragile Mediterranean convoy supply lines; upgrade air support to Macchi C.202 Folgore and CANT Z.1007 bombers.",
+          "featured_player_vehicle_ids": [
+            "it-semovente-75-18",
+            "it-m13-40-m14-41",
+            "it-ab41",
+            "it-mc202-folgore",
+            "it-cant-z1007-alcione"
+          ],
+          "featured_player_unit_ids": [
+            "it-fanteria-squad"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "us-m3-lee-grant",
+            "us-m3-m5-stuart",
+            "uk-crusader",
+            "uk-universal-carrier"
+          ],
+          "featured_enemy_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Coastal Cyrenaica desert line. Italian MC.202 fighters and CANT Z.1007 bombers staged from Martuba/Derna (85 km) supporting Ariete's flanking thrust.",
+            "player_air_bases": [
+              {
+                "name": "Martuba & Derna Axis Desert Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 85,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "it-mc202-folgore",
+                  "it-cant-z1007-alcione",
+                  "de-ju87-stuka"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Gambut Desert Landing Grounds (WDAF)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 75,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p40-warhawk",
+                  "uk-hawker-hurricane",
+                  "uk-bristol-beaufighter"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-uk-gazala",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "it-b3-el-alamein-folgore",
+          "mission_order": 3,
+          "name": "Second El Alamein — Stand of the Folgore & Ariete",
+          "date_range": "October 24 – November 4, 1942",
+          "year": 1942,
+          "theater": "North Africa",
+          "location": "Southern El Alamein Sector, Egypt",
+          "primary_opponent": "United Kingdom / Commonwealth",
+          "terrain_and_weather": "Minefield-laced desert depressions and rocky ridges; relentless Allied artillery and air raids",
+          "mission_type": "Desperate Defensive Attrition & Rearguard",
+          "historical_summary": "Hold the southern El Alamein sector with dug-in elite infantry, 47/32 AT guns, and the last operational Semovente 75/18s against overwhelming Commonwealth armored assaults.",
+          "player_objectives": [
+            "Blunt British 7th Armoured Division assaults in the southern minefields",
+            "Conserve scarce anti-tank shells and water under continuous shelling",
+            "Execute fighting rearguard withdrawal when the northern line collapses"
+          ],
+          "between_battle_logistics_hooks": "Severe vehicle losses due to lack of trucks for foot divisions; rebuild surviving cadres in Tunisia and Sicily.",
+          "featured_player_vehicle_ids": [
+            "it-semovente-75-18",
+            "it-m13-40-m14-41",
+            "it-ab41",
+            "it-mc202-folgore",
+            "it-sm79-sparviero"
+          ],
+          "featured_player_unit_ids": [
+            "it-fanteria-squad"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "us-m4-sherman",
+            "uk-crusader",
+            "uk-valentine",
+            "uk-spitfire",
+            "uk-bristol-beaufighter"
+          ],
+          "featured_enemy_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-engineers-field-company",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Southern El Alamein sector near Qattara Depression. Italian MC.202s and SM.79s flew out of Fuka/El Daba (~80 km) under heavy attrition from WDAF Spitfires and Beaufighters staged 70 km east.",
+            "player_air_bases": [
+              {
+                "name": "El Daba & Fuka Axis Desert Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 80,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "it-mc202-folgore",
+                  "it-sm79-sparviero",
+                  "de-bf109"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Alexandria / Burg el Arab WDAF Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 70,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-spitfire",
+                  "uk-bristol-beaufighter",
+                  "us-p40-warhawk"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-uk-alamein",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "it-b4-sicily-gela",
+          "mission_order": 4,
+          "name": "Operation Husky — Counterattack at Gela",
+          "date_range": "July 10–12, 1943",
+          "year": 1943,
+          "theater": "Mediterranean / Italy",
+          "location": "Gela Plain, Sicily",
+          "primary_opponent": "United States",
+          "terrain_and_weather": "Coastal dunes, olive groves, dry riverbeds, open plain under heavy Allied naval gunfire",
+          "mission_type": "Coastal Counterattack Against Beachhead",
+          "historical_summary": "Launch a rapid armored counterattack by the Livorno Division and Semovente batteries to drive U.S. 1st Infantry Division and Rangers back into the sea while SM.79s strike offshore ships.",
+          "player_objectives": [
+            "Breach U.S. beachhead defenses before American tanks land in force",
+            "Survive devastating offshore U.S. cruiser naval gunfire",
+            "Cover SM.79 anti-shipping strikes with Macchi C.202/C.205 Veltro fighters"
+          ],
+          "between_battle_logistics_hooks": "Final Italian Axis campaign battle; unlocks late-war C.205V Veltro and upgraded Semovente variants.",
+          "featured_player_vehicle_ids": [
+            "it-semovente-75-18",
+            "it-m13-40-m14-41",
+            "it-ab41",
+            "it-mc202-folgore",
+            "it-sm79-sparviero",
+            "it-fiat-br20-cicogna"
+          ],
+          "featured_player_unit_ids": [
+            "it-fanteria-squad"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "us-m4-sherman",
+            "us-gmc-dukw",
+            "us-p40-warhawk",
+            "us-b25-mitchell"
+          ],
+          "featured_enemy_unit_ids": [
+            "us-army-rifle-squad-and-division",
+            "us-army-rangers",
+            "us-paratrooper-squad"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "enemy_only",
+            "weather_and_air_superiority_notes": "Contested coastal island beachhead! Italian/German aircraft initially operated from Sicilian airfields right behind the front (Comiso/Gerbini, 35–85 km), while Allied fighters flew 120 km from Malta/Gozo (plus Ponte Olivo once captured), B-25s from Tunisia (~350 km), and Royal Navy Illustrious-class carriers covered the Ionian sea flank.",
+            "player_air_bases": [
+              {
+                "name": "Comiso & Gerbini / Catania Sicilian Airfields",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 75,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "it-mc202-folgore",
+                  "it-sm79-sparviero",
+                  "it-fiat-br20-cicogna",
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Malta & Gozo Forward Island Airfields (Ta' Qali / Luqa)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 125,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p40-warhawk",
+                  "uk-spitfire",
+                  "us-a20-havoc"
+                ]
+              },
+              {
+                "name": "Tunisian Medium Bomber Bases (Cap Bon / Souk el Arba)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 340,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-b25-mitchell",
+                  "us-b26-marauder",
+                  "us-c47-skytrain"
+                ]
+              },
+              {
+                "name": "Force H Offshore Armored Carrier Cover (HMS Indomitable / Formidable)",
+                "base_type": "fleet_carrier_task_force",
+                "distance_to_battlefield_km": 160,
+                "associated_carrier_ids": [
+                  "uk-illustrious-cv"
+                ],
+                "available_aircraft_ids": [
+                  "us-f4f-wildcat",
+                  "uk-fairey-swordfish"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-it-sicily-gela",
+            "csrc-nhhc-pacific",
+            "csrc-nww2m-pacific"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign-france-1940-to-liberation",
+      "nation": "France",
+      "title": "Stonne to Paris: 1940 Armor & Free French Liberation",
+      "era": "1940–1945",
+      "theater": "Western Europe & North Africa",
+      "starter_battle_id": "fr-b1-hannut-gembloux",
+      "campaign_arc_summary": "Unique two-act historical campaign: command heavily armored 1940 French cavalry and breakthrough tanks (SOMUA S35, Char B1 bis) in Belgium and Stonne, then rebuild as the Free French Forces at Bir Hakeim and lead Leclerc's 2nd Armored Division (M4 Shermans & M10s) to liberate Paris and Alsace.",
+      "battles": [
+        {
+          "id": "fr-b1-hannut-gembloux",
+          "mission_order": 1,
+          "name": "Battle of Hannut & Gembloux Gap",
+          "date_range": "May 12–15, 1940",
+          "year": 1940,
+          "theater": "Western Europe",
+          "location": "Central Belgium",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Open Belgian rolling farmland, scattered stone farmsteads, rail embankments; clear May sun",
+          "mission_type": "First Major Tank-vs-Tank Clash of WWII",
+          "historical_summary": "Lead French Light Mechanized Division (DLM) SOMUA S35s and Hotchkiss/Renault light tanks to delay Hoepner's XVI Panzer Corps in open tank-on-tank combat.",
+          "player_objectives": [
+            "Stop Panzer III and IV thrusts across the open Gembloux plain",
+            "Exploit superior 47 mm armor penetration and 56 mm cast armor of SOMUA S35s",
+            "Manage radio-scarce command coordination under Ju 87 Stuka air attacks"
+          ],
+          "between_battle_logistics_hooks": "High mechanical wear and lack of tank-recovery trucks; salvage surviving SOMUAs and transition to heavy Char B1 bis units.",
+          "featured_player_vehicle_ids": [
+            "fr-somua-s35",
+            "fr-renault-r35",
+            "fr-ms406",
+            "fr-d520"
+          ],
+          "featured_player_unit_ids": [
+            "fr-1940-infantry-groupe"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iii",
+            "de-panzer-iv",
+            "de-panzer-ii",
+            "de-ju87-stuka",
+            "de-bf109"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-aufklarung-and-nachrichtentruppe"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland Belgian plain. French MS.406 and D.520 squadrons flew from dispersed northern French grass strips (~120 km), contesting heavy Luftwaffe Ju 87 and Bf 109 sweeps from Rhineland bases (~145 km).",
+            "player_air_bases": [
+              {
+                "name": "Northern France Armée de l'Air Strips (Cambrai / Laon / Reims)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 125,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "fr-ms406",
+                  "fr-d520",
+                  "uk-hawker-hurricane"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Rhineland Luftwaffe Forward Strips (Aachen / Cologne Sector)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 145,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-ju87-stuka",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-fr-hannut",
+            "csrc-iwm-ww2"
+          ]
+        },
+        {
+          "id": "fr-b2-stonne",
+          "mission_order": 2,
+          "name": "Battle of Stonne — 'The Verdun of 1940'",
+          "date_range": "May 15–17, 1940",
+          "year": 1940,
+          "theater": "Western Europe",
+          "location": "Stonne Ridge, Ardennes, France",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Commanding hilltop village, wooded slopes, narrow cobblestone street (changed hands 17 times in 48 hours)",
+          "mission_type": "Heavy Tank Breakthrough Counterattack",
+          "historical_summary": "Unleash massive Char B1 bis heavy tanks (like Pierre Billotte's 'Eure') into Stonne to smash German Panzer columns and Grossdeutschland infantry holding the Sedan bridgehead flank.",
+          "player_objectives": [
+            "Clear Stonne village with heavily armored Char B1 bis breakthrough tanks",
+            "Evade concealed 8.8 cm FlaK ambushes while crushing Panzer III/IV columns",
+            "Keep short-range fuel trucks moving to refuel thirsty Char B1 bis engines"
+          ],
+          "between_battle_logistics_hooks": "Extreme Char B1 bis fuel consumption forces tight logistical timing; after June 1940 armistice, campaign transitions to Free French Forces overseas.",
+          "featured_player_vehicle_ids": [
+            "fr-char-b1",
+            "fr-renault-r35",
+            "fr-d520"
+          ],
+          "featured_player_unit_ids": [
+            "fr-1940-infantry-groupe"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iii",
+            "de-panzer-iv",
+            "de-sdkfz-251",
+            "de-ju87-stuka"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-heer-infantry-gruppe",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland ridge south of Sedan. French D.520s scrambled from Champagne grass fields (~85 km) to intercept dense Stuka waves coming from the Eifel (~115 km).",
+            "player_air_bases": [
+              {
+                "name": "Champagne Forward Grass Strips (Wez-Thuisy / Reims)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 85,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "fr-d520",
+                  "fr-ms406"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Eifel / Moselle Forward Luftwaffe Strips",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 115,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-ju87-stuka",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-fr-stonne",
+            "csrc-de-sedan"
+          ]
+        },
+        {
+          "id": "fr-b3-bir-hakeim",
+          "mission_order": 3,
+          "name": "Battle of Bir Hakeim",
+          "date_range": "May 26 – June 11, 1942",
+          "year": 1942,
+          "theater": "North Africa",
+          "location": "Bir Hakeim, Libya",
+          "primary_opponent": "Germany & Italy",
+          "terrain_and_weather": "Flat desolate desert fort ringed by 50,000 mines and rocky slit trenches; blistering heat",
+          "mission_type": "Isolated Desert Fortress Defense & Night Breakout",
+          "historical_summary": "Command General Koenig's 1st Free French Brigade holding the southern anchor of the Gazala Line for 16 grueling days against Rommel's Afrika Korps, Ariete Division, and constant Stuka raids.",
+          "player_objectives": [
+            "Repel initial Ariete tank charge with camouflaged 75 mm field guns",
+            "Withstand 16 days of siege, artillery, and Stuka bombing on dwindling water rations",
+            "Execute daring night breakout through Axis encirclement to reach British lines"
+          ],
+          "between_battle_logistics_hooks": "Transition from austere British Commonwealth kit to full U.S. Lend-Lease mechanization for the European invasion.",
+          "featured_player_vehicle_ids": [
+            "uk-universal-carrier",
+            "uk-bedford-ql-oy",
+            "uk-hawker-hurricane"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "it-m13-40-m14-41",
+            "de-panzer-iii",
+            "de-panzer-iv",
+            "de-ju87-stuka",
+            "de-bf109"
+          ],
+          "featured_enemy_unit_ids": [
+            "it-fanteria-squad",
+            "de-panzergrenadier-gruppe",
+            "de-pioniere-assault-engineers"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland southern anchor of the Gazala desert line (~75 km south of coast). Besieged Free French relied on WDAF Hurricane sorties from Gambut (95 km) while enduring over 1,400 Axis Stuka sorties from Martuba/Tmimi (105 km).",
+            "player_air_bases": [
+              {
+                "name": "Gambut & Sidi Azeiz WDAF Desert Strips",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 95,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-hawker-hurricane",
+                  "us-p40-warhawk"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Martuba & Tmimi Axis Forward Desert Strips",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 105,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-ju87-stuka",
+                  "de-bf109",
+                  "it-mc202-folgore"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-fr-bir-hakeim",
+            "csrc-uk-gazala"
+          ]
+        },
+        {
+          "id": "fr-b4-paris-colmar",
+          "mission_order": 4,
+          "name": "Liberation of Paris & The Colmar Pocket",
+          "date_range": "August 24, 1944 – February 9, 1945",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Paris & Alsace, France",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Urban boulevards (Paris) transitioning to frozen Vosges/Rhine plains and snow-choked canals (Colmar)",
+          "mission_type": "Armored Liberation & Winter Pocket Reduction",
+          "historical_summary": "Drive Leclerc's 2nd Armored Division (M4 Shermans, M10 Wolverines, M8 Greyhounds) into Paris, then team with 1st French Army in brutal sub-zero winter combat to collapse the German Colmar Pocket.",
+          "player_objectives": [
+            "Eliminate German strongpoints and Panther ambushes in Paris approaches",
+            "Coordinate M4 Shermans and M10 Tank Destroyers across frozen Alsatian canals",
+            "Close the Rhine crossings to eliminate the Colmar bridgehead"
+          ],
+          "between_battle_logistics_hooks": "Full Allied supply network: upgrade Shermans to 76 mm, deploy P-47 Thunderbolt close air support, and maintain M3 Half-Tracks through severe winter mud.",
+          "featured_player_vehicle_ids": [
+            "us-m4-sherman",
+            "us-m10-wolverine",
+            "us-m8-greyhound",
+            "us-m3-halftrack",
+            "us-m7-priest",
+            "us-p47-thunderbolt"
+          ],
+          "featured_player_unit_ids": [
+            "us-armored-infantry-squad",
+            "us-army-rifle-squad-and-division",
+            "us-combat-engineer-squad"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-v-panther",
+            "de-jagdpanther",
+            "de-stug-iii",
+            "de-fw190"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-volksgrenadier-assault-squad",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Deep inland liberation arc from Paris to Alsace. Free French and USAAF First Tactical Air Force P-47s flew from liberated French fields (Luxeuil / Dijon / Orly, 75–110 km) in crisp winter skies over the Colmar Pocket.",
+            "player_air_bases": [
+              {
+                "name": "1st Tactical Air Force French Strips (Luxeuil / Dole / Dijon)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 90,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "us-p47-thunderbolt",
+                  "us-p51-mustang",
+                  "us-b26-marauder",
+                  "us-l4-grasshopper"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Baden / Black Forest Luftwaffe Strips (Freiburg / Lahr)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 55,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-fr-paris-colmar",
+            "csrc-cmh-europe"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign-canada-first-canadian-army",
+      "nation": "Canada",
+      "title": "Ortona to the Scheldt: Canadian Spearhead Campaign",
+      "era": "1943–1945",
+      "theater": "Mediterranean / Italy & Western Europe",
+      "starter_battle_id": "ca-b1-ortona",
+      "campaign_arc_summary": "Command Canadian combined-arms units across some of the hardest tactical environments of WWII: urban mouse-holing in Ortona, storming Juno Beach, pioneering night Kangaroo mechanized assaults at Falaise, and amphibious flooded-polder warfare in the Scheldt Estuary. Showcases Canadian Sexton SPGs and CMP trucks.",
+      "battles": [
+        {
+          "id": "ca-b1-ortona",
+          "mission_order": 1,
+          "name": "Battle of Ortona ('Little Stalingrad')",
+          "date_range": "December 20–28, 1943",
+          "year": 1943,
+          "theater": "Mediterranean / Italy",
+          "location": "Ortona, Adriatic Coast, Italy",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Rubble-choked medieval stone town, mined streets, narrow squares; cold December rain",
+          "mission_type": "Urban House-to-House 'Mouse-Holing' Assault",
+          "historical_summary": "Fight elite German 1st Fallschirmjäger Division room by room, inventing 'mouse-holing' (blasting interior walls with Beehive charges and PIATs) while Sherman tanks blast barricades at point-blank range.",
+          "player_objectives": [
+            "Advance through building interiors using Royal Canadian Engineers to avoid mined streets",
+            "Coordinate Sherman tanks and 6-pdr AT guns to clear Piazza Municipale",
+            "Secure the Adriatic port while preserving veteran infantry sections"
+          ],
+          "between_battle_logistics_hooks": "Heavy urban infantry fatigue and demolition-charge consumption; replenish Engineer explosives and prepare for Normandy.",
+          "featured_player_vehicle_ids": [
+            "us-m4-sherman",
+            "uk-universal-carrier",
+            "ca-cmp-trucks",
+            "ca-sexton-spg",
+            "uk-spitfire"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-engineers-field-company",
+            "uk-royal-artillery-25pdr-and-at",
+            "uk-ramc-and-rasc-reme-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-iv",
+            "de-stug-iii"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-fallschirmjager-gruppe",
+            "de-pioniere-assault-engineers"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Adriatic coastal town in winter rain/low cloud. Desert Air Force Spitfires flew short hops (85–115 km) from coastal Adriatic strips at Termoli and Foggia; close urban house-to-house fighting restricted heavy bombing.",
+            "player_air_bases": [
+              {
+                "name": "Termoli & Biferno Adriatic Coastal Strips (Desert Air Force)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 85,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-spitfire",
+                  "us-p40-warhawk"
+                ]
+              },
+              {
+                "name": "Foggia Airfield Complex",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 150,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-dh-mosquito",
+                  "us-b25-mitchell"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Northern Adriatic / Rimini & Ancona Luftwaffe Strips",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 185,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-ca-ortona",
+            "csrc-canadian-enc-ww2"
+          ]
+        },
+        {
+          "id": "ca-b2-juno-beach-caen",
+          "mission_order": 2,
+          "name": "D-Day Juno Beach & Carpiquet Airfield",
+          "date_range": "June 6 – July 5, 1944",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Courseulles-sur-Mer & Caen, France",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Seawall bunkers, flooded coastal villages, open Norman wheatfields; rough surf and summer storms",
+          "mission_type": "Amphibious Assault & Panzer Counterattack Defense",
+          "historical_summary": "Storm heavily defended Juno Beach with DD Shermans, Churchill AVREs, and Canadian infantry—pushing deeper inland than any other D-Day force—then hold off 12th SS Panzer Division's Panther counterattacks.",
+          "player_objectives": [
+            "Breach Courseulles-sur-Mer seawall and bunkers with AVREs and DD Shermans",
+            "Advance inland to cut the Caen–Bayeux highway",
+            "Repel 12th SS Panther and Panzer IV counterstrokes using Sherman Fireflies and 17-pdr AT guns"
+          ],
+          "between_battle_logistics_hooks": "Upgrade Sherman troops with 17-pdr Fireflies; leverage massive Canadian CMP truck supply pools and Sexton 25-pdr SPGs.",
+          "featured_player_vehicle_ids": [
+            "us-m4-sherman",
+            "uk-churchill",
+            "ca-sexton-spg",
+            "ca-cmp-trucks",
+            "uk-universal-carrier",
+            "uk-spitfire",
+            "uk-hawker-typhoon-tempest"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-engineers-field-company",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-v-panther",
+            "de-panzer-iv",
+            "de-sdkfz-251"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Normandy coastal assault; RCAF Spitfire and Typhoon wings initially flew 165 km across the Channel from Sussex/Hampshire before moving directly onto Normandy ALG B-3 (Sainte-Croix-sur-Mer) and B-4 (Bény-sur-Mer) just 10–15 km behind Juno Beach!",
+            "player_air_bases": [
+              {
+                "name": "Normandy RCAF Forward Strips (ALG B-3 Sainte-Croix / B-4 Bény-sur-Mer)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 15,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-spitfire",
+                  "uk-hawker-typhoon-tempest"
+                ]
+              },
+              {
+                "name": "Southern England 2nd TAF Airfields (Tangmere / Ford / Funtington)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 170,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-spitfire",
+                  "uk-hawker-typhoon-tempest",
+                  "uk-dh-mosquito"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "French Interior Luftwaffe Airfields (Évreux / Cormeilles)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 160,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-ca-juno",
+            "csrc-canadian-enc-ww2",
+            "csrc-nhhc-pacific"
+          ]
+        },
+        {
+          "id": "ca-b3-operation-totalize-falaise",
+          "mission_order": 3,
+          "name": "Operation Totalize & Closing the Falaise Gap",
+          "date_range": "August 8–21, 1944",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Caen–Falaise Road, France",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Open ridges illuminated by 'artificial moonlight' searchlights, hedgerows, bottlenecked river crossings",
+          "mission_type": "Night Mechanized Breakthrough & Encirclement",
+          "historical_summary": "Pioneer the world's first massed night armored-infantry assault using improvised defrocked-Priest 'Kangaroo' APCs guided by Bofors tracers and radar, closing the Falaise Pocket.",
+          "player_objectives": [
+            "Navigate armored columns and Kangaroo APCs through night German anti-tank belts",
+            "Support breakthrough with Sexton 25-pdr SPGs and Lancaster/Typhoon strikes",
+            "Seal escape crossings over the Dives River against desperate Tiger I & Panther breakouts"
+          ],
+          "between_battle_logistics_hooks": "High armored-column attrition; salvage hulls with REME recovery teams and re-equip for amphibious waterlogged operations in Belgium/Netherlands.",
+          "featured_player_vehicle_ids": [
+            "us-m4-sherman",
+            "us-m7-priest",
+            "ca-sexton-spg",
+            "uk-cromwell",
+            "uk-avro-lancaster",
+            "uk-hawker-typhoon-tempest"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-artillery-25pdr-and-at",
+            "uk-recce-regiment-and-royal-signals",
+            "uk-ramc-and-rasc-reme-support"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-panzer-vi-tiger-i",
+            "de-panzer-v-panther",
+            "de-panzer-iv",
+            "de-jagdpanther"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-panzergrenadier-gruppe",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": false,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Inland Caen–Falaise corridor. Featured coordinated heavy night/day bombing by RAF Bomber Command Lancasters/Halifaxes flying 390 km from Lincolnshire/Yorkshire paired with rocket-firing Typhoons from Normandy ALGs only 25 km away.",
+            "player_air_bases": [
+              {
+                "name": "Normandy Forward ALGs (B-4 Bény-sur-Mer / B-10 Plumetot)",
+                "base_type": "forward_grass_strip",
+                "distance_to_battlefield_km": 28,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-hawker-typhoon-tempest",
+                  "uk-spitfire"
+                ]
+              },
+              {
+                "name": "RAF Bomber Command Heavy Airbases (Lincolnshire / Yorkshire, UK)",
+                "base_type": "heavy_bomber_airbase",
+                "distance_to_battlefield_km": 410,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-avro-lancaster",
+                  "uk-hp-halifax",
+                  "uk-dh-mosquito"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Paris Basin / Eastern France Luftwaffe Bases",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 195,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-ca-totalize",
+            "csrc-canadian-enc-ww2"
+          ]
+        },
+        {
+          "id": "ca-b4-scheldt-estuary",
+          "mission_order": 4,
+          "name": "Battle of the Scheldt — Breskens & Walcheren Causeway",
+          "date_range": "October 2 – November 8, 1944",
+          "year": 1944,
+          "theater": "Western Europe",
+          "location": "Zeeland & Antwerp Approaches, Belgium / Netherlands",
+          "primary_opponent": "Germany",
+          "terrain_and_weather": "Flooded below-sea-level polders, narrow exposed raised dikes, freezing rain, knee-deep mud",
+          "mission_type": "Amphibious Polder Clearing & Dike Assault",
+          "historical_summary": "Clear entrenched German fortresses blocking Allied shipping into Antwerp across completely flooded countryside using LVT Buffalo Amtracs, DUKWs, flame-throwing Wasp carriers, and Typhoon rockets.",
+          "player_objectives": [
+            "Launch amphibious LVT Buffalo flank landings behind flooded German dike defenses",
+            "Clear narrow raised causeways under interlocking MG 42 and artillery fire",
+            "Open the Scheldt Estuary to unlock Antwerp's vital Allied supply port"
+          ],
+          "between_battle_logistics_hooks": "Extreme mud/water vehicle wear; amphibious LVTs, Universal Carriers, and Royal Engineers bridging are indispensable where standard tanks bog down.",
+          "featured_player_vehicle_ids": [
+            "us-lvt-amtrac",
+            "us-gmc-dukw",
+            "uk-universal-carrier",
+            "ca-sexton-spg",
+            "ca-cmp-trucks",
+            "uk-hawker-typhoon-tempest"
+          ],
+          "featured_player_unit_ids": [
+            "uk-infantry-section",
+            "uk-royal-engineers-field-company",
+            "uk-paratrooper-and-commando",
+            "uk-royal-artillery-25pdr-and-at"
+          ],
+          "featured_enemy_vehicle_ids": [
+            "de-stug-iii",
+            "de-jagdpanzer-38t-hetzer",
+            "de-opel-blitz"
+          ],
+          "featured_enemy_unit_ids": [
+            "de-heer-infantry-gruppe",
+            "de-heavy-weapons-mortar-mg-platoon",
+            "de-panzerjager-and-flak-88-battery"
+          ],
+          "air_support_environment": {
+            "coastal_or_island_access": true,
+            "carrier_air_support_possible": "none",
+            "weather_and_air_superiority_notes": "Flooded North Sea estuary & Walcheren Island. 2nd TAF rocket Typhoons and Spitfires flew from liberated Belgian airfields (Antwerp-Deurne / B.70 / Ghent, 45–65 km) alongside UK Bomber Command Lancasters breaching Walcheren's dikes from 340 km away.",
+            "player_air_bases": [
+              {
+                "name": "Liberated Belgian Tactical Airfields (Antwerp-Deurne / Grimbergen / Ghent)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 55,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-hawker-typhoon-tempest",
+                  "uk-spitfire",
+                  "uk-dh-mosquito"
+                ]
+              },
+              {
+                "name": "UK Heavy Bomber & Coastal Command Stations (East Anglia / Lincolnshire)",
+                "base_type": "heavy_bomber_airbase",
+                "distance_to_battlefield_km": 340,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "uk-avro-lancaster",
+                  "uk-hp-halifax"
+                ]
+              }
+            ],
+            "enemy_air_bases": [
+              {
+                "name": "Western Germany & Northern Netherlands Luftwaffe Bases (Twente / Rheine)",
+                "base_type": "improved_airfield",
+                "distance_to_battlefield_km": 225,
+                "associated_carrier_ids": [],
+                "available_aircraft_ids": [
+                  "de-fw190",
+                  "de-bf109"
+                ]
+              }
+            ]
+          },
+          "source_ids": [
+            "csrc-ca-scheldt",
+            "csrc-canadian-enc-ww2"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "csrc-cmh-europe",
+      "title": "U.S. Army in World War II: European Theater of Operations (Green Books)",
+      "author_or_org": "U.S. Army Center of Military History (CMH)",
+      "url": "https://history.army.mil/html/bookshelves/collect/usaww2.html",
+      "notes": "Official U.S. Army operational histories covering Normandy (Cross-Channel Attack, Breakout and Pursuit), Bastogne (The Ardennes: Battle of the Bulge), and Remagen (The Last Offensive)."
+    },
+    {
+      "id": "csrc-iwm-ww2",
+      "title": "Imperial War Museums — Second World War Campaigns & Battles Archive",
+      "author_or_org": "Imperial War Museums (IWM)",
+      "url": "https://www.iwm.org.uk/history/second-world-war",
+      "notes": "Authoritative British & Commonwealth campaign histories covering Operation Compass, Gazala, El Alamein, Monte Cassino, Normandy, and Burma (Imphal/Kohima)."
+    },
+    {
+      "id": "csrc-canadian-enc-ww2",
+      "title": "Canada and the Second World War — Campaigns & Battles",
+      "author_or_org": "The Canadian Encyclopedia / Directorate of History and Heritage",
+      "url": "https://www.thecanadianencyclopedia.ca/en/collection/second-world-war",
+      "notes": "Official Canadian historical essays on Ortona, Juno Beach, Operation Totalize / Falaise, and the Battle of the Scheldt."
+    },
+    {
+      "id": "csrc-nww2m-pacific",
+      "title": "The National WWII Museum — Pacific & European Theater Histories",
+      "author_or_org": "The National WWII Museum (New Orleans)",
+      "url": "https://www.nationalww2museum.org/war/topics",
+      "notes": "Curated scholarly histories on Guadalcanal, Okinawa, Normandy, Stalingrad, Kursk, and Sicily."
+    },
+    {
+      "id": "csrc-nhhc-pacific",
+      "title": "Naval History and Heritage Command — WWII Amphibious & Pacific Operations",
+      "author_or_org": "U.S. Naval History and Heritage Command (NHHC)",
+      "url": "https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii.html",
+      "notes": "Official U.S. Navy operational narratives for Normandy, Sicily (Operation Husky), Guadalcanal, and Okinawa."
+    },
+    {
+      "id": "csrc-us-normandy",
+      "title": "Battle of Sainte-Mère-Église & Utah/Omaha Beachhead Link-Up",
+      "author_or_org": "Wikipedia / CMH Cross-Channel Attack",
+      "url": "https://en.wikipedia.org/wiki/Mission_Boston"
+    },
+    {
+      "id": "csrc-us-cobra",
+      "title": "Operation Cobra & Operation Lüttich (Mortain Counterattack)",
+      "author_or_org": "Wikipedia / CMH Breakout and Pursuit",
+      "url": "https://en.wikipedia.org/wiki/Operation_Cobra"
+    },
+    {
+      "id": "csrc-us-bastogne",
+      "title": "Siege of Bastogne (Battle of the Bulge)",
+      "author_or_org": "Wikipedia / U.S. Army CMH",
+      "url": "https://en.wikipedia.org/wiki/Siege_of_Bastogne"
+    },
+    {
+      "id": "csrc-us-remagen",
+      "title": "Battle of Remagen (Ludendorff Bridge Crossing)",
+      "author_or_org": "Wikipedia / CMH The Last Offensive",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Remagen"
+    },
+    {
+      "id": "csrc-uk-compass",
+      "title": "Operation Compass (Sidi Barrani & Beda Fomm)",
+      "author_or_org": "Wikipedia / British Official History",
+      "url": "https://en.wikipedia.org/wiki/Operation_Compass"
+    },
+    {
+      "id": "csrc-uk-gazala",
+      "title": "Battle of Gazala (The Cauldron & Knightsbridge)",
+      "author_or_org": "Wikipedia / IWM",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Gazala"
+    },
+    {
+      "id": "csrc-uk-alamein",
+      "title": "Second Battle of El Alamein (Operations Lightfoot & Supercharge)",
+      "author_or_org": "Wikipedia / IWM",
+      "url": "https://en.wikipedia.org/wiki/Second_Battle_of_El_Alamein"
+    },
+    {
+      "id": "csrc-uk-cassino",
+      "title": "Battle of Monte Cassino (Operation Diadem)",
+      "author_or_org": "Wikipedia / IWM",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Monte_Cassino"
+    },
+    {
+      "id": "csrc-su-stalingrad",
+      "title": "Battle of Stalingrad & Operation Uranus",
+      "author_or_org": "Wikipedia / Glantz & House",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad"
+    },
+    {
+      "id": "csrc-su-kursk",
+      "title": "Battle of Kursk & Battle of Prokhorovka",
+      "author_or_org": "Wikipedia / Zamulin & Glantz",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Kursk"
+    },
+    {
+      "id": "csrc-su-bagration",
+      "title": "Operation Bagration (Belarus Strategic Offensive, 1944)",
+      "author_or_org": "Wikipedia / Zaloga & Glantz",
+      "url": "https://en.wikipedia.org/wiki/Operation_Bagration"
+    },
+    {
+      "id": "csrc-su-berlin",
+      "title": "Battle of Berlin (Seelow Heights to the Reichstag)",
+      "author_or_org": "Wikipedia / Beevor & Erickson",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Berlin"
+    },
+    {
+      "id": "csrc-de-sedan",
+      "title": "Battle of Sedan (1940) — Crossing of the Meuse",
+      "author_or_org": "Wikipedia / Frieser, The Blitzkrieg Legend",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Sedan_(1940)"
+    },
+    {
+      "id": "csrc-de-smolensk",
+      "title": "Battle of Smolensk (1941)",
+      "author_or_org": "Wikipedia / Glantz, Barbarossa Derailed",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Smolensk_(1941)"
+    },
+    {
+      "id": "csrc-de-kharkov",
+      "title": "Third Battle of Kharkov (1943)",
+      "author_or_org": "Wikipedia / Nipe & Manstein Operational Records",
+      "url": "https://en.wikipedia.org/wiki/Third_Battle_of_Kharkov"
+    },
+    {
+      "id": "csrc-de-villers",
+      "title": "Battle of Villers-Bocage (June 1944)",
+      "author_or_org": "Wikipedia / Reynolds & IWM",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Villers-Bocage"
+    },
+    {
+      "id": "csrc-jp-slim-river",
+      "title": "Battle of Slim River (Malayan Campaign, 1942)",
+      "author_or_org": "Wikipedia / British Official History: War Against Japan",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Slim_River"
+    },
+    {
+      "id": "csrc-jp-guadalcanal",
+      "title": "Battle of Edson's Ridge (Guadalcanal Campaign)",
+      "author_or_org": "Wikipedia / Frank, Guadalcanal & USMC Official History",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Edson%27s_Ridge"
+    },
+    {
+      "id": "csrc-jp-imphal",
+      "title": "Battle of Imphal & Battle of Kohima (Operation U-Go)",
+      "author_or_org": "Wikipedia / IWM & Slim, Defeat into Victory",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Imphal"
+    },
+    {
+      "id": "csrc-jp-okinawa",
+      "title": "Battle of Okinawa — Defense of the Shuri Line",
+      "author_or_org": "Wikipedia / CMH Okinawa: The Last Battle",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Okinawa"
+    },
+    {
+      "id": "csrc-it-bir-el-gubi",
+      "title": "Action at Bir el Gubi (Operation Crusader, Nov 1941)",
+      "author_or_org": "Wikipedia / Regio Esercito & Commonwealth Archives",
+      "url": "https://en.wikipedia.org/wiki/Operation_Crusader"
+    },
+    {
+      "id": "csrc-it-sicily-gela",
+      "title": "Battle of Gela (1943) — Operation Husky Counterattack",
+      "author_or_org": "Wikipedia / Garland & Smyth, Sicily and the Surrender of Italy",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Gela_(1943)"
+    },
+    {
+      "id": "csrc-fr-hannut",
+      "title": "Battle of Hannut & Battle of Gembloux (1940)",
+      "author_or_org": "Wikipedia / Gunsburg & French Army Archives",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Hannut"
+    },
+    {
+      "id": "csrc-fr-stonne",
+      "title": "Battle of Stonne (May 1940)",
+      "author_or_org": "Wikipedia / Frieser & Horne",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Stonne"
+    },
+    {
+      "id": "csrc-fr-bir-hakeim",
+      "title": "Battle of Bir Hakeim (Free French Defense, 1942)",
+      "author_or_org": "Wikipedia / Musée de l'Ordre de la Libération",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Bir_Hakeim"
+    },
+    {
+      "id": "csrc-fr-paris-colmar",
+      "title": "Liberation of Paris & Battle of the Colmar Pocket",
+      "author_or_org": "Wikipedia / U.S. Army CMH Riviera to the Rhine",
+      "url": "https://en.wikipedia.org/wiki/Colmar_Pocket"
+    },
+    {
+      "id": "csrc-ca-ortona",
+      "title": "Battle of Ortona (December 1943)",
+      "author_or_org": "Wikipedia / The Canadian Encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_Ortona"
+    },
+    {
+      "id": "csrc-ca-juno",
+      "title": "Juno Beach & Battle for Caen (D-Day, 1944)",
+      "author_or_org": "Wikipedia / Stacey, Official History of the Canadian Army",
+      "url": "https://en.wikipedia.org/wiki/Juno_Beach"
+    },
+    {
+      "id": "csrc-ca-totalize",
+      "title": "Operation Totalize & Falaise Pocket",
+      "author_or_org": "Wikipedia / The Canadian Encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Operation_Totalize"
+    },
+    {
+      "id": "csrc-ca-scheldt",
+      "title": "Battle of the Scheldt (Breskens & Walcheren)",
+      "author_or_org": "Wikipedia / The Canadian Encyclopedia",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Scheldt"
+    }
+  ]
+}

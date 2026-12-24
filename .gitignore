@@ -1,0 +1,11 @@
+# Dependencies & build artifacts
+node_modules/
+portal/dist/
+portal/public/data/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

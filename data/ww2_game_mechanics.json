@@ -1,0 +1,766 @@
+{
+  "metadata": {
+    "dataset_name": "WWII 3D Tactical Battle Simulation — Core Game Mechanics & Spotting Model",
+    "version": "1.1.0",
+    "created_date": "2026-12-24",
+    "shared_source_of_truth": true,
+    "consumers": [
+      "WWII 3D Tactical Battle Simulation Engine (PC)",
+      "Web Portal Preview (preview.gadgetwrangler.com/Nostalgia/)"
+    ],
+    "related_datasets": {
+      "vehicles_and_aircraft": "ww2_vehicles_and_aircraft.json",
+      "infantry_and_support_units": "ww2_infantry_and_support_units.json",
+      "naval_units": "ww2_naval_units.json",
+      "campaigns_and_battles": "ww2_campaigns_and_battles.json",
+      "upgrade_paths": "ww2_upgrade_paths.json"
+    }
+  },
+  "spotting_and_vision": {
+    "overview": "Unit-centered concentric spotting probability model combined with crew-specific visual arcs, unbuttoned vs. buttoned-up vehicle modes, detection vs. identification thresholds, terrain visibility attenuation, action exposure modifiers, and variable shared vs. radio-relayed intelligence.",
+    "probability_rings": [
+      {
+        "id": "ring-100",
+        "label": "100% Certain Spotting",
+        "spotting_chance_pct": 100,
+        "inner_radius_fraction": 0.0,
+        "outer_radius_fraction": 0.25,
+        "color_hex": "#2e8b57",
+        "color_rgba": "rgba(46, 139, 87, 0.34)",
+        "border_rgba": "rgba(46, 139, 87, 0.78)",
+        "description": "Smallest innermost circle centered on the unit. Unobstructed enemy units inside this zone are guaranteed (100%) to be spotted."
+      },
+      {
+        "id": "ring-75",
+        "label": "75% High Spotting",
+        "spotting_chance_pct": 75,
+        "inner_radius_fraction": 0.25,
+        "outer_radius_fraction": 0.5,
+        "color_hex": "#7cb342",
+        "color_rgba": "rgba(124, 179, 66, 0.28)",
+        "border_rgba": "rgba(124, 179, 66, 0.72)",
+        "description": "Second concentric band; base spotting probability steps down by 25% to 75%."
+      },
+      {
+        "id": "ring-50",
+        "label": "50% Moderate Spotting",
+        "spotting_chance_pct": 50,
+        "inner_radius_fraction": 0.5,
+        "outer_radius_fraction": 0.75,
+        "color_hex": "#f9a825",
+        "color_rgba": "rgba(249, 168, 37, 0.24)",
+        "border_rgba": "rgba(249, 168, 37, 0.70)",
+        "description": "Third concentric band; base spotting probability steps down by 25% to 50%."
+      },
+      {
+        "id": "ring-25",
+        "label": "25% Marginal Spotting",
+        "spotting_chance_pct": 25,
+        "inner_radius_fraction": 0.75,
+        "outer_radius_fraction": 1.0,
+        "color_hex": "#ef6c00",
+        "color_rgba": "rgba(239, 108, 0, 0.20)",
+        "border_rgba": "rgba(239, 108, 0, 0.68)",
+        "description": "Outermost active spotting band; base spotting probability steps down by 25% to 25%."
+      },
+      {
+        "id": "ring-0",
+        "label": "0% Beyond Visual Spotting",
+        "spotting_chance_pct": 0,
+        "inner_radius_fraction": 1.0,
+        "outer_radius_fraction": 1.25,
+        "color_hex": "#c62828",
+        "color_rgba": "rgba(198, 40, 40, 0.14)",
+        "border_rgba": "rgba(198, 40, 40, 0.55)",
+        "description": "Area outside the 25% circle (and inside vehicle blind-spot gaps). The unit cannot visually spot enemies here without optics, unbuttoned mode, or radio relay."
+      }
+    ],
+    "detection_vs_identification": {
+      "summary": "Seeing movement or a silhouette (Detection) occurs at much longer range than accurately recognizing vehicle model, weapon type, or nation (Identification).",
+      "unidentified_contact_marker": "Displays as generic contact silhouette ('Unknown Armor' / 'Unknown Infantry') until target enters identification radius or is magnified via binoculars/optics.",
+      "default_human_eye_identification_ratio": 0.45,
+      "binoculars_identification_ratio": 0.75,
+      "telescopic_gunner_optic_identification_ratio": 0.85,
+      "overlapping_crew_arc_bonus": {
+        "per_additional_crew_arc_pct": 15,
+        "max_overlap_bonus_pct": 30,
+        "notes": "When multiple crew view arcs overlap (e.g., tank commander + gunner + driver looking forward), spotting probability increases inside the overlap sector, capped at 100%."
+      }
+    },
+    "terrain_visibility_presets": [
+      {
+        "id": "terrain-desert",
+        "name": "Desert (Open Plains)",
+        "campaign_source_note": "North African Western Desert campaigns (Operation Compass, Gazala, El Alamein, Bir el Gubi, Bir Hakeim).",
+        "sample_campaign_battle_ids": [
+          "uk-b1-operation-compass",
+          "uk-b2-gazala-knightsbridge",
+          "uk-b3-el-alamein",
+          "it-b1-bir-el-gubi",
+          "fr-b3-bir-hakeim"
+        ],
+        "detection_range_multiplier": 1.0,
+        "identification_range_multiplier": 1.0,
+        "concealment_baseline": "Minimal natural vegetation; open long-range sightlines interrupted only by shallow wadis, escarpments, and heat/dust haze.",
+        "demo_obstacle_profile": {
+          "type": "open_desert",
+          "density": "very_low",
+          "los_blockers": "Sparse low rocky outcrops and dry wadi ridges; minimal hard occlusion."
+        }
+      },
+      {
+        "id": "terrain-forest",
+        "name": "Forest (Dense Woodland)",
+        "campaign_source_note": "Ardennes pine woods, Belorussian & Russian forests (Bastogne, Smolensk, Operation Bagration, Sedan).",
+        "sample_campaign_battle_ids": [
+          "us-b3-bastogne-bulge",
+          "de-b2-smolensk-barbarossa",
+          "su-b3-operation-bagration",
+          "de-b1-meuse-sedan"
+        ],
+        "detection_range_multiplier": 0.42,
+        "identification_range_multiplier": 0.38,
+        "concealment_baseline": "Dense tree trunks, canopy shadows, and undergrowth rapidly attenuate long-range sightlines and shelter stationary infantry and AT guns.",
+        "demo_obstacle_profile": {
+          "type": "dense_trees",
+          "density": "high",
+          "los_blockers": "Clustered tree trunks casting overlapping narrow shadow rays and cutting effective spotting radius by more than half."
+        }
+      },
+      {
+        "id": "terrain-bocage",
+        "name": "Normandy Bocage (Hedgerows & Sunken Lanes)",
+        "campaign_source_note": "Norman hedgerow country (Normandy Beachhead, Operation Cobra / Mortain, Villers-Bocage, Juno/Caen).",
+        "sample_campaign_battle_ids": [
+          "us-b1-normandy-beachhead",
+          "us-b2-cobra-mortain",
+          "de-b4-normandy-villers-bocage",
+          "ca-b2-juno-beach-caen"
+        ],
+        "detection_range_multiplier": 0.62,
+        "identification_range_multiplier": 0.58,
+        "concealment_baseline": "Open visibility inside a single pasture or down a sunken lane, abruptly terminated by 2–4 m earthen hedgerow walls until breached or crested.",
+        "demo_obstacle_profile": {
+          "type": "hedgerow_grid",
+          "density": "medium_corridor",
+          "los_blockers": "Linear hedgerow walls with narrow farm-gate gaps blocking LOS cleanly into adjacent fields while leaving lanes open."
+        }
+      },
+      {
+        "id": "terrain-urban-ruins",
+        "name": "Urban Ruins (Shattered Buildings & Streets)",
+        "campaign_source_note": "Heavy urban & rubble warfare (Stalingrad, Ortona, Berlin Reichstag, Third Kharkov, Monte Cassino).",
+        "sample_campaign_battle_ids": [
+          "su-b1-stalingrad-uranus",
+          "ca-b1-ortona",
+          "su-b4-berlin-reichstag",
+          "de-b3-third-kharkov",
+          "uk-b4-monte-cassino"
+        ],
+        "detection_range_multiplier": 0.48,
+        "identification_range_multiplier": 0.45,
+        "concealment_baseline": "Collapsed masonry walls, narrow rubble-choked avenues, and smoke create sharp hard-blocked building shadows and lethal short-range flank ambushes.",
+        "demo_obstacle_profile": {
+          "type": "urban_blocks",
+          "density": "high_geometric",
+          "los_blockers": "Solid ruined masonry blocks casting wide dead zones behind buildings while leaving clear firing corridors along intersecting streets."
+        }
+      }
+    ],
+    "unit_vision_profiles": [
+      {
+        "profile_id": "vis-infantry-rifle-squad",
+        "display_name": "Line Infantry Rifle Squad",
+        "unit_class": "infantry",
+        "linked_dataset": "ww2_infantry_and_support_units.json",
+        "example_unit_ids": [
+          "us-army-rifle-squad-and-division",
+          "de-heer-infantry-gruppe",
+          "uk-infantry-section",
+          "su-rifle-squad-and-division",
+          "jp-ija-rifle-squad",
+          "it-fanteria-squad",
+          "fr-1940-infantry-groupe"
+        ],
+        "summary": "Unenclosed foot soldiers maintaining a continuous 360° naked-eye watch with zero vehicle blind spots. Can detect movement at long open-terrain distances, but must be significantly closer to positively identify enemy models with the human eye.",
+        "modes": [
+          {
+            "mode_id": "standard",
+            "label": "Standard 360° Naked-Eye Watch",
+            "crew_exposure_risk": "standard",
+            "notes": "Full 360° gapless situational awareness; human eye detects dust/silhouettes far out (~800 m open) while positive unit identification occurs inside ~360 m.",
+            "crew_arcs": [
+              {
+                "crew_position": "Squad All-Around Watch (Naked Eye)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 360,
+                "max_detection_range_m": 800,
+                "max_identification_range_m": 360,
+                "optics": "Unaided human eye",
+                "color_hint": "#2e8b57"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "profile_id": "vis-scout-recon-binoculars",
+        "display_name": "Scout / Recon / Forward Observer Team (Binoculars)",
+        "unit_class": "recon_infantry",
+        "linked_dataset": "ww2_infantry_and_support_units.json",
+        "example_unit_ids": [
+          "us-cavalry-recon-and-signal-detachment",
+          "de-aufklarung-and-nachrichtentruppe",
+          "uk-recce-regiment-and-royal-signals",
+          "su-razvedchiki-recon-and-snipers"
+        ],
+        "summary": "Trained observers pairing 360° unaided vigilance with 6×30 / 7×50 military binoculars (or telescopic rifle optics), extending both forward detection and positive identification range dramatically.",
+        "modes": [
+          {
+            "mode_id": "binoculars_scan",
+            "label": "360° Watch + Forward Binocular Scan",
+            "crew_exposure_risk": "low_concealed",
+            "notes": "Baseline 360° infantry awareness plus a focused 90° forward binocular cone pushing detection out to 1,500 m and positive ID to 1,100 m in open terrain.",
+            "crew_arcs": [
+              {
+                "crew_position": "Flank Security (Naked Eye)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 360,
+                "max_detection_range_m": 850,
+                "max_identification_range_m": 400,
+                "optics": "Unaided human eye",
+                "color_hint": "#2e8b57"
+              },
+              {
+                "crew_position": "Lead Scout / FO (Binoculars 7×50)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 90,
+                "max_detection_range_m": 1500,
+                "max_identification_range_m": 1100,
+                "optics": "6×30 / 7×50 Military Binoculars",
+                "color_hint": "#1565c0"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "profile_id": "vis-tank-m4-sherman",
+        "display_name": "M4 Sherman (5-Man Crew, Vision Cupola & Periscopes)",
+        "unit_class": "medium_tank",
+        "linked_dataset": "ww2_vehicles_and_aircraft.json",
+        "example_unit_ids": [
+          "us-m4-sherman"
+        ],
+        "summary": "Balanced 5-man American crew with a rotatable commander's periscope (and late-war all-around vision cupola), wide-field gunner periscope + telescopic sight, and dedicated driver/bow-gunner front periscopes. Strong forward overlap; rear/flank gaps when buttoned up.",
+        "modes": [
+          {
+            "mode_id": "buttoned_up",
+            "label": "Buttoned Up (Periscopes & Vision Blocks)",
+            "crew_exposure_risk": "protected",
+            "notes": "Crew fully inside armor. Commander's turret periscope/cupola provides patchy 360° awareness at reduced range while driver, bow MG, and gunner create a dense overlapping forward sector—leaving weaker rear-quarter detection.",
+            "crew_arcs": [
+              {
+                "crew_position": "Commander (M6 Periscope / Vision Cupola)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 240,
+                "max_detection_range_m": 620,
+                "max_identification_range_m": 340,
+                "optics": "All-around cupola vision blocks + rotatable M6 periscope",
+                "color_hint": "#2e7d32"
+              },
+              {
+                "crew_position": "Gunner (M70 Telescopic Sight)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 32,
+                "max_detection_range_m": 1150,
+                "max_identification_range_m": 920,
+                "optics": "3× Telescopic gun sight (narrow high-magnification arc)",
+                "color_hint": "#1565c0"
+              },
+              {
+                "crew_position": "Driver (Hull Front Periscope)",
+                "azimuth_center_deg": -12,
+                "arc_width_deg": 55,
+                "max_detection_range_m": 460,
+                "max_identification_range_m": 250,
+                "optics": "Fixed forward M6 hull periscope",
+                "color_hint": "#6a1b9a"
+              },
+              {
+                "crew_position": "Bow Machine Gunner (Hull Right Periscope)",
+                "azimuth_center_deg": 18,
+                "arc_width_deg": 55,
+                "max_detection_range_m": 460,
+                "max_identification_range_m": 250,
+                "optics": "Fixed forward-right hull periscope",
+                "color_hint": "#00838f"
+              }
+            ]
+          },
+          {
+            "mode_id": "unbuttoned",
+            "label": "Unbuttoned (Commander Turned Out)",
+            "crew_exposure_risk": "commander_exposed_to_small_arms_and_shrapnel",
+            "notes": "Commander stands in open hatch with full 360° unobstructed vision and binoculars, dramatically expanding range and eliminating flank/rear blind spots. Driver, bow MG, and gunner remain constrained by hull/turret optics, creating strong multi-crew overlap forward.",
+            "crew_arcs": [
+              {
+                "crew_position": "Commander Turned Out (360° + Binoculars)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 360,
+                "max_detection_range_m": 1150,
+                "max_identification_range_m": 780,
+                "optics": "Open hatch unaided + 6×30 commander binoculars",
+                "color_hint": "#2e8b57"
+              },
+              {
+                "crew_position": "Gunner (M70 Telescopic Sight — Enclosed)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 32,
+                "max_detection_range_m": 1150,
+                "max_identification_range_m": 920,
+                "optics": "3× Telescopic gun sight (constrained to turret facing)",
+                "color_hint": "#1565c0"
+              },
+              {
+                "crew_position": "Driver & Bow MG (Hull Periscopes — Enclosed)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 80,
+                "max_detection_range_m": 500,
+                "max_identification_range_m": 270,
+                "optics": "Hull-constrained forward periscopes",
+                "color_hint": "#6a1b9a"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "profile_id": "vis-tank-tiger-panther",
+        "display_name": "Panzer V Panther / Tiger I (Zeiss Optics & 360° Cupola)",
+        "unit_class": "heavy_tank",
+        "linked_dataset": "ww2_vehicles_and_aircraft.json",
+        "example_unit_ids": [
+          "de-panzer-v-panther",
+          "de-panzer-vi-tiger-i"
+        ],
+        "summary": "Superior German Zeiss binocular/monocular gunner optics and a dedicated 7-periscope 360° commander's cupola yield exceptional long-range frontal identification even when buttoned up, though close-in flank dead zones remain hazardous against infantry.",
+        "modes": [
+          {
+            "mode_id": "buttoned_up",
+            "label": "Buttoned Up (Cupola Periscopes & Zeiss TZF Sight)",
+            "crew_exposure_risk": "protected",
+            "notes": "7-block cupola gives full-circle situational awareness at medium range; Zeiss TZF 9b/12a dual-magnification (2.5×/5×) sight gives elite long-range frontal target identification out to 1,350 m.",
+            "crew_arcs": [
+              {
+                "crew_position": "Commander (360° 7-Periscope Cupola)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 300,
+                "max_detection_range_m": 740,
+                "max_identification_range_m": 440,
+                "optics": "7-periscope armored commander cupola (slight rear dead angle)",
+                "color_hint": "#2e7d32"
+              },
+              {
+                "crew_position": "Gunner (Zeiss TZF 9b/12a Sight)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 28,
+                "max_detection_range_m": 1550,
+                "max_identification_range_m": 1350,
+                "optics": "Zeiss 2.5× / 5× articulated telescope",
+                "color_hint": "#1565c0"
+              },
+              {
+                "crew_position": "Driver (Armored Visor Slit)",
+                "azimuth_center_deg": -10,
+                "arc_width_deg": 50,
+                "max_detection_range_m": 480,
+                "max_identification_range_m": 260,
+                "optics": "Fahrersehklappe armored glass visor",
+                "color_hint": "#6a1b9a"
+              },
+              {
+                "crew_position": "Radio Operator / Hull MG (KZF 2)",
+                "azimuth_center_deg": 16,
+                "arc_width_deg": 42,
+                "max_detection_range_m": 520,
+                "max_identification_range_m": 310,
+                "optics": "KZF 2 ball-mount MG sight",
+                "color_hint": "#00838f"
+              }
+            ]
+          },
+          {
+            "mode_id": "unbuttoned",
+            "label": "Unbuttoned (Commander with Scissors/6×30 Binoculars)",
+            "crew_exposure_risk": "commander_exposed_to_small_arms_and_shrapnel",
+            "notes": "Commander turned out in cupola scanning 360° with Zeiss 6×30 binoculars while gunner remains on TZF 5× sight and hull crew watch front arc.",
+            "crew_arcs": [
+              {
+                "crew_position": "Commander Turned Out (360° + Zeiss 6×30)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 360,
+                "max_detection_range_m": 1350,
+                "max_identification_range_m": 960,
+                "optics": "Open cupola + Zeiss Dienstglas 6×30",
+                "color_hint": "#2e8b57"
+              },
+              {
+                "crew_position": "Gunner (Zeiss TZF 5× — Enclosed)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 28,
+                "max_detection_range_m": 1550,
+                "max_identification_range_m": 1350,
+                "optics": "Zeiss 2.5× / 5× gun sight",
+                "color_hint": "#1565c0"
+              },
+              {
+                "crew_position": "Driver & Radio Operator (Hull Enclosed)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 72,
+                "max_detection_range_m": 520,
+                "max_identification_range_m": 300,
+                "optics": "Hull visor & KZF 2",
+                "color_hint": "#6a1b9a"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "profile_id": "vis-tank-t34-early",
+        "display_name": "T-34-76 Early (2-Man Turret, No Cupola)",
+        "unit_class": "medium_tank",
+        "linked_dataset": "ww2_vehicles_and_aircraft.json",
+        "example_unit_ids": [
+          "su-t34"
+        ],
+        "summary": "Classic historical blind-spot contrast: early T-34-76 lacked a commander's cupola and overloaded the commander as gunner. When buttoned up, narrow periscope and side vision slits leave massive rear and rear-quarter blind spots—making unbuttoned command or accompanying tank-rider infantry critical (resolved in the 1944 T-34-85 3-man turret + cupola upgrade).",
+        "modes": [
+          {
+            "mode_id": "buttoned_up",
+            "label": "Buttoned Up (PT-4-7 Periscope & Side Slits)",
+            "crew_exposure_risk": "protected",
+            "notes": "Severe flank/rear blind spots! Overloaded commander/gunner sees forward through PT-4-7 periscope/TMFD sight, loader has a single narrow right-side slit, and driver/hull MG watch only the narrow front cone.",
+            "crew_arcs": [
+              {
+                "crew_position": "Commander/Gunner (PT-4-7 Periscope + TMFD Sight)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 65,
+                "max_detection_range_m": 650,
+                "max_identification_range_m": 420,
+                "optics": "PT-4-7 roof periscope + 2.5× TMFD sight (commander overburdened)",
+                "color_hint": "#1565c0"
+              },
+              {
+                "crew_position": "Loader (Right Turret Vision Slit)",
+                "azimuth_center_deg": 90,
+                "arc_width_deg": 35,
+                "max_detection_range_m": 320,
+                "max_identification_range_m": 160,
+                "optics": "Narrow armored side vision slit",
+                "color_hint": "#ef6c00"
+              },
+              {
+                "crew_position": "Commander Left Turret Slit",
+                "azimuth_center_deg": -90,
+                "arc_width_deg": 35,
+                "max_detection_range_m": 320,
+                "max_identification_range_m": 160,
+                "optics": "Narrow armored side vision slit",
+                "color_hint": "#ef6c00"
+              },
+              {
+                "crew_position": "Driver & Hull MG (Forward Visor)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 50,
+                "max_detection_range_m": 380,
+                "max_identification_range_m": 200,
+                "optics": "Sloped glacis driver hatch periscopes",
+                "color_hint": "#6a1b9a"
+              }
+            ]
+          },
+          {
+            "mode_id": "unbuttoned",
+            "label": "Unbuttoned (Single Heavy Forward Hatch Open)",
+            "crew_exposure_risk": "commander_exposed_forward_hatch_blocks_front_slightly",
+            "notes": "Opening the large single turret hatch gives vastly improved flank/rear sightlines, though the raised hatch lid itself partially obstructs the low frontal view unless standing high.",
+            "crew_arcs": [
+              {
+                "crew_position": "Commander Turned Out (Open Hatch)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 310,
+                "max_detection_range_m": 920,
+                "max_identification_range_m": 560,
+                "optics": "Open hatch vision (binocular scan when stationary)",
+                "color_hint": "#2e8b57"
+              },
+              {
+                "crew_position": "Driver & Hull MG (Forward Enclosed)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 55,
+                "max_detection_range_m": 420,
+                "max_identification_range_m": 220,
+                "optics": "Hull forward periscopes",
+                "color_hint": "#6a1b9a"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "profile_id": "vis-open-top-scout-td",
+        "display_name": "Open-Topped Recon / Tank Destroyer (M8 Greyhound / M10 / M18)",
+        "unit_class": "recon_or_open_td",
+        "linked_dataset": "ww2_vehicles_and_aircraft.json",
+        "example_unit_ids": [
+          "us-m8-greyhound",
+          "us-m10-wolverine",
+          "us-m18-hellcat"
+        ],
+        "summary": "Open-topped turret gives crew near-infantry 360° situational awareness combined with vehicle speed, radio, and telescopic gun optics—at the cost of high crew vulnerability to artillery airbursts, mortars, and snipers.",
+        "modes": [
+          {
+            "mode_id": "open_turret_combat",
+            "label": "Open-Top Turret Watch (Always Unenclosed Above)",
+            "crew_exposure_risk": "vulnerable_to_overhead_airburst_and_snipers",
+            "notes": "Turret crew maintain 360° unobstructed vision with binoculars while gunner tracks through telescopic sight; driver remains partially hull-enclosed forward.",
+            "crew_arcs": [
+              {
+                "crew_position": "Commander & Turret Crew (Open-Top 360°)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 360,
+                "max_detection_range_m": 1200,
+                "max_identification_range_m": 820,
+                "optics": "Open turret + 6×30 binoculars",
+                "color_hint": "#2e8b57"
+              },
+              {
+                "crew_position": "Gunner (Telescopic Sight)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 30,
+                "max_detection_range_m": 1350,
+                "max_identification_range_m": 1050,
+                "optics": "3×–5× Telescopic AT sight",
+                "color_hint": "#1565c0"
+              },
+              {
+                "crew_position": "Driver (Armored Cab Slit)",
+                "azimuth_center_deg": 0,
+                "arc_width_deg": 75,
+                "max_detection_range_m": 540,
+                "max_identification_range_m": 300,
+                "optics": "Front armored cab visor",
+                "color_hint": "#6a1b9a"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "action_and_terrain_exposure_modifiers": [
+      {
+        "id": "exp-firing-main-gun",
+        "action": "Firing Main Gun / AT Gun / Rockets",
+        "spotting_chance_delta_pct": 55,
+        "effective_detection_range_multiplier": 1.65,
+        "description": "Large muzzle flash, propellant smoke, blast dust, and acoustic report immediately compromise concealment—rewarding Hold-Fire / Ambush discipline."
+      },
+      {
+        "id": "exp-firing-small-arms",
+        "action": "Firing Small Arms / Machine Guns",
+        "spotting_chance_delta_pct": 30,
+        "effective_detection_range_multiplier": 1.3,
+        "description": "Tracers, muzzle flashes, and sustained automatic fire reveal squad positions inside cover."
+      },
+      {
+        "id": "exp-crossing-open-field",
+        "action": "Crossing Open Field / Fast Movement",
+        "spotting_chance_delta_pct": 35,
+        "effective_detection_range_multiplier": 1.4,
+        "description": "Sprinting infantry or moving vehicles across open ground, roads, or snow generate motion contrast, track kicks, dust plumes, and engine exhaust."
+      },
+      {
+        "id": "exp-skylighting-ridge",
+        "action": "Skylighting on a Ridgeline Crest",
+        "spotting_chance_delta_pct": 45,
+        "effective_detection_range_multiplier": 1.5,
+        "description": "Silhouetting against open sky atop a ridge drastically exposes the unit to observers below, rewarding military-crest / reverse-slope / hull-down positioning."
+      },
+      {
+        "id": "exp-stationary-entrenched",
+        "action": "Stationary / Prone / Entrenched in Cover (Hold Fire)",
+        "spotting_chance_delta_pct": -35,
+        "effective_detection_range_multiplier": 0.6,
+        "description": "Camouflaged, dug-in, or hull-down units holding fire inside woods, hedgerows, or ruins remain nearly invisible until close range."
+      }
+    ],
+    "intel_sharing_modes": [
+      {
+        "mode_id": "shared_allied_spotting",
+        "label": "Shared Allied Spotting (Default / Standard)",
+        "description": "Whenever any friendly unit spots an enemy, that contact is immediately visible and shareable with all allied units across the battlefield."
+      },
+      {
+        "mode_id": "radio_communicated_spotting",
+        "label": "Radio-Communicated Spotting (Higher / Realism Setting)",
+        "description": "Spotted contacts remain local to the observing unit (and adjacent units within voice/visual proximity) until communicated over radio nets (vehicle radios, SCR-300 / No. 19 / Torn.Fu. manpack sets, or nearby Signals/Command units). Early-war radio-less vehicles (e.g., early T-34, Char B1 bis) rely on local sightlines, signal flags, or command tanks."
+      }
+    ],
+    "per_unit_vision_coverage": {
+      "total_units_with_vision_profile": 226,
+      "coverage_pct": 100.0,
+      "by_dataset": {
+        "ww2_vehicles_and_aircraft.json": {
+          "ground_vehicles": 76,
+          "aircraft": 71
+        },
+        "ww2_infantry_and_support_units.json": {
+          "infantry_and_support": 38
+        },
+        "ww2_naval_units.json": {
+          "naval_units": 41
+        }
+      },
+      "counts_by_vision_class": {
+        "aircraft_aerial_spotter_liaison": 6,
+        "aircraft_maritime_patrol_radar": 2,
+        "aircraft_multicrew_bomber": 16,
+        "aircraft_single_seat_fighter_bubble": 12,
+        "aircraft_single_seat_fighter_razorback": 15,
+        "aircraft_tactical_strike_multicrew": 10,
+        "aircraft_transport": 5,
+        "aircraft_twin_heavy_or_night_fighter": 5,
+        "armored_car_enclosed_recon": 4,
+        "armored_car_open_recon": 3,
+        "casemate_assault_gun": 7,
+        "halftrack_or_open_carrier": 8,
+        "infantry_combat_engineers": 5,
+        "infantry_elite_squad": 7,
+        "infantry_heavy_weapons_and_fo": 7,
+        "infantry_line_squad": 10,
+        "infantry_recon_binoculars": 4,
+        "infantry_support_logistics_medical": 5,
+        "logistics_truck_cab": 9,
+        "naval_aircraft_carrier": 4,
+        "naval_armored_river_gunboat": 1,
+        "naval_capital_ship_ngfs": 13,
+        "naval_escort_or_destroyer": 8,
+        "naval_landing_craft_large": 4,
+        "naval_landing_craft_small": 4,
+        "naval_littoral_fast_craft": 5,
+        "naval_submarine": 2,
+        "open_light_utility_or_recon": 5,
+        "spg_open_fighting_compartment": 5,
+        "tank_cupola_allied": 13,
+        "tank_cupola_zeiss_optics": 6,
+        "tank_destroyer_open_turret": 3,
+        "tank_one_man_turret": 5,
+        "tank_two_man_turret": 7,
+        "truck_rocket_launcher": 1
+      },
+      "notes": "Every unit across all three canonical unit datasets now carries a tailored vision_profile object (vision_class, has_radio, radio_notes, modes, and crew_arcs) directly consumable by both the game engine and the web portal Spotting Demo."
+    }
+  },
+  "difficulty_presets": [
+    {
+      "id": "diff-standard",
+      "name": "Standard / Commander",
+      "spotting_mode": "Shared Allied Spotting (Default)",
+      "mid_battle_ammo": "Generous reserves; only heavy artillery/rockets require resupply",
+      "mid_battle_fuel": "Tracked between battles only",
+      "mechanical_wear": "Cosmetic/minimal; repairs only from combat damage"
+    },
+    {
+      "id": "diff-veteran",
+      "name": "Veteran / Tactical",
+      "spotting_mode": "Shared by default (or toggleable radio relay for artillery/offshore NGFS)",
+      "mid_battle_ammo": "Full shell-type tracking (AP/HE/smoke); on-map supply trucks required for sustained fire",
+      "mid_battle_fuel": "Active mid-battle fuel burn; tankers/trucks needed on long pushes",
+      "mechanical_wear": "Moderate wear on long off-road drives; recoverable via field repairs"
+    },
+    {
+      "id": "diff-realism",
+      "name": "Realism / Ironman",
+      "spotting_mode": "Radio-Communicated Spotting (SCR-300 / No. 19 / Torn.Fu. / Signals nets required)",
+      "mid_battle_ammo": "Strict round-by-round rationing (rare HVAP/APDS/Panzerfaust); supply convoys critical",
+      "mid_battle_fuel": "Historical range & heavy burn (e.g., Tiger II, Char B1 bis)",
+      "mechanical_wear": "Historical strain & reliability (final-drive failures, mud bogging), requiring active recovery vehicles"
+    }
+  ],
+  "directional_armor_and_subsystems": {
+    "armor_zones": [
+      "Hull Front / Glacis",
+      "Turret Front / Mantlet",
+      "Hull & Turret Sides",
+      "Rear Engine Deck",
+      "Top Roof / Open Fighting Compartment",
+      "Belly / Mine Floor"
+    ],
+    "shell_types": [
+      "AP",
+      "APCBC",
+      "APCR / HVAP",
+      "APDS",
+      "HEAT",
+      "HE Blast / Spalling",
+      "Anti-Tank Rockets / Grenades"
+    ],
+    "damage_states": [
+      {
+        "category": "Mobility Kill",
+        "examples": [
+          "Blown tracks/wheels",
+          "Damaged suspension",
+          "Knocked-out engine or transmission"
+        ]
+      },
+      {
+        "category": "Firepower Kill",
+        "examples": [
+          "Jammed turret ring",
+          "Damaged main gun barrel/breech",
+          "Shattered periscopes/optics"
+        ]
+      },
+      {
+        "category": "Crew & Hull State",
+        "examples": [
+          "Stunned/suppressed crew",
+          "Wounded/killed crewmen",
+          "Engine fire",
+          "Forced crew bail-out (intact recoverable hull)",
+          "Catastrophic ammo cook-off (total hull loss)"
+        ]
+      }
+    ]
+  },
+  "between_battle_persistence": [
+    {
+      "step": 1,
+      "name": "Recover",
+      "summary": "Tally surviving hulls, immobilized vehicles towed off-map by recovery teams (M32 TRV, FAMO, Bergepanther, REME ARV), and friendly/enemy wrecks on controlled ground."
+    },
+    {
+      "step": 2,
+      "name": "Repair",
+      "summary": "Spend national funds, spare parts (native or scarce enemy-caliber salvaged spares), and turnaround time to restore subsystems."
+    },
+    {
+      "step": 3,
+      "name": "Upgrade",
+      "summary": "Retrofit surviving hulls and infantry squads as service_years advance (e.g., M4 75 mm -> 76 mm HVSS; Panzer IV short -> Ausf. H + Schürzen; T-34-76 -> T-34-85)."
+    },
+    {
+      "step": 4,
+      "name": "Resupply & Reinforce",
+      "summary": "Restock shells (native + raided enemy supply-depot caches), fuel, demolition stores, and manpower—blending medic-saved veterans with new replacements."
+    }
+  ],
+  "asymmetric_capture_and_logistics": {
+    "battlefield_capture": "Abandoned, bailed-out, or immobilized enemy vehicles and weapons recovered during or after battle can be repaired and fielded as trophy units (Beutepanzer).",
+    "enemy_caliber_scarcity": "Maintaining captured enemy units draws from scarcer, costlier enemy-caliber ammunition and spare-parts pools.",
+    "enemy_base_depot_raids": "Overrunning enemy bases, forward supply dumps, and logistics convoys allows players to seize enemy-caliber shells, spares, fuel, and weapons caches directly."
+  }
+}
