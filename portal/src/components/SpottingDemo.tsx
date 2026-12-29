@@ -184,6 +184,442 @@ function rayIntersectsCirclesBefore(angleRad: number, circles: ObstacleCircle[],
   return false
 }
 
+// Neutral top-down line-drawn tactical map (blue rivers, black roads, no nations marked)
+function drawLineDrawnTacticalMap(
+  ctx: CanvasRenderingContext2D,
+  size: number,
+  cx: number,
+  cy: number,
+  maxPx: number,
+  terrainType: TerrainPreset['demo_obstacle_profile']['type'],
+  isNight: boolean
+) {
+  const toX = (nx: number) => cx + nx * maxPx
+  const toY = (ny: number) => cy + ny * maxPx
+
+  // 1. Clean archival drafting-paper base (or dark slate night-map base)
+  ctx.fillStyle = isNight ? '#1f2833' : '#f5f1e6'
+  ctx.fillRect(0, 0, size, size)
+
+  // 2. Clip map linework neatly inside the printed neatline frame (no political/nation markings)
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(5, 5, size - 10, size - 10)
+  ctx.clip()
+
+  ctx.save()
+  ctx.strokeStyle = isNight ? 'rgba(180, 198, 218, 0.11)' : 'rgba(60, 54, 46, 0.10)'
+  ctx.lineWidth = 0.75
+  const gridStep = size / 8
+  for (let i = 1; i < 8; i++) {
+    const pos = Math.round(i * gridStep) + 0.5
+    ctx.beginPath()
+    ctx.moveTo(pos, 5)
+    ctx.lineTo(pos, size - 5)
+    ctx.stroke()
+
+    ctx.beginPath()
+    ctx.moveTo(5, pos)
+    ctx.lineTo(size - 5, pos)
+    ctx.stroke()
+  }
+  ctx.restore()
+
+  // 3. Faint hand-drawn pencil elevation contour lines & terrain line-work
+  const drawSmoothPolyline = (pts: [number, number][]) => {
+    if (pts.length < 2) return
+    ctx.beginPath()
+    ctx.moveTo(toX(pts[0][0]), toY(pts[0][1]))
+    if (pts.length === 2) {
+      ctx.lineTo(toX(pts[1][0]), toY(pts[1][1]))
+      return
+    }
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2
+      const my = (pts[i][1] + pts[i + 1][1]) / 2
+      ctx.quadraticCurveTo(toX(pts[i][0]), toY(pts[i][1]), toX(mx), toY(my))
+    }
+    const last = pts[pts.length - 1]
+    ctx.lineTo(toX(last[0]), toY(last[1]))
+  }
+
+  ctx.save()
+  ctx.strokeStyle = isNight ? 'rgba(186, 202, 218, 0.14)' : 'rgba(128, 114, 92, 0.24)'
+  ctx.lineWidth = 0.9
+  const contourLoops: { x: number; y: number; rx: number; ry: number; rot: number }[] =
+    terrainType === 'open_desert'
+      ? [
+          { x: -0.58, y: -0.44, rx: 0.28, ry: 0.16, rot: -0.4 },
+          { x: -0.58, y: -0.44, rx: 0.44, ry: 0.26, rot: -0.4 },
+          { x: 0.62, y: 0.36, rx: 0.22, ry: 0.14, rot: 0.3 },
+        ]
+      : terrainType === 'dense_trees'
+      ? [
+          { x: -0.46, y: -0.34, rx: 0.34, ry: 0.22, rot: -0.25 },
+          { x: 0.48, y: -0.38, rx: 0.28, ry: 0.18, rot: 0.35 },
+          { x: -0.36, y: 0.56, rx: 0.30, ry: 0.18, rot: 0.15 },
+        ]
+      : terrainType === 'hedgerow_grid'
+      ? [
+          { x: -0.42, y: 0.24, rx: 0.38, ry: 0.22, rot: -0.15 },
+          { x: 0.44, y: -0.28, rx: 0.32, ry: 0.20, rot: 0.2 },
+        ]
+      : [
+          { x: -0.52, y: -0.42, rx: 0.36, ry: 0.24, rot: -0.2 },
+        ]
+
+  for (const loop of contourLoops) {
+    ctx.beginPath()
+    ctx.ellipse(toX(loop.x), toY(loop.y), loop.rx * maxPx, loop.ry * maxPx, loop.rot, 0, Math.PI * 2)
+    ctx.stroke()
+  }
+
+  // Subtle agricultural parcel lines for hedgerow countryside
+  if (terrainType === 'hedgerow_grid') {
+    ctx.strokeStyle = isNight ? 'rgba(175, 194, 210, 0.14)' : 'rgba(92, 86, 74, 0.18)'
+    ctx.lineWidth = 0.8
+    ctx.setLineDash([2, 3])
+    const fieldLines: [number, number][][] = [
+      [[-0.86, -0.02], [-0.22, -0.02]],
+      [[0.12, 0.14], [0.84, 0.14]],
+      [[-0.64, -0.92], [-0.64, -0.36]],
+      [[0.62, -0.90], [0.62, -0.36]],
+      [[-0.58, 0.40], [-0.58, 0.94]],
+      [[0.36, 0.54], [0.36, 0.96]],
+    ]
+    for (const fl of fieldLines) {
+      drawSmoothPolyline(fl)
+      ctx.stroke()
+    }
+    ctx.setLineDash([])
+  }
+  ctx.restore()
+
+  // 4. BLUE LINE-DRAWN RIVERS & STREAMS
+  const drawRiver = (pts: [number, number][], widthPx: number, isStream = false) => {
+    ctx.save()
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+
+    // Outer blue bank casing
+    drawSmoothPolyline(pts)
+    ctx.strokeStyle = isNight ? '#5fa8eb' : '#1e5fa0'
+    ctx.lineWidth = widthPx + 2.4
+    ctx.stroke()
+
+    // Light blue water body fill
+    drawSmoothPolyline(pts)
+    ctx.strokeStyle = isNight ? '#2a5885' : '#b8d9f4'
+    ctx.lineWidth = Math.max(widthPx - 0.6, 1.8)
+    ctx.stroke()
+
+    // Fine blue current/flow centerline
+    if (!isStream && widthPx >= 5) {
+      drawSmoothPolyline(pts)
+      ctx.strokeStyle = isNight ? 'rgba(155, 206, 250, 0.55)' : 'rgba(30, 95, 160, 0.48)'
+      ctx.lineWidth = 0.9
+      ctx.setLineDash([7, 5])
+      ctx.stroke()
+      ctx.setLineDash([])
+    }
+    ctx.restore()
+  }
+
+  if (terrainType === 'open_desert') {
+    // Broad winding blue river along eastern flank + southern tributary
+    drawRiver(
+      [
+        [0.98, -0.78],
+        [0.68, -0.44],
+        [0.54, -0.14],
+        [0.48, 0.22],
+        [0.36, 0.54],
+        [0.16, 1.12],
+      ],
+      8.5
+    )
+    drawRiver(
+      [
+        [-0.56, 1.12],
+        [-0.22, 0.84],
+        [0.08, 0.68],
+        [0.36, 0.54],
+      ],
+      3.8,
+      true
+    )
+  } else if (terrainType === 'dense_trees') {
+    // Meandering woodland river + northern brook
+    drawRiver(
+      [
+        [-1.12, -0.56],
+        [-0.68, -0.34],
+        [-0.36, -0.06],
+        [0.06, 0.22],
+        [0.52, 0.36],
+        [0.82, 0.62],
+        [1.12, 0.78],
+      ],
+      7.5
+    )
+    drawRiver(
+      [
+        [0.42, -1.12],
+        [0.36, -0.64],
+        [0.18, -0.18],
+        [0.06, 0.22],
+      ],
+      3.4,
+      true
+    )
+  } else if (terrainType === 'hedgerow_grid') {
+    // Northern countryside river + southeastern brook
+    drawRiver(
+      [
+        [-1.12, -0.68],
+        [-0.66, -0.56],
+        [-0.22, -0.62],
+        [0.18, -0.64],
+        [0.64, -0.54],
+        [1.12, -0.46],
+      ],
+      7.2
+    )
+    drawRiver(
+      [
+        [0.52, 1.12],
+        [0.48, 0.78],
+        [0.74, 0.66],
+        [1.12, 0.58],
+      ],
+      3.6,
+      true
+    )
+  } else {
+    // Urban river sweeping along the eastern side of the town
+    drawRiver(
+      [
+        [0.88, -1.12],
+        [0.82, -0.56],
+        [0.75, -0.10],
+        [0.71, 0.32],
+        [0.58, 0.74],
+        [0.34, 1.12],
+      ],
+      11.5
+    )
+  }
+
+  // 5. BLACK LINE-DRAWN ROADS, SECONDARY LANES & TRACKS
+  const drawPrimaryRoad = (pts: [number, number][], widthPx = 4.6) => {
+    ctx.save()
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+
+    if (isNight) {
+      // Subtle pale shoulder outline so black ink roads remain crisp on dark night maps
+      drawSmoothPolyline(pts)
+      ctx.strokeStyle = 'rgba(205, 218, 232, 0.45)'
+      ctx.lineWidth = widthPx + 2.6
+      ctx.stroke()
+    }
+
+    // Crisp black outer road lines
+    drawSmoothPolyline(pts)
+    ctx.strokeStyle = '#141414'
+    ctx.lineWidth = widthPx + 1.4
+    ctx.stroke()
+
+    // Narrow roadbed interior creating classic double-line black cartographic road
+    drawSmoothPolyline(pts)
+    ctx.strokeStyle = isNight ? '#354252' : '#f7f4ec'
+    ctx.lineWidth = Math.max(widthPx - 1.6, 1.5)
+    ctx.stroke()
+    ctx.restore()
+  }
+
+  const drawSecondaryRoad = (pts: [number, number][], dashed = false) => {
+    ctx.save()
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    drawSmoothPolyline(pts)
+    if (isNight) {
+      ctx.strokeStyle = 'rgba(215, 226, 238, 0.55)'
+      ctx.lineWidth = dashed ? 2.4 : 3.2
+      if (dashed) ctx.setLineDash([5, 5])
+      ctx.stroke()
+    }
+    ctx.strokeStyle = '#161616'
+    ctx.lineWidth = dashed ? 1.4 : 2.1
+    if (dashed) ctx.setLineDash([5, 5])
+    ctx.stroke()
+    ctx.setLineDash([])
+    ctx.restore()
+  }
+
+  // Classic military cartography bridge ticks (`] [`) where a black road crosses a blue river
+  const drawBridgeSymbol = (nx: number, ny: number, angleRad: number, spanPx = 11) => {
+    ctx.save()
+    ctx.translate(toX(nx), toY(ny))
+    ctx.rotate(angleRad)
+    ctx.strokeStyle = isNight ? '#dce6f2' : '#121212'
+    ctx.fillStyle = isNight ? '#2b3644' : '#f5f1e6'
+    ctx.lineWidth = 1.6
+    // Clear deck across river
+    ctx.fillRect(-spanPx / 2, -3.5, spanPx, 7)
+    // Parallel bridge deck rails with flared wing walls
+    ctx.beginPath()
+    ctx.moveTo(-spanPx / 2 - 2.5, -5.5)
+    ctx.lineTo(-spanPx / 2, -3.5)
+    ctx.lineTo(spanPx / 2, -3.5)
+    ctx.lineTo(spanPx / 2 + 2.5, -5.5)
+
+    ctx.moveTo(-spanPx / 2 - 2.5, 5.5)
+    ctx.lineTo(-spanPx / 2, 3.5)
+    ctx.lineTo(spanPx / 2, 3.5)
+    ctx.lineTo(spanPx / 2 + 2.5, 5.5)
+    ctx.stroke()
+    ctx.restore()
+  }
+
+  if (terrainType === 'open_desert') {
+    drawPrimaryRoad([
+      [-1.12, 0.24],
+      [-0.48, 0.12],
+      [0.0, 0.0],
+      [0.54, -0.14],
+      [1.12, -0.26],
+    ])
+    drawSecondaryRoad([
+      [-0.22, -1.12],
+      [-0.14, -0.46],
+      [0.0, 0.0],
+      [-0.08, 0.56],
+      [-0.18, 1.12],
+    ])
+    drawSecondaryRoad(
+      [
+        [-1.12, -0.68],
+        [-0.44, -0.64],
+        [-0.14, -0.46],
+      ],
+      true
+    )
+    drawBridgeSymbol(0.54, -0.14, -0.24, 13)
+    drawBridgeSymbol(-0.14, 0.78, 1.48, 9)
+  } else if (terrainType === 'dense_trees') {
+    drawPrimaryRoad([
+      [-1.12, 0.34],
+      [-0.36, 0.12],
+      [0.0, 0.0],
+      [0.44, -0.14],
+      [1.12, -0.18],
+    ])
+    drawSecondaryRoad([
+      [-0.12, -1.12],
+      [-0.08, -0.42],
+      [0.0, 0.0],
+      [0.02, 0.54],
+      [0.08, 1.12],
+    ])
+    drawSecondaryRoad(
+      [
+        [-0.08, -0.42],
+        [0.42, -0.58],
+        [1.12, -0.74],
+      ],
+      true
+    )
+    drawBridgeSymbol(0.01, 0.20, 1.54, 12)
+    drawBridgeSymbol(0.22, -0.07, -0.32, 9)
+  } else if (terrainType === 'hedgerow_grid') {
+    // Roads thread cleanly through the hedgerow lanes
+    drawPrimaryRoad([
+      [-1.12, 0.04],
+      [-0.46, 0.02],
+      [0.0, 0.0],
+      [0.20, -0.16],
+      [0.64, -0.18],
+      [1.12, -0.16],
+    ])
+    drawPrimaryRoad(
+      [
+        [-0.05, -1.12],
+        [-0.03, -0.62],
+        [-0.02, -0.34],
+        [0.0, 0.0],
+        [-0.06, 0.48],
+        [-0.10, 1.12],
+      ],
+      4.0
+    )
+    drawSecondaryRoad(
+      [
+        [-0.06, 0.48],
+        [-0.58, 0.72],
+        [-1.12, 0.82],
+      ],
+      true
+    )
+    drawBridgeSymbol(-0.03, -0.62, 1.55, 12)
+  } else {
+    // Urban road grid framing city blocks + bridges over the eastern river
+    drawPrimaryRoad(
+      [
+        [-1.12, 0.14],
+        [-0.64, 0.12],
+        [-0.32, 0.0],
+        [0.0, 0.0],
+        [0.74, 0.0],
+        [1.12, 0.0],
+      ],
+      5.2
+    )
+    drawPrimaryRoad(
+      [
+        [0.20, -1.12],
+        [0.18, -0.62],
+        [0.0, -0.44],
+        [0.0, 0.0],
+        [0.0, 0.60],
+        [0.0, 1.12],
+      ],
+      5.0
+    )
+    // Secondary urban cross-streets framing the blocks
+    drawSecondaryRoad([
+      [-1.12, -0.60],
+      [0.62, -0.60],
+      [1.12, -0.56],
+    ])
+    drawSecondaryRoad([
+      [-1.12, 0.58],
+      [0.64, 0.58],
+      [1.12, 0.62],
+    ])
+    drawSecondaryRoad([
+      [-0.64, -1.12],
+      [-0.64, 1.12],
+    ])
+    drawSecondaryRoad([
+      [0.60, -0.60],
+      [0.60, 0.58],
+    ])
+    drawBridgeSymbol(0.74, 0.0, 0, 15)
+    drawBridgeSymbol(0.64, 0.59, 0.08, 13)
+    drawBridgeSymbol(0.82, -0.58, 0.06, 13)
+  }
+
+  ctx.restore()
+
+  // Crisp outer neatline border frame
+  ctx.save()
+  ctx.strokeStyle = isNight ? 'rgba(200, 214, 230, 0.40)' : 'rgba(30, 28, 24, 0.52)'
+  ctx.lineWidth = 1.2
+  ctx.strokeRect(4.5, 4.5, size - 9, size - 9)
+  ctx.restore()
+}
+
 export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) {
   const [unitId, setUnitId] = useState<string>(initialUnitId)
   const [unitFilter, setUnitFilter] = useState<string>('')
@@ -419,32 +855,14 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     const maxPx = size * 0.46
     const isNight = envId === 'env-night'
 
-    // 1. Archival Topographic Parchment Background (tinted by terrain & lighting/weather)
-    const bgColors: Record<string, string> = {
-      open_desert: '#f0e6cc',
-      dense_trees: '#e3e4d2',
-      hedgerow_grid: '#e7e5d2',
-      urban_blocks: '#e6dfd3',
-    }
-    ctx.fillStyle = isNight ? '#26303b' : bgColors[terrain.demo_obstacle_profile.type] || '#ede5cf'
-    ctx.fillRect(0, 0, size, size)
-
-    // Subtle organic topographic elevation contours
-    ctx.save()
-    ctx.strokeStyle = isNight ? 'rgba(220, 232, 245, 0.14)' : 'rgba(112, 101, 85, 0.18)'
-    ctx.lineWidth = 1
-    for (let i = 1; i <= 5; i++) {
-      ctx.beginPath()
-      ctx.ellipse(cx - size * 0.14, cy + size * 0.1, size * 0.12 * i, size * 0.08 * i, -0.35, 0, Math.PI * 2)
-      ctx.stroke()
-    }
-    ctx.restore()
+    // 1. Neutral Top-Down Line-Drawn Tactical Map Background (blue rivers, black roads, no nations marked)
+    drawLineDrawnTacticalMap(ctx, size, cx, cy, maxPx, terrain.demo_obstacle_profile.type, isNight)
 
     // 2. Transparent Red 0% outer background circle (area where unit will not spot enemies)
     ctx.save()
     ctx.beginPath()
     ctx.arc(cx, cy, maxPx, 0, Math.PI * 2)
-    ctx.fillStyle = isNight ? 'rgba(198, 40, 40, 0.22)' : 'rgba(198, 40, 40, 0.13)'
+    ctx.fillStyle = isNight ? 'rgba(198, 40, 40, 0.20)' : 'rgba(198, 40, 40, 0.10)'
     ctx.fill()
     ctx.strokeStyle = isNight ? 'rgba(239, 108, 108, 0.55)' : 'rgba(198, 40, 40, 0.42)'
     ctx.lineWidth = 1.2
@@ -454,10 +872,10 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     // 3. Ray-marched Concentric Spotting Probability Bands (25% -> 50% -> 75% -> 100%)
     // Clipped cleanly to active crew vision arcs, terrain LOS blockers, AND active unit smoke screens!
     const bands = [
-      { frac: 1.0, fill: 'rgba(239, 108, 0, 0.24)', stroke: 'rgba(239, 108, 0, 0.78)' }, // 25%
-      { frac: 0.75, fill: 'rgba(249, 168, 37, 0.27)', stroke: 'rgba(249, 168, 37, 0.80)' }, // 50%
-      { frac: 0.5, fill: 'rgba(124, 179, 66, 0.30)', stroke: 'rgba(124, 179, 66, 0.84)' }, // 75%
-      { frac: 0.25, fill: 'rgba(46, 139, 87, 0.40)', stroke: 'rgba(46, 139, 87, 0.92)' }, // 100%
+      { frac: 1.0, fill: 'rgba(239, 108, 0, 0.21)', stroke: 'rgba(239, 108, 0, 0.78)' }, // 25%
+      { frac: 0.75, fill: 'rgba(249, 168, 37, 0.23)', stroke: 'rgba(249, 168, 37, 0.80)' }, // 50%
+      { frac: 0.5, fill: 'rgba(124, 179, 66, 0.26)', stroke: 'rgba(124, 179, 66, 0.84)' }, // 75%
+      { frac: 0.25, fill: 'rgba(46, 139, 87, 0.34)', stroke: 'rgba(46, 139, 87, 0.92)' }, // 100%
     ]
 
     const raySteps = 360
@@ -523,11 +941,11 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
 
     // 4. Concentric Range Reference Circles & Meter Labels (100% / 75% / 50% / 25% scale guide)
     ctx.save()
-    ctx.strokeStyle = isNight ? 'rgba(235, 240, 246, 0.24)' : 'rgba(33, 28, 22, 0.22)'
+    ctx.strokeStyle = isNight ? 'rgba(235, 240, 246, 0.24)' : 'rgba(33, 28, 22, 0.24)'
     ctx.lineWidth = 0.85
     ctx.setLineDash([3, 4])
     ctx.font = '600 10px "IBM Plex Mono", monospace'
-    ctx.fillStyle = isNight ? 'rgba(235, 240, 246, 0.80)' : 'rgba(33, 28, 22, 0.68)'
+    ctx.fillStyle = isNight ? 'rgba(235, 240, 246, 0.84)' : 'rgba(33, 28, 22, 0.74)'
     for (let step = 1; step <= 4; step++) {
       const r = (maxPx * step) / 4
       ctx.beginPath()
@@ -538,32 +956,85 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     }
     ctx.restore()
 
-    // 5. Render Terrain Obstacles on top so players see trees, hedgerows, or urban ruins clearly
+    // 5. Render Terrain Obstacles in matching top-down line-drawn cartographic style
     ctx.save()
     for (const obs of obstacles) {
       if (obs.kind === 'circle') {
         const ox = cx + obs.x * maxPx
         const oy = cy + obs.y * maxPx
         const or = obs.r * maxPx
+        const isTrees = terrain.demo_obstacle_profile.type === 'dense_trees'
+
         ctx.beginPath()
         ctx.arc(ox, oy, or, 0, Math.PI * 2)
-        ctx.fillStyle = terrain.demo_obstacle_profile.type === 'dense_trees' ? 'rgba(65, 84, 48, 0.78)' : 'rgba(138, 121, 95, 0.70)'
+        ctx.fillStyle = isTrees
+          ? isNight
+            ? 'rgba(54, 78, 52, 0.78)'
+            : 'rgba(116, 138, 96, 0.36)'
+          : isNight
+          ? 'rgba(92, 86, 76, 0.72)'
+          : 'rgba(164, 148, 122, 0.34)'
         ctx.fill()
-        ctx.strokeStyle = isNight ? '#11161c' : '#2f3d23'
-        ctx.lineWidth = 1.1
+        ctx.strokeStyle = isNight ? '#b9c9d8' : '#23201c'
+        ctx.lineWidth = 1.2
         ctx.stroke()
+
+        // Inner cartographic line detail (canopy ring + trunk dot for woods, ridge hachures for desert rock)
+        if (isTrees) {
+          ctx.beginPath()
+          ctx.arc(ox, oy, or * 0.58, 0.4, Math.PI * 1.75)
+          ctx.strokeStyle = isNight ? 'rgba(185, 205, 185, 0.65)' : 'rgba(35, 52, 28, 0.62)'
+          ctx.lineWidth = 0.9
+          ctx.stroke()
+          ctx.beginPath()
+          ctx.arc(ox, oy, 1.8, 0, Math.PI * 2)
+          ctx.fillStyle = isNight ? '#d2e0cc' : '#23201c'
+          ctx.fill()
+        } else {
+          ctx.strokeStyle = isNight ? 'rgba(205, 214, 224, 0.55)' : 'rgba(42, 36, 28, 0.55)'
+          ctx.lineWidth = 0.85
+          for (let a = 0; a < 6; a++) {
+            const ang = (a * Math.PI) / 3
+            ctx.beginPath()
+            ctx.moveTo(ox + Math.cos(ang) * (or * 0.45), oy + Math.sin(ang) * (or * 0.45))
+            ctx.lineTo(ox + Math.cos(ang) * (or * 0.92), oy + Math.sin(ang) * (or * 0.92))
+            ctx.stroke()
+          }
+        }
       } else {
         const rx = cx + obs.x * maxPx
         const ry = cy + obs.y * maxPx
         const rw = obs.w * maxPx
         const rh = obs.h * maxPx
-        ctx.fillStyle =
-          terrain.demo_obstacle_profile.type === 'hedgerow_grid'
-            ? 'rgba(71, 91, 46, 0.88)'
-            : 'rgba(92, 82, 72, 0.88)'
+        const isHedge = terrain.demo_obstacle_profile.type === 'hedgerow_grid'
+
+        ctx.fillStyle = isHedge
+          ? isNight
+            ? 'rgba(56, 78, 48, 0.84)'
+            : 'rgba(98, 120, 74, 0.52)'
+          : isNight
+          ? 'rgba(72, 76, 84, 0.86)'
+          : 'rgba(186, 178, 166, 0.68)'
         ctx.fillRect(rx, ry, rw, rh)
-        ctx.strokeStyle = isNight ? '#11161c' : '#25201a'
-        ctx.lineWidth = 1.2
+
+        // Diagonal architectural hatching clipped inside the footprint
+        ctx.save()
+        ctx.beginPath()
+        ctx.rect(rx, ry, rw, rh)
+        ctx.clip()
+        ctx.strokeStyle = isNight ? 'rgba(200, 214, 228, 0.40)' : 'rgba(30, 26, 22, 0.45)'
+        ctx.lineWidth = 0.85
+        const step = isHedge ? 6 : 7
+        for (let d = -rh; d < rw + rh; d += step) {
+          ctx.beginPath()
+          ctx.moveTo(rx + d, ry)
+          ctx.lineTo(rx + d - rh, ry + rh)
+          ctx.stroke()
+        }
+        ctx.restore()
+
+        ctx.strokeStyle = isNight ? '#cad6e2' : '#1b1916'
+        ctx.lineWidth = 1.3
         ctx.strokeRect(rx, ry, rw, rh)
       }
     }
@@ -634,17 +1105,24 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
       ctx.restore()
     }
 
-    // 6. Compass Bearings (N/E/S/W)
+    // 6. Compass Bearings (N/E/S/W) with subtle cartographic halo for crisp legibility over roads
     ctx.save()
     ctx.font = '700 11px "IBM Plex Mono", monospace'
-    ctx.fillStyle = isNight ? '#e8eef4' : '#383026'
-    ctx.textAlign = 'center'
-    ctx.fillText('N (0°)', cx, 16)
-    ctx.fillText('S (180°)', cx, size - 6)
-    ctx.textAlign = 'left'
-    ctx.fillText('W', 8, cy + 4)
-    ctx.textAlign = 'right'
-    ctx.fillText('E', size - 8, cy + 4)
+    ctx.lineJoin = 'round'
+    ctx.lineWidth = 4
+    ctx.strokeStyle = isNight ? 'rgba(31, 40, 51, 0.92)' : 'rgba(245, 241, 230, 0.94)'
+    ctx.fillStyle = isNight ? '#e8eef4' : '#26211b'
+
+    const drawCompassLabel = (text: string, x: number, y: number, align: CanvasTextAlign) => {
+      ctx.textAlign = align
+      ctx.strokeText(text, x, y)
+      ctx.fillText(text, x, y)
+    }
+
+    drawCompassLabel('N (0°)', cx, 19, 'center')
+    drawCompassLabel('S (180°)', cx, size - 10, 'center')
+    drawCompassLabel('W', 11, cy + 4, 'left')
+    drawCompassLabel('E', size - 11, cy + 4, 'right')
     ctx.restore()
 
     // 7. Unit Icon at Exact Center with Heading Arrow
@@ -1025,6 +1503,32 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
           <span className="legend-chip">
             <span style={{ borderBottom: '2px dashed #1565c0', width: '16px', display: 'inline-block' }} />
             Positive ID Limit
+          </span>
+          <span className="legend-chip">
+            <span
+              style={{
+                width: '16px',
+                height: '5px',
+                background: '#b8d9f4',
+                borderTop: '1.5px solid #1e5fa0',
+                borderBottom: '1.5px solid #1e5fa0',
+                display: 'inline-block',
+              }}
+            />
+            River / Stream
+          </span>
+          <span className="legend-chip">
+            <span
+              style={{
+                width: '16px',
+                height: '4px',
+                background: '#f7f4ec',
+                borderTop: '1.5px solid #141414',
+                borderBottom: '1.5px solid #141414',
+                display: 'inline-block',
+              }}
+            />
+            Road / Track
           </span>
         </div>
 
