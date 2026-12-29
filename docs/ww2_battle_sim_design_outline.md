@@ -1,7 +1,7 @@
 # WWII 3D Tactical Battle Simulation — Game Design Outline
 
 > [!NOTE]
-> **Status:** Living design outline (`v1.8`). Grounded in five validated relational JSON datasets (shared identically by the game engine and web portal):
+> **Status:** Living design outline (`v1.9`). Grounded in six validated relational JSON datasets (shared identically by the game engine and web portal):
 > - [ww2_vehicles_and_aircraft.json](file:///home/antigravity/ww2_vehicles_and_aircraft.json) (147 ground vehicles & aircraft, incl. `air_operations` combat radii, basing tiers & carrier links on all 71 aircraft)
 > - [ww2_infantry_and_support_units.json](file:///home/antigravity/ww2_infantry_and_support_units.json) (38 infantry, airborne, engineering, artillery, recon, medical & logistics units + 25-item equipment cost catalog)
 > - [ww2_campaigns_and_battles.json](file:///home/antigravity/ww2_campaigns_and_battles.json) (8 national campaigns / 32 chronological battles, incl. 88 mapped land airbases & offshore carrier task forces)
@@ -54,6 +54,14 @@
     - **Firing Weapons:** Firing sharply spikes visual and acoustic signature (muzzle flash, propellant smoke, tracers, and gun blast dust—especially high-velocity tank/AT guns and rocket launchers), rewarding *Hold Fire / Ambush* discipline until targets enter optimal kill zones.
     - **Crossing Open Ground & Movement:** Sprinting or driving across open fields, roads, or snow vastly increases spotting range—compounded by vehicle dust clouds, track kicks, and engine exhaust plumes—compared to stationary, prone, or entrenched units in hedgerows, woods, ruins, or craters.
     - **Skylighting on Ridges:** Cresting a hill or ridgeline with open sky behind the unit's silhouette ("skylighting") applies a major detection penalty to observers below, making **military-crest / reverse-slope / hull-down** positioning and using tree-line backdrops crucial in 3D terrain.
+  - **Concealment & Obscuration Modifiers (Reducing Spotting Chance):** Environmental conditions, battlefield plumes, and defensive preparations actively suppress detection and identification:
+    - **Weather:** Rain and snowfall trim visibility (`-15%` / `0.78×` range), while heavy fog, blizzards, and desert sandstorms sharply collapse sightlines (`-40%` / `0.38×` range) and restrict non-radar air support.
+    - **Night / Darkness:** Cuts naked-eye and optical sighting dramatically (`-50%` / `0.28×` range), making muzzle flashes, star-shell flares, searchlights, and radar decisive.
+    - **Smoke Screens (Unit-Generated, Artillery & Burning Wrecks):** Tank smoke dischargers, mortar/artillery smoke shells, infantry smoke pots, destroyer/PT smoke generators, and burning hulls cast dense drifting plumes (`-85%` / `0.15×` through plume) that block visual LOS for assaults and armored recovery extractions.
+    - **Drifting Dust Clouds Kicked Up by Other Units:** Columns, fast supply convoys, and shell impacts raise hanging dust clouds downwind that degrade visibility (`-25%` / `0.62×`) and obscure friendly or enemy units operating behind/inside the haze.
+    - **Camouflage (Paint, Foliage & Scrim):** Terrain-matched vehicle patterns, strapped foliage, and infantry scrim break up silhouettes (`-15%` / `0.82×` range) even on the move.
+    - **Camouflage Netting (Static Positions):** Overhead netting over stationary tanks, AT guns, artillery, and forward depots sharply reduces ground and aerial detection (`-30%` / `0.60×`) until the unit moves or fires repeatedly.
+    - **Dug-In / Entrenched Positions:** Foxholes, slit trenches, sandbagged AT pits, and hull-down vehicle revetments lower profile silhouette (`-35%` / `0.55×`), stacking powerfully with camo netting and *Hold Fire* ambush discipline.
   - **Default Setting — Shared Allied Spotting:** Whenever *any* friendly unit spots an enemy, that contact is immediately shared and revealed to all allied units across the map.
   - **Higher / Realism Setting — Radio-Communicated Spotting:** Spotted enemies are initially known only to the observing unit (and adjacent squads within voice/visual range). Sharing contacts across the battalion—or relaying targets to artillery batteries, air support, and offshore NGFS—requires **radio communication** (vehicle radios, `SCR-300`/`No. 19`/`Torn.Fu.` infantry sets, or nearby Signals/Command teams). This naturally highlights historical radio asymmetries (e.g., all-radio U.S./late-German platoons vs. early-war radio-less French/Soviet tanks relying on signal flags or platoon command vehicles) and makes protecting Signals teams and recon radios tactically vital.
 

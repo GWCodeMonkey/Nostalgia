@@ -158,6 +158,32 @@ function isAngleInArc(targetBearingDeg: number, arcCenterDeg: number, arcWidthDe
   return diff <= arcWidthDeg / 2
 }
 
+const SMOKE_PLUME_CIRCLES: ObstacleCircle[] = [
+  { kind: 'circle', x: -0.22, y: -0.34, r: 0.10 },
+  { kind: 'circle', x: -0.10, y: -0.38, r: 0.11 },
+  { kind: 'circle', x: 0.03, y: -0.35, r: 0.095 },
+]
+
+const DUST_PLUME_CIRCLES: ObstacleCircle[] = [
+  { kind: 'circle', x: 0.24, y: -0.22, r: 0.10 },
+  { kind: 'circle', x: 0.35, y: -0.13, r: 0.11 },
+  { kind: 'circle', x: 0.43, y: -0.01, r: 0.095 },
+]
+
+function rayIntersectsCirclesBefore(angleRad: number, circles: ObstacleCircle[], distNorm: number): boolean {
+  const dx = Math.sin(angleRad)
+  const dy = -Math.cos(angleRad)
+  for (const c of circles) {
+    // Also check if probe lies directly inside the plume circle
+    const px = dx * distNorm
+    const py = dy * distNorm
+    if (Math.hypot(px - c.x, py - c.y) <= c.r) return true
+    const t = rayCircleDist(dx, dy, c.x, c.y, c.r)
+    if (t !== null && t < distNorm) return true
+  }
+  return false
+}
+
 export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) {
   const [unitId, setUnitId] = useState<string>(initialUnitId)
   const [unitFilter, setUnitFilter] = useState<string>('')
@@ -165,6 +191,10 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
   const [terrainId, setTerrainId] = useState<string>(
     datasets.mechanics.spotting_and_vision.terrain_visibility_presets[0].id
   )
+  const [envId, setEnvId] = useState<string>('env-clear-day')
+  const [showSmokePlume, setShowSmokePlume] = useState<boolean>(false)
+  const [showDustPlume, setShowDustPlume] = useState<boolean>(false)
+  const [activeConcealment, setActiveConcealment] = useState<Record<string, boolean>>({})
   const [exposureId, setExposureId] = useState<string>('baseline')
   const [headingDeg, setHeadingDeg] = useState<number>(0)
   const [disabledArcs, setDisabledArcs] = useState<Record<number, boolean>>({})
@@ -186,11 +216,36 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     datasets.mechanics.spotting_and_vision.terrain_visibility_presets.find((t) => t.id === terrainId) ||
     datasets.mechanics.spotting_and_vision.terrain_visibility_presets[0]
 
+  const concealCfg = datasets.mechanics.spotting_and_vision.concealment_and_obscuration_modifiers
+  const envList = concealCfg?.environmental_obscurants ?? []
+  const concList = concealCfg?.unit_concealment_modifiers ?? []
+  const dustCfg = concealCfg?.localized_battlefield_plumes.find((p) => p.id === 'plume-other-unit-dust')
+
+  const activeEnv = envList.find((e) => e.id === envId) || envList[0]
+  const envDetMult = activeEnv ? activeEnv.effective_detection_range_multiplier : 1.0
+  const envIdMult = activeEnv ? activeEnv.effective_identification_range_multiplier : 1.0
+  const envChanceDelta = activeEnv ? activeEnv.spotting_chance_delta_pct : 0
+
+  const selectedConcealItems = concList.filter((c) => activeConcealment[c.id])
+  const concDetMult = Math.max(
+    0.22,
+    selectedConcealItems.reduce((acc, c) => acc * c.effective_detection_range_multiplier, 1.0)
+  )
+  const concIdMult = Math.max(
+    0.2,
+    selectedConcealItems.reduce((acc, c) => acc * c.effective_identification_range_multiplier, 1.0)
+  )
+  const concChanceDelta = selectedConcealItems.reduce((acc, c) => acc + c.spotting_chance_delta_pct, 0)
+
   const exposure = datasets.mechanics.spotting_and_vision.action_and_terrain_exposure_modifiers.find(
     (e) => e.id === exposureId
   )
   const expRangeMult = exposure ? exposure.effective_detection_range_multiplier : 1.0
   const expChanceDelta = exposure ? exposure.spotting_chance_delta_pct : 0
+
+  const totalDetMult = terrain.detection_range_multiplier * envDetMult * concDetMult * expRangeMult
+  const totalIdMult = terrain.identification_range_multiplier * envIdMult * concIdMult * expRangeMult
+  const totalChanceDelta = envChanceDelta + concChanceDelta + expChanceDelta
 
   const activeCrewArcs: { arc: CrewArc; index: number }[] = useMemo(
     () =>
@@ -214,16 +269,24 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     [terrain]
   )
 
+  const blockingObstacles = useMemo(
+    () => (showSmokePlume ? [...obstacles, ...SMOKE_PLUME_CIRCLES] : obstacles),
+    [obstacles, showSmokePlume]
+  )
+
   // Evaluate live spotting probability at the probe coordinates
   const probeEval = useMemo(() => {
     const normDist = Math.hypot(probe.x, probe.y)
     const distM = Math.round(normDist * maxUnitOpenRangeM)
     const bearingDeg = ((Math.atan2(probe.x, -probe.y) * 180) / Math.PI + 360) % 360
     const angleRad = Math.atan2(probe.x, -probe.y)
-    const rayLimit = castRayNormalized(angleRad, obstacles, 1.4)
-    const losBlocked = normDist > rayLimit + 0.008
 
-    if (losBlocked) {
+    const terrainRayLimit = castRayNormalized(angleRad, obstacles, 1.4)
+    const terrainBlocked = normDist > terrainRayLimit + 0.008
+    const smokeHit = showSmokePlume && rayIntersectsCirclesBefore(angleRad, SMOKE_PLUME_CIRCLES, normDist)
+    const dustHit = showDustPlume && rayIntersectsCirclesBefore(angleRad, DUST_PLUME_CIRCLES, normDist)
+
+    if (terrainBlocked) {
       return {
         distM,
         bearingDeg: Math.round(bearingDeg),
@@ -232,8 +295,26 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
         status: 'LOS Blocked by Terrain',
         observingCrew: [] as string[],
         overlapBonus: 0,
+        obscurantNote: 'Hard terrain cover',
       }
     }
+
+    if (smokeHit) {
+      return {
+        distM,
+        bearingDeg: Math.round(bearingDeg),
+        losBlocked: true,
+        chancePct: 0,
+        status: '0% — Obscured by Unit Smoke Screen',
+        observingCrew: [] as string[],
+        overlapBonus: 0,
+        obscurantNote: 'Unit Smoke Plume (-85% / LOS blocked)',
+      }
+    }
+
+    const dustDetMult = dustHit ? dustCfg?.effective_detection_range_multiplier ?? 0.62 : 1.0
+    const dustIdMult = dustHit ? dustCfg?.effective_identification_range_multiplier ?? 0.55 : 1.0
+    const dustDelta = dustHit ? dustCfg?.spotting_chance_delta_pct ?? -25 : 0
 
     let bestBaseChance = 0
     let identified = false
@@ -242,8 +323,8 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     for (const { arc } of activeCrewArcs) {
       const center = (arc.azimuth_center_deg + headingDeg + 360) % 360
       if (!isAngleInArc(bearingDeg, center, arc.arc_width_deg)) continue
-      const effDet = arc.max_detection_range_m * terrain.detection_range_multiplier * expRangeMult
-      const effId = arc.max_identification_range_m * terrain.identification_range_multiplier * expRangeMult
+      const effDet = arc.max_detection_range_m * totalDetMult * dustDetMult
+      const effId = arc.max_identification_range_m * totalIdMult * dustIdMult
       const ratio = distM / Math.max(effDet, 1)
 
       let ringChance = 0
@@ -260,6 +341,12 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
       }
     }
 
+    const notes: string[] = []
+    if (activeEnv && activeEnv.id !== 'env-clear-day') notes.push(activeEnv.name.split('—')[0].trim())
+    if (dustHit) notes.push('Drifting Dust (-25%)')
+    for (const c of selectedConcealItems) notes.push(c.name.split('(')[0].trim())
+    const obscurantNote = notes.length > 0 ? notes.join(' · ') : 'Clear daylight / Unconcealed'
+
     if (observingCrew.length === 0) {
       return {
         distM,
@@ -269,6 +356,7 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
         status: '0% — Out of Visual Range / Blind Spot',
         observingCrew,
         overlapBonus: 0,
+        obscurantNote,
       }
     }
 
@@ -278,10 +366,10 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
       overlapCfg.max_overlap_bonus_pct
     )
 
-    const finalChance = Math.max(0, Math.min(100, bestBaseChance + overlapBonus + expChanceDelta))
+    const finalChance = Math.max(0, Math.min(100, bestBaseChance + overlapBonus + totalChanceDelta + dustDelta))
     const status =
       finalChance <= 0
-        ? '0% — Concealed / Undetected'
+        ? '0% — Concealed / Obscured'
         : identified
         ? `Positively Identified (${finalChance}%)`
         : `Detected Only — Unidentified Silhouette (${finalChance}%)`
@@ -294,8 +382,24 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
       status,
       observingCrew,
       overlapBonus,
+      obscurantNote,
     }
-  }, [probe, maxUnitOpenRangeM, obstacles, activeCrewArcs, headingDeg, terrain, expRangeMult, expChanceDelta, datasets])
+  }, [
+    probe,
+    maxUnitOpenRangeM,
+    obstacles,
+    showSmokePlume,
+    showDustPlume,
+    dustCfg,
+    activeCrewArcs,
+    headingDeg,
+    totalDetMult,
+    totalIdMult,
+    totalChanceDelta,
+    activeEnv,
+    selectedConcealItems,
+    datasets,
+  ])
 
   // Render high-DPI Topographic Spotting Canvas
   useEffect(() => {
@@ -313,20 +417,21 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     const cx = size / 2
     const cy = size / 2
     const maxPx = size * 0.46
+    const isNight = envId === 'env-night'
 
-    // 1. Archival Topographic Parchment Background (tinted slightly by terrain)
+    // 1. Archival Topographic Parchment Background (tinted by terrain & lighting/weather)
     const bgColors: Record<string, string> = {
       open_desert: '#f0e6cc',
       dense_trees: '#e3e4d2',
       hedgerow_grid: '#e7e5d2',
       urban_blocks: '#e6dfd3',
     }
-    ctx.fillStyle = bgColors[terrain.demo_obstacle_profile.type] || '#ede5cf'
+    ctx.fillStyle = isNight ? '#26303b' : bgColors[terrain.demo_obstacle_profile.type] || '#ede5cf'
     ctx.fillRect(0, 0, size, size)
 
     // Subtle organic topographic elevation contours
     ctx.save()
-    ctx.strokeStyle = 'rgba(112, 101, 85, 0.18)'
+    ctx.strokeStyle = isNight ? 'rgba(220, 232, 245, 0.14)' : 'rgba(112, 101, 85, 0.18)'
     ctx.lineWidth = 1
     for (let i = 1; i <= 5; i++) {
       ctx.beginPath()
@@ -339,35 +444,36 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     ctx.save()
     ctx.beginPath()
     ctx.arc(cx, cy, maxPx, 0, Math.PI * 2)
-    ctx.fillStyle = 'rgba(198, 40, 40, 0.13)'
+    ctx.fillStyle = isNight ? 'rgba(198, 40, 40, 0.22)' : 'rgba(198, 40, 40, 0.13)'
     ctx.fill()
-    ctx.strokeStyle = 'rgba(198, 40, 40, 0.42)'
+    ctx.strokeStyle = isNight ? 'rgba(239, 108, 108, 0.55)' : 'rgba(198, 40, 40, 0.42)'
     ctx.lineWidth = 1.2
     ctx.stroke()
     ctx.restore()
 
     // 3. Ray-marched Concentric Spotting Probability Bands (25% -> 50% -> 75% -> 100%)
-    // Clipped cleanly to active crew vision arcs AND terrain LOS blockers!
+    // Clipped cleanly to active crew vision arcs, terrain LOS blockers, AND active unit smoke screens!
     const bands = [
-      { frac: 1.0, fill: 'rgba(239, 108, 0, 0.22)', stroke: 'rgba(239, 108, 0, 0.72)' }, // 25%
-      { frac: 0.75, fill: 'rgba(249, 168, 37, 0.25)', stroke: 'rgba(249, 168, 37, 0.76)' }, // 50%
-      { frac: 0.5, fill: 'rgba(124, 179, 66, 0.28)', stroke: 'rgba(124, 179, 66, 0.80)' }, // 75%
-      { frac: 0.25, fill: 'rgba(46, 139, 87, 0.36)', stroke: 'rgba(46, 139, 87, 0.88)' }, // 100%
+      { frac: 1.0, fill: 'rgba(239, 108, 0, 0.24)', stroke: 'rgba(239, 108, 0, 0.78)' }, // 25%
+      { frac: 0.75, fill: 'rgba(249, 168, 37, 0.27)', stroke: 'rgba(249, 168, 37, 0.80)' }, // 50%
+      { frac: 0.5, fill: 'rgba(124, 179, 66, 0.30)', stroke: 'rgba(124, 179, 66, 0.84)' }, // 75%
+      { frac: 0.25, fill: 'rgba(46, 139, 87, 0.40)', stroke: 'rgba(46, 139, 87, 0.92)' }, // 100%
     ]
 
     const raySteps = 360
     const rayBlockNorm = new Float32Array(raySteps)
+    const rayDustMult = new Float32Array(raySteps)
+    const dustMultVal = dustCfg?.effective_detection_range_multiplier ?? 0.62
     for (let s = 0; s < raySteps; s++) {
       const ang = (s * Math.PI) / 180
-      rayBlockNorm[s] = castRayNormalized(ang, obstacles, 1.05)
+      rayBlockNorm[s] = castRayNormalized(ang, blockingObstacles, 1.05)
+      rayDustMult[s] =
+        showDustPlume && rayIntersectsCirclesBefore(ang, DUST_PLUME_CIRCLES, 1.05) ? dustMultVal : 1.0
     }
 
     // Draw each active crew arc's concentric 25%->100% bands so overlapping crew sectors naturally stack!
     for (const { arc } of activeCrewArcs) {
-      const effDetNorm = Math.min(
-        (arc.max_detection_range_m * terrain.detection_range_multiplier * expRangeMult) / maxUnitOpenRangeM,
-        1.0
-      )
+      const effDetNorm = Math.min((arc.max_detection_range_m * totalDetMult) / maxUnitOpenRangeM, 1.0)
       const centerDeg = (arc.azimuth_center_deg + headingDeg + 360) % 360
       const halfArc = arc.arc_width_deg / 2
 
@@ -383,7 +489,7 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
         }
         for (let d = startDeg; d <= endDeg; d++) {
           const idx = ((d % 360) + 360) % 360
-          const rNorm = Math.min(radiusNorm, rayBlockNorm[idx])
+          const rNorm = Math.min(radiusNorm * rayDustMult[idx], rayBlockNorm[idx])
           const rad = (idx * Math.PI) / 180
           const px = cx + Math.sin(rad) * rNorm * maxPx
           const py = cy - Math.cos(rad) * rNorm * maxPx
@@ -410,21 +516,18 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
 
       // Draw crew-arc boundary accent & dashed Positive Identification threshold
       if (showIdRings) {
-        const effIdNorm = Math.min(
-          (arc.max_identification_range_m * terrain.identification_range_multiplier * expRangeMult) / maxUnitOpenRangeM,
-          1.0
-        )
-        drawSectorPolygon(effIdNorm, '', arc.color_hint, true)
+        const effIdNorm = Math.min((arc.max_identification_range_m * totalIdMult) / maxUnitOpenRangeM, 1.0)
+        drawSectorPolygon(effIdNorm, '', isNight ? '#90caf9' : arc.color_hint, true)
       }
     }
 
     // 4. Concentric Range Reference Circles & Meter Labels (100% / 75% / 50% / 25% scale guide)
     ctx.save()
-    ctx.strokeStyle = 'rgba(33, 28, 22, 0.22)'
+    ctx.strokeStyle = isNight ? 'rgba(235, 240, 246, 0.24)' : 'rgba(33, 28, 22, 0.22)'
     ctx.lineWidth = 0.85
     ctx.setLineDash([3, 4])
     ctx.font = '600 10px "IBM Plex Mono", monospace'
-    ctx.fillStyle = 'rgba(33, 28, 22, 0.68)'
+    ctx.fillStyle = isNight ? 'rgba(235, 240, 246, 0.80)' : 'rgba(33, 28, 22, 0.68)'
     for (let step = 1; step <= 4; step++) {
       const r = (maxPx * step) / 4
       ctx.beginPath()
@@ -444,9 +547,9 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
         const or = obs.r * maxPx
         ctx.beginPath()
         ctx.arc(ox, oy, or, 0, Math.PI * 2)
-        ctx.fillStyle = terrain.demo_obstacle_profile.type === 'dense_trees' ? 'rgba(65, 84, 48, 0.72)' : 'rgba(138, 121, 95, 0.65)'
+        ctx.fillStyle = terrain.demo_obstacle_profile.type === 'dense_trees' ? 'rgba(65, 84, 48, 0.78)' : 'rgba(138, 121, 95, 0.70)'
         ctx.fill()
-        ctx.strokeStyle = '#2f3d23'
+        ctx.strokeStyle = isNight ? '#11161c' : '#2f3d23'
         ctx.lineWidth = 1.1
         ctx.stroke()
       } else {
@@ -456,20 +559,85 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
         const rh = obs.h * maxPx
         ctx.fillStyle =
           terrain.demo_obstacle_profile.type === 'hedgerow_grid'
-            ? 'rgba(71, 91, 46, 0.85)'
-            : 'rgba(92, 82, 72, 0.86)'
+            ? 'rgba(71, 91, 46, 0.88)'
+            : 'rgba(92, 82, 72, 0.88)'
         ctx.fillRect(rx, ry, rw, rh)
-        ctx.strokeStyle = '#25201a'
+        ctx.strokeStyle = isNight ? '#11161c' : '#25201a'
         ctx.lineWidth = 1.2
         ctx.strokeRect(rx, ry, rw, rh)
       }
     }
     ctx.restore()
 
+    // 5b. Render Active Localized Battlefield Plumes (Unit Smoke Screen & Drifting Dust Cloud)
+    if (showSmokePlume) {
+      ctx.save()
+      for (const s of SMOKE_PLUME_CIRCLES) {
+        ctx.beginPath()
+        ctx.arc(cx + s.x * maxPx, cy + s.y * maxPx, s.r * maxPx, 0, Math.PI * 2)
+        ctx.fillStyle = 'rgba(232, 236, 238, 0.80)'
+        ctx.fill()
+        ctx.strokeStyle = 'rgba(95, 104, 112, 0.75)'
+        ctx.setLineDash([4, 3])
+        ctx.lineWidth = 1.2
+        ctx.stroke()
+      }
+      ctx.setLineDash([])
+      ctx.font = '700 9px "IBM Plex Mono", monospace'
+      ctx.fillStyle = '#2c353d'
+      ctx.textAlign = 'center'
+      ctx.fillText('SMOKE SCREEN', cx - 0.1 * maxPx, cy - 0.37 * maxPx)
+      ctx.restore()
+    }
+
+    if (showDustPlume) {
+      ctx.save()
+      for (const d of DUST_PLUME_CIRCLES) {
+        ctx.beginPath()
+        ctx.arc(cx + d.x * maxPx, cy + d.y * maxPx, d.r * maxPx, 0, Math.PI * 2)
+        ctx.fillStyle = 'rgba(194, 162, 112, 0.56)'
+        ctx.fill()
+        ctx.strokeStyle = 'rgba(138, 104, 54, 0.72)'
+        ctx.setLineDash([3, 3])
+        ctx.lineWidth = 1.1
+        ctx.stroke()
+      }
+      ctx.setLineDash([])
+      ctx.font = '700 9px "IBM Plex Mono", monospace'
+      ctx.fillStyle = isNight ? '#f6e7c8' : '#573f1b'
+      ctx.textAlign = 'center'
+      ctx.fillText('DRIFTING DUST', cx + 0.34 * maxPx, cy - 0.12 * maxPx)
+      ctx.restore()
+    }
+
+    // 5c. Atmospheric Weather Wash (Rain / Heavy Fog / Sandstorm)
+    if (envId === 'env-weather-rain-snow') {
+      ctx.save()
+      ctx.fillStyle = 'rgba(72, 96, 116, 0.12)'
+      ctx.fillRect(0, 0, size, size)
+      ctx.strokeStyle = 'rgba(72, 96, 116, 0.22)'
+      ctx.lineWidth = 1
+      for (let rx = -size; rx < size * 2; rx += 26) {
+        ctx.beginPath()
+        ctx.moveTo(rx, 0)
+        ctx.lineTo(rx - 45, size)
+        ctx.stroke()
+      }
+      ctx.restore()
+    } else if (envId === 'env-weather-fog-storm') {
+      ctx.save()
+      ctx.fillStyle =
+        terrain.demo_obstacle_profile.type === 'open_desert'
+          ? 'rgba(196, 168, 118, 0.28)'
+          : 'rgba(218, 224, 228, 0.34)'
+      ctx.fillRect(0, 0, size, size)
+      ctx.restore()
+    }
+
     // 6. Compass Bearings (N/E/S/W)
     ctx.save()
     ctx.font = '700 11px "IBM Plex Mono", monospace'
-    ctx.fillStyle = '#383026'
+    ctx.fillStyle = isNight ? '#e8eef4' : '#383026'
     ctx.textAlign = 'center'
     ctx.fillText('N (0°)', cx, 16)
     ctx.fillText('S (180°)', cx, size - 6)
@@ -525,7 +693,23 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
     ctx.lineWidth = 2
     ctx.stroke()
     ctx.restore()
-  }, [activeCrewArcs, headingDeg, maxUnitOpenRangeM, obstacles, probe, probeEval, showIdRings, terrain, expRangeMult])
+  }, [
+    activeCrewArcs,
+    headingDeg,
+    maxUnitOpenRangeM,
+    obstacles,
+    blockingObstacles,
+    probe,
+    probeEval,
+    showIdRings,
+    terrain,
+    totalDetMult,
+    totalIdMult,
+    envId,
+    showSmokePlume,
+    showDustPlume,
+    dustCfg,
+  ])
 
   const updateProbeFromPointer = (clientX: number, clientY: number) => {
     const canvas = canvasRef.current
@@ -654,6 +838,79 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
           </p>
         </div>
 
+        {/* WEATHER, NIGHT & LOCALIZED SMOKE / DUST PLUMES */}
+        <div className="control-block">
+          <span className="field-label">Weather, Night & Battlefield Obscurants</span>
+          <div className="segmented-group">
+            {envList.map((ev) => (
+              <button
+                key={ev.id}
+                id={`env-btn-${ev.id}`}
+                className={`seg-btn ${envId === ev.id ? 'active' : ''}`}
+                onClick={() => setEnvId(ev.id)}
+              >
+                {ev.id === 'env-clear-day'
+                  ? 'Clear Day'
+                  : ev.id === 'env-weather-rain-snow'
+                  ? 'Rain / Snow'
+                  : ev.id === 'env-weather-fog-storm'
+                  ? 'Fog / Storm'
+                  : 'Night'}
+              </button>
+            ))}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.32rem', marginTop: '0.35rem', fontSize: '0.78rem' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}>
+              <input
+                id="toggle-smoke-plume"
+                type="checkbox"
+                checked={showSmokePlume}
+                onChange={(e) => setShowSmokePlume(e.target.checked)}
+              />
+              <span>
+                <strong>Unit Smoke Screen</strong> (blocks LOS behind plume, -85%)
+              </span>
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}>
+              <input
+                id="toggle-dust-plume"
+                type="checkbox"
+                checked={showDustPlume}
+                onChange={(e) => setShowDustPlume(e.target.checked)}
+              />
+              <span>
+                <strong>Drifting Unit Dust Cloud</strong> (kicked up by other units, -25%)
+              </span>
+            </label>
+          </div>
+        </div>
+
+        {/* TARGET CONCEALMENT (CAMOUFLAGE, CAMO NETTING, DUG-IN) */}
+        <div className="control-block">
+          <span className="field-label">Enemy Concealment & Fortifications (Stackable)</span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.32rem', fontSize: '0.78rem' }}>
+            {concList.map((c) => (
+              <label key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', cursor: 'pointer' }}>
+                <input
+                  id={`toggle-${c.id}`}
+                  type="checkbox"
+                  checked={Boolean(activeConcealment[c.id])}
+                  onChange={() =>
+                    setActiveConcealment((prev) => ({
+                      ...prev,
+                      [c.id]: !prev[c.id],
+                    }))
+                  }
+                />
+                <span>
+                  <strong>{c.name.split('(')[0].trim()}</strong> ({c.spotting_chance_delta_pct}% ·{' '}
+                  {c.effective_detection_range_multiplier}×)
+                </span>
+              </label>
+            ))}
+          </div>
+        </div>
+
         {/* TARGET ACTION EXPOSURE MODIFIER */}
         <div className="control-block">
           <label className="field-label" htmlFor="exposure-select">
@@ -716,8 +973,8 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
                     {a.crew_position} ({a.arc_width_deg}°)
                   </div>
                   <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--ink-muted)' }}>
-                    {Math.round(a.max_detection_range_m * terrain.detection_range_multiplier * expRangeMult)}m detect ·{' '}
-                    {Math.round(a.max_identification_range_m * terrain.identification_range_multiplier * expRangeMult)}m ID
+                    {Math.round(a.max_detection_range_m * totalDetMult)}m detect ·{' '}
+                    {Math.round(a.max_identification_range_m * totalIdMult)}m ID
                   </div>
                 </div>
               </label>
@@ -804,17 +1061,15 @@ export function SpottingDemo({ datasets, initialUnitId, onOpenDossier }: Props) 
             </span>
           </div>
           <div className="stat-mini">
-            <span className="stat-mini-label">Radio Intel Relay</span>
-            <span className="stat-mini-val">
-              {unit.vision_profile.has_radio ? 'Radio Equipped' : 'Local LOS / Signals Only'}
-            </span>
+            <span className="stat-mini-label">Active Concealment / Conditions</span>
+            <span className="stat-mini-val">{probeEval.obscurantNote}</span>
           </div>
         </div>
 
         <p style={{ margin: '0.65rem 0 0', fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-          <strong>Tip:</strong> Click or drag anywhere on the map to place the Enemy Contact probe. Compare{' '}
-          <em>Buttoned Up</em> vs. <em>Unbuttoned</em> on tanks (especially Early T-34-76 vs. Panther), or switch to{' '}
-          <em>Normandy Bocage</em> and <em>Urban Ruins</em> to inspect hard line-of-sight shadow corridors.
+          <strong>Tip:</strong> Click or drag anywhere on the map to position the Enemy Contact probe. Toggle{' '}
+          <em>Night</em>, <em>Fog</em>, <em>Unit Smoke Screen</em>, <em>Drifting Unit Dust</em>, or stack{' '}
+          <em>Camouflage + Camo Netting + Dug-In</em> to watch spotting probability and LOS shadows respond live.
         </p>
       </div>
     </div>

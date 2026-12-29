@@ -135,6 +135,42 @@ export function GameMechanicsView({ datasets, onJumpToSpottingDemo, onSelectUnit
               ))}
             </tbody>
           </table>
+
+          {mech.spotting_and_vision.concealment_and_obscuration_modifiers && (
+            <div style={{ marginTop: '0.9rem' }}>
+              <div className="field-label" style={{ marginBottom: '0.35rem' }}>
+                Concealment & Battlefield Obscuration (Reduces Spotting)
+              </div>
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Obscurant / Concealment</th>
+                    <th>Spotting Delta</th>
+                    <th>Range Mult.</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    ...mech.spotting_and_vision.concealment_and_obscuration_modifiers.environmental_obscurants.filter(
+                      (i) => i.spotting_chance_delta_pct < 0
+                    ),
+                    ...mech.spotting_and_vision.concealment_and_obscuration_modifiers.localized_battlefield_plumes,
+                    ...mech.spotting_and_vision.concealment_and_obscuration_modifiers.unit_concealment_modifiers,
+                  ].map((item) => (
+                    <tr key={item.id}>
+                      <td>
+                        <strong>{item.name}</strong>
+                      </td>
+                      <td style={{ fontFamily: 'var(--font-mono)', color: 'var(--olive)' }}>
+                        {item.spotting_chance_delta_pct}%
+                      </td>
+                      <td style={{ fontFamily: 'var(--font-mono)' }}>{item.effective_detection_range_multiplier}×</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </article>
 
         {/* DIRECTIONAL ARMOR & SUBSYSTEM DAMAGE */}

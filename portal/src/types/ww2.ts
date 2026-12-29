@@ -296,6 +296,19 @@ export interface ExposureModifier {
   description: string
 }
 
+export interface ConcealmentModifierItem {
+  id: string
+  name: string
+  category: string
+  spotting_chance_delta_pct: number
+  effective_detection_range_multiplier: number
+  effective_identification_range_multiplier: number
+  blocks_los_plume?: boolean
+  broken_by_movement?: boolean
+  sources?: string[]
+  notes: string
+}
+
 export interface GameMechanicsData {
   metadata: Record<string, unknown>
   spotting_and_vision: {
@@ -315,6 +328,12 @@ export interface GameMechanicsData {
     }
     terrain_visibility_presets: TerrainPreset[]
     action_and_terrain_exposure_modifiers: ExposureModifier[]
+    concealment_and_obscuration_modifiers?: {
+      overview: string
+      environmental_obscurants: ConcealmentModifierItem[]
+      localized_battlefield_plumes: ConcealmentModifierItem[]
+      unit_concealment_modifiers: ConcealmentModifierItem[]
+    }
     intel_sharing_modes: { mode_id: string; label: string; description: string }[]
     per_unit_vision_coverage: {
       total_units_with_vision_profile: number

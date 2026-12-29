@@ -1,7 +1,7 @@
 {
   "metadata": {
     "dataset_name": "WWII 3D Tactical Battle Simulation — Core Game Mechanics & Spotting Model",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "created_date": "2026-12-24",
     "shared_source_of_truth": true,
     "consumers": [
@@ -14,7 +14,8 @@
       "naval_units": "ww2_naval_units.json",
       "campaigns_and_battles": "ww2_campaigns_and_battles.json",
       "upgrade_paths": "ww2_upgrade_paths.json"
-    }
+    },
+    "last_updated": "2026-12-29"
   },
   "spotting_and_vision": {
     "overview": "Unit-centered concentric spotting probability model combined with crew-specific visual arcs, unbuttoned vs. buttoned-up vehicle modes, detection vs. identification thresholds, terrain visibility attenuation, action exposure modifiers, and variable shared vs. radio-relayed intelligence.",
@@ -661,6 +662,116 @@
         "truck_rocket_launcher": 1
       },
       "notes": "Every unit across all three canonical unit datasets now carries a tailored vision_profile object (vision_class, has_radio, radio_notes, modes, and crew_arcs) directly consumable by both the game engine and the web portal Spotting Demo."
+    },
+    "concealment_and_obscuration_modifiers": {
+      "overview": "Environmental obscurants and tactical concealment measures reduce effective spotting range and spotting probability—counterbalancing action exposure spikes (firing, crossing open ground, skylighting) and rewarding prepared ambushes, night maneuvers, and smoke-covered recovery.",
+      "environmental_obscurants": [
+        {
+          "id": "env-clear-day",
+          "name": "Clear Daylight",
+          "category": "lighting_and_weather",
+          "spotting_chance_delta_pct": 0,
+          "effective_detection_range_multiplier": 1.0,
+          "effective_identification_range_multiplier": 1.0,
+          "blocks_los_plume": false,
+          "notes": "Baseline daytime visibility with no atmospheric degradation."
+        },
+        {
+          "id": "env-weather-rain-snow",
+          "name": "Weather — Rain / Light Snowfall",
+          "category": "weather",
+          "spotting_chance_delta_pct": -15,
+          "effective_detection_range_multiplier": 0.78,
+          "effective_identification_range_multiplier": 0.72,
+          "blocks_los_plume": false,
+          "notes": "Precipitation, low cloud ceilings, and wet optics reduce long-range visual spotting and dull dust plumes."
+        },
+        {
+          "id": "env-weather-fog-storm",
+          "name": "Weather — Heavy Fog / Blizzard / Sandstorm",
+          "category": "weather",
+          "spotting_chance_delta_pct": -40,
+          "effective_detection_range_multiplier": 0.38,
+          "effective_identification_range_multiplier": 0.32,
+          "blocks_los_plume": false,
+          "notes": "Severe atmospheric obscuration (e.g., Bastogne winter fog, Western Desert sandstorms) collapses long-range sightlines and grounds non-radar air support."
+        },
+        {
+          "id": "env-night",
+          "name": "Night / Darkness",
+          "category": "lighting",
+          "spotting_chance_delta_pct": -50,
+          "effective_detection_range_multiplier": 0.28,
+          "effective_identification_range_multiplier": 0.22,
+          "blocks_los_plume": false,
+          "notes": "Drastically shrinks naked-eye and optical sighting ranges; countered locally by weapon muzzle flashes, star-shell illumination flares, searchlights, or naval/night-fighter radar."
+        }
+      ],
+      "localized_battlefield_plumes": [
+        {
+          "id": "plume-unit-smoke",
+          "name": "Smoke Screen (Unit-Generated / Artillery / Burning Wreck)",
+          "category": "smoke",
+          "spotting_chance_delta_pct": -85,
+          "effective_detection_range_multiplier": 0.15,
+          "effective_identification_range_multiplier": 0.1,
+          "blocks_los_plume": true,
+          "sources": [
+            "Tank smoke dischargers & mortar/artillery smoke shells (WP / HC)",
+            "Infantry smoke grenades & assault engineer screening pots",
+            "PT boat / destroyer funnel smoke generators",
+            "Burning disabled vehicles and oil fires"
+          ],
+          "notes": "Creates a drifting opaque corridor that nearly eliminates visual spotting across the plume—critical for crossing open fire lanes or screening M32 TRV / FAMO recovery extractions."
+        },
+        {
+          "id": "plume-other-unit-dust",
+          "name": "Drifting Dust Cloud (Kicked Up by Other Units)",
+          "category": "dust",
+          "spotting_chance_delta_pct": -25,
+          "effective_detection_range_multiplier": 0.62,
+          "effective_identification_range_multiplier": 0.55,
+          "blocks_los_plume": true,
+          "sources": [
+            "Armored columns & supply trucks moving at speed on dry desert/summer roads",
+            "Nearby artillery & mortar shell impacts",
+            "Low-flying aircraft propwash over dirt landing strips"
+          ],
+          "notes": "While moving columns advertise their general area with dust, the hanging downwind dust cloud degrades sightlines and partially obscures units operating behind or inside the haze."
+        }
+      ],
+      "unit_concealment_modifiers": [
+        {
+          "id": "conc-camouflage",
+          "name": "Camouflage (Paint, Foliage & Scrim)",
+          "category": "camouflage",
+          "spotting_chance_delta_pct": -15,
+          "effective_detection_range_multiplier": 0.82,
+          "effective_identification_range_multiplier": 0.78,
+          "broken_by_movement": false,
+          "notes": "Terrain-matched vehicle paint (ambush Dunkelgelb, winter whitewash), strapped foliage branches, and infantry scrim/smocks break up silhouette contrast."
+        },
+        {
+          "id": "conc-camo-netting",
+          "name": "Camouflage Netting (Prepared Static Position)",
+          "category": "camo_netting",
+          "spotting_chance_delta_pct": -30,
+          "effective_detection_range_multiplier": 0.6,
+          "effective_identification_range_multiplier": 0.52,
+          "broken_by_movement": true,
+          "notes": "Deployed overhead netting on stationary tanks, AT guns (PaK 40, 8.8 cm FlaK, 17-pdr), artillery batteries, and supply depots; sharply reduces ground and aerial spotting until the unit moves or fires repeatedly."
+        },
+        {
+          "id": "conc-dug-in",
+          "name": "Dug-In / Entrenched Position (Foxholes, Gun Pits & Hull-Down Revetments)",
+          "category": "dug_in",
+          "spotting_chance_delta_pct": -35,
+          "effective_detection_range_multiplier": 0.55,
+          "effective_identification_range_multiplier": 0.5,
+          "broken_by_movement": true,
+          "notes": "Foxholes, slit trenches, sandbagged AT emplacements, and dug-in vehicle hull-down revetments dramatically lower vertical profile and blend into terrain—stacking powerfully with camo netting and Hold-Fire discipline."
+        }
+      ]
     }
   },
   "difficulty_presets": [
